@@ -1,40 +1,57 @@
-const jwt = require("jsonwebtoken");
 const Message = require("./models/Message");
 const User = require("./models/User");
+const { 
+  authenticateSocket, 
+  createSecureEventHandler,
+  rateLimiter 
+} = require("./middleware/socketSecurity");
 
-const JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET) {
-  throw new Error("JWT_SECRET environment variable is required");
-}
+// Store connected users with proper cleanup
+// userId -> Set of socketIds (supports multiple connections per user)
+const connectedUsers = new Map();
+// socketId -> userId (for reverse lookup)
+const socketToUser = new Map();
 
-// Store connected users
-const connectedUsers = new Map(); // userId -> socketId
+// Periodic cleanup of stale connections (every hour)
+const cleanupInterval = setInterval(() => {
+  const now = Date.now();
+  console.log('🧹 Running socket connection cleanup...');
+  
+  let cleaned = 0;
+  for (const [socketId, userId] of socketToUser.entries()) {
+    const socket = io.sockets.sockets.get(socketId);
+    if (!socket || !socket.connected) {
+      // Remove stale connection
+      socketToUser.delete(socketId);
+      const userSockets = connectedUsers.get(userId);
+      if (userSockets) {
+        userSockets.delete(socketId);
+        if (userSockets.size === 0) {
+          connectedUsers.delete(userId);
+        }
+      }
+      cleaned++;
+    }
+  }
+  
+  if (cleaned > 0) {
+    console.log(`🧹 Cleaned up ${cleaned} stale socket connections`);
+  }
+}, 3600000); // Every hour
 
 module.exports = (io) => {
-  // Middleware to authenticate socket connections
-  io.use((socket, next) => {
-    const token = socket.handshake.auth.token;
-
-    if (!token) {
-      return next(new Error("Authentication error: No token provided"));
-    }
-
-    try {
-      const decoded = jwt.verify(token, JWT_SECRET);
-      socket.userId = decoded.userId;
-      socket.userEmail = decoded.email;
-      socket.userRole = decoded.role;
-      next();
-    } catch (error) {
-      next(new Error("Authentication error: Invalid token"));
-    }
-  });
+  // Use enhanced authentication middleware
+  io.use(authenticateSocket);
 
   io.on("connection", (socket) => {
     console.log(`✅ User connected: ${socket.userId} (${socket.userEmail})`);
 
-    // Store user connection
-    connectedUsers.set(socket.userId, socket.id);
+    // Store user connection (support multiple connections per user)
+    if (!connectedUsers.has(socket.userId)) {
+      connectedUsers.set(socket.userId, new Set());
+    }
+    connectedUsers.get(socket.userId).add(socket.id);
+    socketToUser.set(socket.id, socket.userId);
 
     // Notify all users about online status
     io.emit("user_online", { userId: socket.userId });
@@ -42,8 +59,11 @@ module.exports = (io) => {
     // Join user's personal room
     socket.join(`user_${socket.userId}`);
 
-    // Handle sending messages
-    socket.on("send_message", async (data) => {
+    // Handle sending messages with security
+    socket.on("send_message", createSecureEventHandler(
+      socket,
+      "send_message",
+      async (data) => {
       try {
         const { receiverId, content, donationId, requestId } = data;
 
@@ -117,7 +137,14 @@ module.exports = (io) => {
           error: error.message,
         });
       }
-    });
+    },
+    {
+      requireAuth: true,
+      rateLimit: { maxEvents: 30, windowMs: 60000 }, // 30 messages per minute
+      requiredFields: ['receiverId', 'content'],
+      sanitize: true,
+    }
+  ));
 
     // Handle typing indicator
     socket.on("typing", (data) => {
@@ -267,17 +294,30 @@ module.exports = (io) => {
       );
     });
 
-    // Handle disconnect
+    // Handle disconnect with proper cleanup
     socket.on("disconnect", () => {
       console.log(
         `❌ User disconnected: ${socket.userId} (${socket.userEmail})`
       );
 
-      // Remove from connected users
-      connectedUsers.delete(socket.userId);
+      // Clean up user connection tracking
+      const userId = socketToUser.get(socket.id);
+      if (userId) {
+        const userSockets = connectedUsers.get(userId);
+        if (userSockets) {
+          userSockets.delete(socket.id);
+          // Only remove user if no more connections
+          if (userSockets.size === 0) {
+            connectedUsers.delete(userId);
+            // Notify all users about offline status
+            io.emit("user_offline", { userId: userId });
+          }
+        }
+        socketToUser.delete(socket.id);
+      }
 
-      // Notify all users about offline status
-      io.emit("user_offline", { userId: socket.userId });
+      // Clear rate limits for this socket
+      rateLimiter.clearSocket(socket.id);
     });
 
     // Notification handlers removed for MVP simplification

@@ -220,9 +220,7 @@ class AppTheme {
   static MaterialColor _createMaterialColor(Color color) {
     List<double> strengths = <double>[.05];
     Map<int, Color> swatch = <int, Color>{};
-    final int r = color.r.toInt(),
-        g = color.g.toInt(),
-        b = color.b.toInt();
+    final int r = color.r.toInt(), g = color.g.toInt(), b = color.b.toInt();
 
     for (int i = 1; i < 10; i++) {
       strengths.add(0.1 * i);
@@ -292,11 +290,11 @@ class AppTheme {
         fillColor: darkSurfaceColor,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusM),
-          borderSide: BorderSide(color: darkBorderColor),
+          borderSide: const BorderSide(color: darkBorderColor),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusM),
-          borderSide: BorderSide(color: darkBorderColor),
+          borderSide: const BorderSide(color: darkBorderColor),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusM),
@@ -311,8 +309,8 @@ class AppTheme {
           vertical: spacingM,
         ),
         labelStyle: bodyMedium.copyWith(color: darkTextSecondaryColor),
-        hintStyle:
-            bodyMedium.copyWith(color: darkTextSecondaryColor.withValues(alpha: 0.6)),
+        hintStyle: bodyMedium.copyWith(
+            color: darkTextSecondaryColor.withValues(alpha: 0.6)),
       ),
       colorScheme: ColorScheme.fromSwatch(
               primarySwatch: _createMaterialColor(primaryColor),

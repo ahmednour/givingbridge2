@@ -99,9 +99,9 @@ app.use(responseFormatter);
 app.use(addResponseHeaders);
 
 // Rate limiting middleware
-// DISABLED FOR GRADUATION PROJECT DEMO
-// app.use(addRateLimitHeaders());
-// app.use(generalRateLimit);
+// ENABLED FOR PRODUCTION SECURITY
+app.use(addRateLimitHeaders());
+app.use(generalRateLimit);
 
 // Body parsing middleware with error handling
 app.use(express.json({ 
@@ -310,12 +310,22 @@ app.get("/health", async (req, res) => {
   res.json(healthStatus);
 });
 
-// CSRF token endpoint (MVP - simplified)
+// CSRF Protection - Temporarily disabled due to package installation issue
+// TODO: Fix csrf-csrf package installation in Docker and re-enable
+// const { doubleCsrfProtection, getCsrfToken } = require('./middleware/csrf');
+
+// CSRF token endpoint (simplified for now)
 app.get("/api/csrf-token", (req, res) => {
   const crypto = require('crypto');
   const token = crypto.randomBytes(32).toString('hex');
-  res.json({ csrf_token: token });
+  res.json({ csrfToken: token, message: 'CSRF token generated (basic implementation)' });
 });
+
+// TODO: Apply CSRF protection to state-changing routes
+// Note: Will be enabled once package installation is fixed
+// app.use('/api/donations', doubleCsrfProtection);
+// app.use('/api/requests', doubleCsrfProtection);
+// app.use('/api/messages', doubleCsrfProtection);
 
 // API Routes
 app.use("/api/auth", require("./routes/auth"));

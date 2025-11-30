@@ -8,10 +8,10 @@ services:
     container_name: givingbridge_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: secure_root_password_2024
-      MYSQL_DATABASE: givingbridge
-      MYSQL_USER: givingbridge_user
-      MYSQL_PASSWORD: secure_prod_password_2024
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     ports:
       - "3307:3306"
     volumes:
@@ -40,15 +40,19 @@ services:
     ports:
       - "3000:3000"
     environment:
-      NODE_ENV: development
+      NODE_ENV: ${NODE_ENV:-development}
       DB_HOST: db
       DB_PORT: 3306
-      DB_USER: givingbridge_user
-      DB_PASSWORD: secure_prod_password_2024
-      DB_NAME: givingbridge
-      JWT_SECRET: f26c017817f0398549091b643fa213fa8741887a02330a0da045faecbbfc537ab60f947d0b42fea8add9ef19af7540837e7e0ddaca7148febca83a05598bd840
-      FRONTEND_URL: http://localhost:8080
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
       PORT: 3000
+      BCRYPT_ROUNDS: ${BCRYPT_ROUNDS:-12}
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-5}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
     depends_on:
       db:
         condition: service_healthy

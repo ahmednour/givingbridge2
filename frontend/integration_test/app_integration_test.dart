@@ -180,9 +180,9 @@ void main() {
     testWidgets('RTL Layout Testing', (WidgetTester tester) async {
       // Initialize app with Arabic locale
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          home: const GivingBridgeApp(),
+        const MaterialApp(
+          locale: Locale('ar'),
+          home: GivingBridgeApp(),
         ),
       );
       await tester.pumpAndSettle();

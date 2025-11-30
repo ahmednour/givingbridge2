@@ -24,9 +24,13 @@ class DonationController {
       where.approvalStatus = approvalStatus;
     }
 
-    // Basic filters
+    // Basic filters with input sanitization
     if (category) where.category = category;
-    if (location) where.location = { [Op.like]: `%${location}%` };
+    if (location) {
+      // Sanitize location input to prevent SQL injection
+      const sanitizedLocation = location.replace(/[%_\\]/g, '\\$&');
+      where.location = { [Op.like]: `%${sanitizedLocation}%` };
+    }
     if (available !== undefined) where.isAvailable = available === "true";
 
     // Date range filter
@@ -249,34 +253,53 @@ class DonationController {
    * @returns {Promise<Object>} Updated donation
    */
   static async approveDonation(donationId, adminId) {
-    const donation = await Donation.findByPk(donationId);
+    const { sequelize } = require('../config/db');
+    const transaction = await sequelize.transaction();
     
-    if (!donation) {
-      throw new Error("Donation not found");
-    }
-
-    if (donation.approvalStatus === "approved") {
-      throw new Error("Donation is already approved");
-    }
-
-    await donation.update({
-      approvalStatus: "approved",
-      approvedBy: adminId,
-      approvedAt: new Date(),
-      rejectionReason: null, // Clear any previous rejection reason
-    });
-
-    // Notify donor about approval
     try {
-      const donor = await User.findByPk(donation.donorId);
-      if (donor) {
-        await notificationService.sendDonationApprovalNotification(donor, donation, "approved");
+      // Lock the donation row for update
+      const donation = await Donation.findByPk(donationId, {
+        lock: transaction.LOCK.UPDATE,
+        transaction
+      });
+      
+      if (!donation) {
+        await transaction.rollback();
+        throw new Error("Donation not found");
       }
-    } catch (error) {
-      console.error("Failed to send approval notification:", error);
-    }
 
-    return donation;
+      // Check if already approved (prevent race condition)
+      if (donation.approvalStatus === "approved") {
+        await transaction.rollback();
+        throw new Error("Donation is already approved");
+      }
+
+      // Update donation status
+      await donation.update({
+        approvalStatus: "approved",
+        approvedBy: adminId,
+        approvedAt: new Date(),
+        rejectionReason: null, // Clear any previous rejection reason
+      }, { transaction });
+
+      // Commit transaction
+      await transaction.commit();
+
+      // Notify donor about approval (outside transaction)
+      try {
+        const donor = await User.findByPk(donation.donorId);
+        if (donor) {
+          await notificationService.sendDonationApprovalNotification(donor, donation, "approved");
+        }
+      } catch (error) {
+        console.error("Failed to send approval notification:", error);
+      }
+
+      return donation;
+    } catch (error) {
+      await transaction.rollback();
+      throw error;
+    }
   }
 
   /**
@@ -287,35 +310,54 @@ class DonationController {
    * @returns {Promise<Object>} Updated donation
    */
   static async rejectDonation(donationId, adminId, reason) {
-    const donation = await Donation.findByPk(donationId);
+    const { sequelize } = require('../config/db');
+    const transaction = await sequelize.transaction();
     
-    if (!donation) {
-      throw new Error("Donation not found");
-    }
-
-    if (donation.approvalStatus === "rejected") {
-      throw new Error("Donation is already rejected");
-    }
-
-    await donation.update({
-      approvalStatus: "rejected",
-      approvedBy: adminId,
-      approvedAt: new Date(),
-      rejectionReason: reason || "Does not meet platform guidelines",
-      isAvailable: false, // Make unavailable when rejected
-    });
-
-    // Notify donor about rejection
     try {
-      const donor = await User.findByPk(donation.donorId);
-      if (donor) {
-        await notificationService.sendDonationApprovalNotification(donor, donation, "rejected", reason);
+      // Lock the donation row for update
+      const donation = await Donation.findByPk(donationId, {
+        lock: transaction.LOCK.UPDATE,
+        transaction
+      });
+      
+      if (!donation) {
+        await transaction.rollback();
+        throw new Error("Donation not found");
       }
-    } catch (error) {
-      console.error("Failed to send rejection notification:", error);
-    }
 
-    return donation;
+      // Check if already rejected (prevent race condition)
+      if (donation.approvalStatus === "rejected") {
+        await transaction.rollback();
+        throw new Error("Donation is already rejected");
+      }
+
+      // Update donation status
+      await donation.update({
+        approvalStatus: "rejected",
+        approvedBy: adminId,
+        approvedAt: new Date(),
+        rejectionReason: reason || "Does not meet platform guidelines",
+        isAvailable: false, // Make unavailable when rejected
+      }, { transaction });
+
+      // Commit transaction
+      await transaction.commit();
+
+      // Notify donor about rejection (outside transaction)
+      try {
+        const donor = await User.findByPk(donation.donorId);
+        if (donor) {
+          await notificationService.sendDonationApprovalNotification(donor, donation, "rejected", reason);
+        }
+      } catch (error) {
+        console.error("Failed to send rejection notification:", error);
+      }
+
+      return donation;
+    } catch (error) {
+      await transaction.rollback();
+      throw error;
+    }
   }
 
   /**

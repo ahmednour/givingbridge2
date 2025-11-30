@@ -96,15 +96,34 @@ abstract class BaseRepository {
     // Add files with explicit MIME type (web-compatible)
     if (files != null) {
       for (var entry in files.entries) {
-        final mimeType =
-            lookupMimeType(entry.value) ?? 'application/octet-stream';
         // Use XFile and fromBytes for web compatibility
         final xFile = XFile(entry.value);
         final bytes = await xFile.readAsBytes();
+
+        // Get filename from XFile (preserves extension) or extract from path
+        String filename = xFile.name;
+        if (filename.isEmpty || !filename.contains('.')) {
+          // Fallback: extract from path
+          filename = entry.value.split('/').last.split('\\').last;
+        }
+
+        // Ensure filename has extension, use MIME type to determine
+        if (!filename.contains('.')) {
+          final mimeType = lookupMimeType(entry.value) ??
+              xFile.mimeType ??
+              'application/octet-stream';
+          final extension = _getExtensionFromMimeType(mimeType);
+          filename = '$filename$extension';
+        }
+
+        // Get MIME type from filename or XFile
+        final mimeType =
+            lookupMimeType(filename) ?? xFile.mimeType ?? 'image/jpeg';
+
         final file = http.MultipartFile.fromBytes(
           entry.key,
           bytes,
-          filename: entry.value.split('/').last.split('\\').last,
+          filename: filename,
           contentType: MediaType.parse(mimeType),
         );
         request.files.add(file);
@@ -114,6 +133,23 @@ abstract class BaseRepository {
     final streamedResponse =
         await request.send().timeout(APIConstants.sendTimeout);
     return await http.Response.fromStream(streamedResponse);
+  }
+
+  /// Helper method to get file extension from MIME type
+  String _getExtensionFromMimeType(String mimeType) {
+    switch (mimeType) {
+      case 'image/jpeg':
+      case 'image/jpg':
+        return '.jpg';
+      case 'image/png':
+        return '.png';
+      case 'image/gif':
+        return '.gif';
+      case 'image/webp':
+        return '.webp';
+      default:
+        return '.jpg'; // Default to jpg for images
+    }
   }
 
   /// Post multipart request with XFile objects (web-compatible)
@@ -220,15 +256,34 @@ abstract class BaseRepository {
     // Add files with explicit MIME type (web-compatible)
     if (files != null) {
       for (var entry in files.entries) {
-        final mimeType =
-            lookupMimeType(entry.value) ?? 'application/octet-stream';
         // Use XFile and fromBytes for web compatibility
         final xFile = XFile(entry.value);
         final bytes = await xFile.readAsBytes();
+
+        // Get filename from XFile (preserves extension) or extract from path
+        String filename = xFile.name;
+        if (filename.isEmpty || !filename.contains('.')) {
+          // Fallback: extract from path
+          filename = entry.value.split('/').last.split('\\').last;
+        }
+
+        // Ensure filename has extension, use MIME type to determine
+        if (!filename.contains('.')) {
+          final mimeType = lookupMimeType(entry.value) ??
+              xFile.mimeType ??
+              'application/octet-stream';
+          final extension = _getExtensionFromMimeType(mimeType);
+          filename = '$filename$extension';
+        }
+
+        // Get MIME type from filename or XFile
+        final mimeType =
+            lookupMimeType(filename) ?? xFile.mimeType ?? 'image/jpeg';
+
         final file = http.MultipartFile.fromBytes(
           entry.key,
           bytes,
-          filename: entry.value.split('/').last.split('\\').last,
+          filename: filename,
           contentType: MediaType.parse(mimeType),
         );
         request.files.add(file);

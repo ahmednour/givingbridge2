@@ -73,8 +73,14 @@ const validatePassword = (fieldName = 'password') => {
     if (password) {
       const errors = [];
       
-      if (password.length < 8) {
-        errors.push("Password must be at least 8 characters long");
+      // Minimum 12 characters (increased from 8)
+      if (password.length < 12) {
+        errors.push("Password must be at least 12 characters long");
+      }
+      
+      // Maximum length to prevent DoS
+      if (password.length > 128) {
+        errors.push("Password must be no more than 128 characters");
       }
       
       if (!/(?=.*[a-z])/.test(password)) {
@@ -87,6 +93,20 @@ const validatePassword = (fieldName = 'password') => {
       
       if (!/(?=.*\d)/.test(password)) {
         errors.push("Password must contain at least one number");
+      }
+      
+      // Add special character requirement
+      if (!/(?=.*[@$!%*?&])/.test(password)) {
+        errors.push("Password must contain at least one special character (@$!%*?&)");
+      }
+      
+      // Check against common passwords
+      const commonPasswords = [
+        'password', '12345678', 'qwerty', 'admin123', 'letmein',
+        'welcome', 'monkey', '1234567890', 'password123', 'admin'
+      ];
+      if (commonPasswords.some(common => password.toLowerCase().includes(common))) {
+        errors.push("Password is too common. Please choose a stronger password");
       }
 
       if (errors.length > 0) {
@@ -238,10 +258,13 @@ const validatePagination = () => {
 
 /**
  * Sanitize input by trimming whitespace and removing potentially harmful characters
+ * Uses sanitize-html library for proper XSS prevention
  * @param {Array} fieldsToSanitize - Array of field names to sanitize
  * @returns {Function} Express middleware function
  */
 const sanitizeInput = (fieldsToSanitize = []) => {
+  const sanitizeHtml = require('sanitize-html');
+  
   return (req, res, next) => {
     // If no specific fields provided, sanitize all string fields
     const fields = fieldsToSanitize.length > 0 ? fieldsToSanitize : Object.keys(req.body);
@@ -252,10 +275,15 @@ const sanitizeInput = (fieldsToSanitize = []) => {
         // Trim whitespace
         req.body[field] = value.trim();
         
-        // Remove potentially harmful characters (basic XSS prevention)
-        req.body[field] = req.body[field]
-          .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-          .replace(/<[^>]*>/g, '');
+        // Use proper HTML sanitization library
+        req.body[field] = sanitizeHtml(req.body[field], {
+          allowedTags: [], // No HTML tags allowed by default
+          allowedAttributes: {},
+          disallowedTagsMode: 'discard',
+          allowedSchemes: ['http', 'https', 'mailto'],
+          allowedSchemesByTag: {},
+          allowProtocolRelative: false
+        });
       }
     }
 

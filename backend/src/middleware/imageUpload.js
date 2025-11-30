@@ -32,28 +32,46 @@ const fileFilter = (req, file, cb) => {
   });
 
   const allowedTypes = /jpeg|jpg|png|gif|webp/;
-  const extname = allowedTypes.test(
-    path.extname(file.originalname).toLowerCase()
-  );
+  const fileExtension = path.extname(file.originalname).toLowerCase();
+  const extname = allowedTypes.test(fileExtension);
   const mimetype = allowedTypes.test(file.mimetype);
 
   console.log("Validation results:", {
     extname: extname,
     mimetype: mimetype,
-    extension: path.extname(file.originalname).toLowerCase(),
+    extension: fileExtension,
     mimetypeValue: file.mimetype,
   });
 
-  if (mimetype && extname) {
-    return cb(null, true);
-  } else {
-    console.error("File rejected:", {
-      reason: !mimetype ? "Invalid MIME type" : "Invalid extension",
+  // Check if file has no extension
+  if (!fileExtension || fileExtension === '') {
+    console.error("File rejected: No file extension", {
+      originalname: file.originalname,
       mimetype: file.mimetype,
-      extension: path.extname(file.originalname),
     });
-    cb(new Error("Only image files (jpeg, jpg, png, gif, webp) are allowed!"));
+    return cb(new Error("File must have a valid extension (.jpg, .jpeg, .png, .gif, .webp)"));
   }
+
+  // Check MIME type
+  if (!mimetype) {
+    console.error("File rejected: Invalid MIME type", {
+      mimetype: file.mimetype,
+      extension: fileExtension,
+    });
+    return cb(new Error(`Invalid file type: ${file.mimetype}. Only image files are allowed (jpeg, jpg, png, gif, webp)`));
+  }
+
+  // Check extension
+  if (!extname) {
+    console.error("File rejected: Invalid extension", {
+      extension: fileExtension,
+      mimetype: file.mimetype,
+    });
+    return cb(new Error(`Invalid file extension: ${fileExtension}. Only .jpg, .jpeg, .png, .gif, .webp are allowed`));
+  }
+
+  // All checks passed
+  cb(null, true);
 };
 
 // Configure multer for image uploads (simplified for MVP)
