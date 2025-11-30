@@ -177,7 +177,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationDetails => 'Donation Details';
 
   @override
-  String get basicInfoDescription => 'Provide basic information about your donation';
+  String get basicInfoDescription =>
+      'Provide basic information about your donation';
 
   @override
   String get donationTitle => 'Donation';
@@ -198,13 +199,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationDescriptionHint => 'Describe your donation in detail';
 
   @override
-  String get descriptionTooShort => 'Description must be at least 10 characters long';
+  String get descriptionTooShort =>
+      'Description must be at least 10 characters long';
 
   @override
   String get donationLocation => 'Location';
 
   @override
-  String get donationLocationHint => 'Enter the location where the donation is available';
+  String get donationLocationHint =>
+      'Enter the location where the donation is available';
 
   @override
   String get locationTooShort => 'Location must be at least 2 characters long';
@@ -240,7 +243,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryAndCondition => 'Category & Condition';
 
   @override
-  String get categoryDescription => 'Select the appropriate category and condition for your donation';
+  String get categoryDescription =>
+      'Select the appropriate category and condition for your donation';
 
   @override
   String get donationCategory => 'Category';
@@ -312,7 +316,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewDonation => 'Review Donation';
 
   @override
-  String get reviewDescription => 'Review your donation details before submitting';
+  String get reviewDescription =>
+      'Review your donation details before submitting';
 
   @override
   String get images => 'images';
@@ -345,7 +350,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMessages => 'No Messages';
 
   @override
-  String get noMessagesDescription => 'Start a conversation to connect with others';
+  String get noMessagesDescription =>
+      'Start a conversation to connect with others';
 
   @override
   String get startConversation => 'Start Conversation';
@@ -363,7 +369,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageSettingsComingSoon => 'Message Settings - Coming Soon';
 
   @override
-  String get archivedConversationsComingSoon => 'Archived Conversations - Coming Soon';
+  String get archivedConversationsComingSoon =>
+      'Archived Conversations - Coming Soon';
 
   @override
   String get blockedUsersComingSoon => 'Blocked Users - Coming Soon';
@@ -405,7 +412,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoDeleteMessages => 'Auto-delete Messages';
 
   @override
-  String get automaticallyDeleteOldMessages => 'Automatically delete old messages';
+  String get automaticallyDeleteOldMessages =>
+      'Automatically delete old messages';
 
   @override
   String get settingUpdated => 'Setting updated';
@@ -414,7 +422,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noArchivedConversations => 'No archived conversations';
 
   @override
-  String get noArchivedConversationsDescription => 'Your archived conversations will appear here';
+  String get noArchivedConversationsDescription =>
+      'Your archived conversations will appear here';
 
   @override
   String get unarchive => 'Unarchive';
@@ -474,7 +483,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String pendingOperations(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
       locale: localeName,
-      
     );
     final String countString = countNumberFormat.format(count);
 
@@ -498,7 +506,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectHeartsShareHope => 'Connect Hearts, Share Hope';
 
   @override
-  String get landingHeroDescription => 'Giving Bridge connects generous donors with those in need, creating a community where kindness flows freely and every donation makes a real difference.';
+  String get landingHeroDescription =>
+      'Giving Bridge connects generous donors with those in need, creating a community where kindness flows freely and every donation makes a real difference.';
 
   @override
   String get startDonating => 'Start donating to see your impact!';
@@ -507,37 +516,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnMore => 'Learn More';
 
   @override
-  String get beautifulIllustrationComingSoon => 'Beautiful Illustration\nComing Soon';
+  String get beautifulIllustrationComingSoon =>
+      'Beautiful Illustration\nComing Soon';
 
   @override
   String get whyChooseGivingBridge => 'Why Choose Giving Bridge?';
 
   @override
-  String get platformDescription => 'Our platform makes giving and receiving simple, safe, and meaningful.';
+  String get platformDescription =>
+      'Our platform makes giving and receiving simple, safe, and meaningful.';
 
   @override
   String get easyDonations => 'Easy Donations';
 
   @override
-  String get easyDonationsDesc => 'Simple and secure way to donate items to those who need them most.';
+  String get easyDonationsDesc =>
+      'Simple and secure way to donate items to those who need them most.';
 
   @override
   String get smartMatching => 'Smart Matching';
 
   @override
-  String get smartMatchingDesc => 'Our platform intelligently connects donors with receivers based on location and needs.';
+  String get smartMatchingDesc =>
+      'Our platform intelligently connects donors with receivers based on location and needs.';
 
   @override
   String get verifiedUsers => 'Verified Users';
 
   @override
-  String get verifiedUsersDesc => 'All users are verified to ensure safe and trustworthy transactions.';
+  String get verifiedUsersDesc =>
+      'All users are verified to ensure safe and trustworthy transactions.';
 
   @override
   String get impactTracking => 'Impact Tracking';
 
   @override
-  String get impactTrackingDesc => 'Track your donations and see the real impact you\'re making in your community.';
+  String get impactTrackingDesc =>
+      'Track your donations and see the real impact you\'re making in your community.';
 
   @override
   String get howItWorks => 'How It Works';
@@ -546,25 +561,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepSignUp => 'Sign Up';
 
   @override
-  String get stepSignUpDesc => 'Create your account as a donor or receiver in just a few clicks.';
+  String get stepSignUpDesc =>
+      'Create your account as a donor or receiver in just a few clicks.';
 
   @override
   String get stepBrowseOrPost => 'Browse or Post';
 
   @override
-  String get stepBrowseOrPostDesc => 'Donors post items, receivers browse available donations.';
+  String get stepBrowseOrPostDesc =>
+      'Donors post items, receivers browse available donations.';
 
   @override
   String get stepConnect => 'Connect';
 
   @override
-  String get stepConnectDesc => 'Get matched with verified users in your community.';
+  String get stepConnectDesc =>
+      'Get matched with verified users in your community.';
 
   @override
   String get stepShareReceive => 'Share & Receive';
 
   @override
-  String get stepShareReceiveDesc => 'Complete the donation and make a positive impact together.';
+  String get stepShareReceiveDesc =>
+      'Complete the donation and make a positive impact together.';
 
   @override
   String get ourImpactInNumbers => 'Our Impact in Numbers';
@@ -585,7 +604,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readyToMakeADifference => 'Ready to Make a Difference?';
 
   @override
-  String get joinThousands => 'Join thousands of people who are already making their communities better, one donation at a time.';
+  String get joinThousands =>
+      'Join thousands of people who are already making their communities better, one donation at a time.';
 
   @override
   String get browseDonationsAction => 'Browse Donations';
@@ -600,7 +620,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorOccurred => 'An error occurred';
 
   @override
-  String get pleaseCheckConnection => 'Please check your connection and try again';
+  String get pleaseCheckConnection =>
+      'Please check your connection and try again';
 
   @override
   String get confirm => 'Confirm';
@@ -632,7 +653,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveChanges => 'Save Changes';
 
   @override
-  String get notificationSettingsComingSoon => 'Notification settings coming soon!';
+  String get notificationSettingsComingSoon =>
+      'Notification settings coming soon!';
 
   @override
   String get languageSettingsComingSoon => 'Language settings coming soon';
@@ -692,7 +714,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDonationsYet => 'No donations yet';
 
   @override
-  String get startMakingDifference => 'Start making a difference by creating your first donation';
+  String get startMakingDifference =>
+      'Start making a difference by creating your first donation';
 
   @override
   String get createFirstDonation => 'Create First Donation';
@@ -701,7 +724,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteDonation => 'Delete Donation';
 
   @override
-  String get deleteDonationConfirm => 'Are you sure you want to delete this donation?';
+  String get deleteDonationConfirm =>
+      'Are you sure you want to delete this donation?';
 
   @override
   String get donationDeletedSuccess => 'Donation deleted successfully!';
@@ -751,7 +775,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featuredDonations => 'Featured Donations';
 
   @override
-  String get featuredDonationsDesc => 'See what people are sharing in our community';
+  String get featuredDonationsDesc =>
+      'See what people are sharing in our community';
 
   @override
   String get viewAllDonations => 'View All Donations';
@@ -780,10 +805,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get approvalMessage => 'Approval Message';
 
   @override
-  String get provideDeclineReason => 'Please provide a reason for declining (optional)...';
+  String get provideDeclineReason =>
+      'Please provide a reason for declining (optional)...';
 
   @override
-  String get provideApprovalMessage => 'Add a message for the receiver (optional)...';
+  String get provideApprovalMessage =>
+      'Add a message for the receiver (optional)...';
 
   @override
   String get responseMessageHint => 'Enter your message here...';
@@ -809,7 +836,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noRequestsFound => 'No requests found';
 
   @override
-  String get noRequestsDescription => 'You don\'t have any requests matching the selected filter.';
+  String get noRequestsDescription =>
+      'You don\'t have any requests matching the selected filter.';
 
   @override
   String get respondedAt => 'Responded';
@@ -862,19 +890,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationRequests => 'Donation Requests';
 
   @override
-  String get notifyDonationRequests => 'Get notified when someone requests your donations';
+  String get notifyDonationRequests =>
+      'Get notified when someone requests your donations';
 
   @override
   String get newDonations => 'New Donations';
 
   @override
-  String get notifyNewDonations => 'Get notified about new donations in your area';
+  String get notifyNewDonations =>
+      'Get notified about new donations in your area';
 
   @override
   String get statusUpdates => 'Status Updates';
 
   @override
-  String get notifyStatusUpdates => 'Get notified about donation status changes';
+  String get notifyStatusUpdates =>
+      'Get notified about donation status changes';
 
   @override
   String get reminders => 'Reminders';
@@ -889,7 +920,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklySummary => 'Weekly Summary';
 
   @override
-  String get receiveWeeklySummary => 'Receive a weekly summary of your activity';
+  String get receiveWeeklySummary =>
+      'Receive a weekly summary of your activity';
 
   @override
   String get importantUpdates => 'Important Updates';
@@ -919,7 +951,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationDeleted => 'Notification deleted';
 
   @override
-  String get clearAllConfirm => 'Are you sure you want to clear all notifications? This action cannot be undone.';
+  String get clearAllConfirm =>
+      'Are you sure you want to clear all notifications? This action cannot be undone.';
 
   @override
   String get allNotificationsCleared => 'All notifications cleared';
@@ -952,7 +985,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelRequest => 'Cancel Request';
 
   @override
-  String get cancelRequestConfirm => 'Are you sure you want to cancel this request?';
+  String get cancelRequestConfirm =>
+      'Are you sure you want to cancel this request?';
 
   @override
   String get yesCancelRequest => 'Yes, Cancel';
@@ -1012,13 +1046,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securePlatform => 'Secure Platform';
 
   @override
-  String get securePlatformDesc => 'End-to-end encryption and secure payment processing for your peace of mind.';
+  String get securePlatformDesc =>
+      'End-to-end encryption and secure payment processing for your peace of mind.';
 
   @override
   String get support247 => '24/7 Support';
 
   @override
-  String get support247Desc => 'Our dedicated support team is always ready to help you make a difference.';
+  String get support247Desc =>
+      'Our dedicated support team is always ready to help you make a difference.';
 
   @override
   String get simpleSteps => 'Simple steps to make a difference';
@@ -1027,16 +1063,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatCommunitySays => 'What Our Community Says';
 
   @override
-  String get realStories => 'Real stories from donors and receivers who make a difference every day';
+  String get realStories =>
+      'Real stories from donors and receivers who make a difference every day';
 
   @override
-  String get testimonial1Text => 'After losing my business due to the pandemic, I found myself needing help. Within 2 days, a donor provided groceries for my family. Now that I\'m back on my feet, I donate regularly to pay it forward. This platform saved us.';
+  String get testimonial1Text =>
+      'After losing my business due to the pandemic, I found myself needing help. Within 2 days, a donor provided groceries for my family. Now that I\'m back on my feet, I donate regularly to pay it forward. This platform saved us.';
 
   @override
-  String get testimonial2Text => 'I coordinate donations for my neighborhood. GivingBridge streamlined everything - from posting requests to tracking deliveries. We\'ve helped 23 families this year alone. The impact is real and measurable.';
+  String get testimonial2Text =>
+      'I coordinate donations for my neighborhood. GivingBridge streamlined everything - from posting requests to tracking deliveries. We\'ve helped 23 families this year alone. The impact is real and measurable.';
 
   @override
-  String get testimonial3Text => 'As a single mother working two jobs, affording school supplies was tough. Through GivingBridge, my kids got books, a laptop, and clothes. The donors were respectful and kind. This platform is a blessing.';
+  String get testimonial3Text =>
+      'As a single mother working two jobs, affording school supplies was tough. Through GivingBridge, my kids got books, a laptop, and clothes. The donors were respectful and kind. This platform is a blessing.';
 
   @override
   String get enterYourName => 'Enter your name';
@@ -1060,7 +1100,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseEnterYourName => 'Please enter your name';
 
   @override
-  String get pleaseFillRequiredFields => 'Please fill in all required fields correctly';
+  String get pleaseFillRequiredFields =>
+      'Please fill in all required fields correctly';
 
   @override
   String get requestsForMyDonations => 'Requests for my donations';
@@ -1069,7 +1110,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noIncomingRequests => 'No incoming requests yet';
 
   @override
-  String get whenReceiversRequest => 'When receivers request your donations, they will appear here';
+  String get whenReceiversRequest =>
+      'When receivers request your donations, they will appear here';
 
   @override
   String get requestedOn => 'Requested on';
@@ -1189,13 +1231,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newBadge => '🆕 New';
 
   @override
-  String get receiveDonationNotifications => 'Receive notifications about donations';
+  String get receiveDonationNotifications =>
+      'Receive notifications about donations';
 
   @override
   String get donationApprovals => 'Donation Approvals';
 
   @override
-  String get notifyOnApprovals => 'Notify when your donation requests are approved';
+  String get notifyOnApprovals =>
+      'Notify when your donation requests are approved';
 
   @override
   String get notifyOnNewMessages => 'Notify when you receive new messages';
@@ -1204,7 +1248,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemUpdates => 'System Updates';
 
   @override
-  String get notifyOnSystemUpdates => 'Notify about app updates and maintenance';
+  String get notifyOnSystemUpdates =>
+      'Notify about app updates and maintenance';
 
   @override
   String get manageYourNotifications => 'Manage your notification preferences';
@@ -1258,7 +1303,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchDonations => 'Search donations...';
 
   @override
-  String get overviewSubtitle => 'Monitor your platform performance and activity';
+  String get overviewSubtitle =>
+      'Monitor your platform performance and activity';
 
   @override
   String get usersSubtitle => 'Manage registered users and their permissions';
@@ -1421,7 +1467,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get provideRejectionReason => 'Provide a reason for rejection';
 
   @override
-  String get pleaseProvideRejectionReason => 'Please provide a rejection reason';
+  String get pleaseProvideRejectionReason =>
+      'Please provide a rejection reason';
 
   @override
   String get reject => 'Reject';
@@ -1478,22 +1525,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get approvalStatusUnknown => 'Unknown';
 
   @override
-  String get donationPendingReview => 'Your donation is pending review by an administrator';
+  String get donationPendingReview =>
+      'Your donation is pending review by an administrator';
 
   @override
-  String get donationApprovedByAdmin => 'Your donation has been approved by an administrator';
+  String get donationApprovedByAdmin =>
+      'Your donation has been approved by an administrator';
 
   @override
-  String get donationRejectedByAdmin => 'Your donation has been rejected by an administrator';
+  String get donationRejectedByAdmin =>
+      'Your donation has been rejected by an administrator';
 
   @override
   String get waitingForApproval => 'Waiting for Approval';
 
   @override
-  String get visibleAfterApproval => 'Your donation will be visible to receivers once approved by an administrator';
+  String get visibleAfterApproval =>
+      'Your donation will be visible to receivers once approved by an administrator';
 
   @override
-  String get donationCreatedPendingApproval => 'Donation created successfully and is pending admin approval';
+  String get donationCreatedPendingApproval =>
+      'Donation created successfully and is pending admin approval';
 
   @override
   String get statusAvailable => 'Available';
@@ -1613,10 +1665,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryOther => 'Other';
 
   @override
-  String get medicalDescription => 'Medical supplies, medications, and health equipment';
+  String get medicalDescription =>
+      'Medical supplies, medications, and health equipment';
 
   @override
-  String get educationDescription => 'School books, educational supplies, and study materials';
+  String get educationDescription =>
+      'School books, educational supplies, and study materials';
 
   @override
   String get foodDescription => 'Food, groceries, and ready meals';
@@ -1676,7 +1730,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodCondition => 'Good Condition';
 
   @override
-  String get fairCondition => 'Fair Condition';
+  String get fairCondition => 'Fair';
 
   @override
   String get excellentCondition => 'Excellent Condition';
@@ -1835,6 +1889,291 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rahma => 'Rahma';
 
   @override
+  String deleteConfirmMessage(String title) {
+    return 'Are you sure you want to delete \"$title\"? This action cannot be undone.';
+  }
+
+  @override
+  String get donationDeletedSuccessfully => 'Donation deleted successfully';
+
+  @override
+  String get failedToDeleteDonation => 'Failed to delete donation';
+
+  @override
+  String networkErrorMessage(String error) {
+    return 'Network error: $error';
+  }
+
+  @override
+  String get startMakingDifferenceMessage =>
+      'Start making a difference by creating your first donation';
+
+  @override
+  String get tryAdjustingFilters =>
+      'Try adjusting your filters or search terms';
+
+  @override
+  String get beFirstToDonate => 'Be the first to make a donation!';
+
+  @override
+  String get unableToLoadProfile => 'Unable to load profile';
+
+  @override
+  String get profileInformation => 'Profile Information';
+
+  @override
+  String get notProvided => 'Not provided';
+
+  @override
+  String get profilePicture => 'Profile Picture';
+
+  @override
+  String get choosePhotoOfYourself => 'Choose a clear photo of yourself';
+
+  @override
+  String get failedToUploadAvatar => 'Failed to upload avatar';
+
+  @override
+  String get administrator => 'Administrator';
+
+  @override
+  String get user => 'User';
+
+  @override
+  String get basicNotificationSettings => 'Basic Notification Settings';
+
+  @override
+  String get enableNotifications => 'Enable Notifications';
+
+  @override
+  String get showNotificationsInApp => 'Show notifications within the app';
+
+  @override
+  String get messageNotifications => 'Message Notifications';
+
+  @override
+  String get getNotifiedNewMessages =>
+      'Get notified when you receive new messages';
+
+  @override
+  String get resetToDefaults => 'Reset to Defaults';
+
+  @override
+  String get noRequestsYet => 'No requests yet';
+
+  @override
+  String noFilteredRequests(String filter) {
+    return 'No $filter requests';
+  }
+
+  @override
+  String get startBrowsingDonations =>
+      'Start browsing donations to make requests';
+
+  @override
+  String get tryAdjustingFilterOrBrowse =>
+      'Try adjusting your filter or browse more donations';
+
+  @override
+  String get requestTimeline => 'Request Timeline';
+
+  @override
+  String get markAsReceived => 'Mark as Received';
+
+  @override
+  String get noMessageProvided => 'No message provided';
+
+  @override
+  String get noDonationsAvailable => 'No donations available';
+
+  @override
+  String get checkBackLater => 'Check back later for new donations';
+
+  @override
+  String get browseAndRequestItems =>
+      'Browse donations and request items you need';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get failedToSendRequest => 'Failed to send request';
+
+  @override
+  String requestingDonationFrom(String title, String donor) {
+    return 'You are requesting \"$title\" from $donor.';
+  }
+
+  @override
+  String get hide => 'Hide';
+
+  @override
+  String get show => 'Show';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get statusLabel => 'Status';
+
+  @override
+  String get donationId => 'Donation ID';
+
+  @override
+  String get yourMessage => 'Your message:';
+
+  @override
+  String get rejectionReasonLabel => 'Rejection Reason:';
+
+  @override
+  String congratulationsMessage(String milestone) {
+    return '🎉 Congratulations! You\'ve reached $milestone donations!';
+  }
+
+  @override
+  String startConversationWith(String name) {
+    return 'Start a conversation with $name';
+  }
+
+  @override
+  String get attachFile => 'Attach File';
+
+  @override
+  String failedToPickImage(String error) {
+    return 'Failed to pick image: $error';
+  }
+
+  @override
+  String failedToTakePhoto(String error) {
+    return 'Failed to take photo: $error';
+  }
+
+  @override
+  String get sendingImage => 'Sending image...';
+
+  @override
+  String get imageSizeMustBeLess => 'Image size must be less than 5MB';
+
+  @override
+  String failedToUploadImage(String error) {
+    return 'Failed to upload image: $error';
+  }
+
+  @override
+  String get failedToGetImageUrl => 'Failed to get uploaded image URL';
+
+  @override
+  String get failedToSendImageMessage => 'Failed to send image message';
+
+  @override
+  String failedToSendImage(String error) {
+    return 'Failed to send image: $error';
+  }
+
+  @override
+  String get requestSentNotification =>
+      'Request sent! The donor will be notified.';
+
+  @override
+  String get donorWillSeeContactInfo =>
+      'The donor will see your contact information and can approve or decline your request.';
+
+  @override
+  String get unknownStatus => 'Unknown';
+
+  @override
+  String get good => 'Good';
+
+  @override
+  String errorLoadingDashboard(String error) {
+    return 'Error loading dashboard: $error';
+  }
+
+  @override
+  String get noPermissionAccess =>
+      'You do not have permission to access this page.';
+
+  @override
+  String get overviewTitle => 'Overview';
+
+  @override
+  String get totalUsersCard => 'Total Users';
+
+  @override
+  String get pendingRequestsCard => 'Pending Requests';
+
+  @override
+  String get totalDonationsCard => 'Total Donations';
+
+  @override
+  String get completedRequestsCard => 'Completed Requests';
+
+  @override
+  String get quickActionsTitle => 'Quick Actions';
+
+  @override
+  String get manageUsersAction => 'Manage Users';
+
+  @override
+  String get reviewRequestsAction => 'Review Requests';
+
+  @override
+  String get recentUsersTitle => 'Recent Users';
+
+  @override
+  String get pendingRequestsTitle => 'Pending Requests';
+
+  @override
+  String requestNumber(String id) {
+    return 'Request #$id';
+  }
+
+  @override
+  String get noMessage => 'No message';
+
+  @override
+  String get givingBridge => 'GivingBridge';
+
+  @override
+  String allUsersCount(int count) {
+    return 'All Users ($count)';
+  }
+
+  @override
+  String allDonationsCount(int count) {
+    return 'All Donations ($count)';
+  }
+
+  @override
+  String get reviewAction => 'Review';
+
+  @override
+  String byDonor(String donor, String category) {
+    return 'By $donor • $category';
+  }
+
+  @override
+  String byRequester(String requester, String category) {
+    return 'By $requester • $category';
+  }
+
+  @override
+  String get noUsersMatchCriteria => 'No users match your search criteria';
+
+  @override
+  String get noUsersFoundInSystem => 'No users found in the system';
+
+  @override
+  String get noDonationsMatchCriteria =>
+      'No donations match your search criteria';
+
+  @override
+  String get noDonationsFoundInSystem => 'No donations found in the system';
+
+  @override
   String get donorsCountStatic => '1000+ Donors';
 
   @override
@@ -1937,12 +2276,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get likeNew => 'Like New';
 
   @override
-  String get good => 'Good';
-
-  @override
-  String get new => 'New';
-
-  @override
   String get eightDonationsToday => '8 donations today';
 
   @override
@@ -1988,13 +2321,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterPresetSaved => 'Filter preset saved';
 
   @override
-  String get verifiedOnly => 'Verified only';
+  String get verifiedOnly => 'Verified Only';
 
   @override
   String get showOnlyVerifiedItems => 'Show only verified items';
 
   @override
-  String get urgentOnly => 'Urgent only';
+  String get urgentOnly => 'Urgent Only';
 
   @override
   String get showOnlyUrgentRequests => 'Show only urgent requests';
@@ -2056,7 +2389,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get order => 'Order';
 
   @override
-  String get searchDonationsCategoriesLocations => 'Search donations, categories, locations...';
+  String get searchDonationsCategoriesLocations =>
+      'Search donations, categories, locations...';
 
   @override
   String get tellDonorWhyYouNeed => 'Tell the donor why you need this...';
@@ -2065,7 +2399,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageOptional => 'Message (Optional)';
 
   @override
-  String get tellDonorWhyYouNeedDonation => 'Tell the donor why you need this donation...';
+  String get tellDonorWhyYouNeedDonation =>
+      'Tell the donor why you need this donation...';
 
   @override
   String get searchUsers => 'Search users...';
@@ -2077,52 +2412,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectHeartsShareHopeTitle => 'Connect Hearts, Share Hope';
 
   @override
-  String get joinCommunityDescription => 'Join our community of generous donors and those in need. Make a difference with every donation, create lasting connections, and build a better world together.';
+  String get joinCommunityDescription =>
+      'Join our community of generous donors and those in need. Make a difference with every donation, create lasting connections, and build a better world together.';
 
   @override
   String get easyDonationsTitle => 'Easy Donations';
 
   @override
-  String get easyDonationsDescription => 'Simple and secure donation process with just a few clicks.';
+  String get easyDonationsDescription =>
+      'Simple and secure donation process with just a few clicks.';
 
   @override
   String get smartMatchingTitle => 'Smart Matching';
 
   @override
-  String get smartMatchingDescription => 'Find the perfect donation requests that match your interests.';
+  String get smartMatchingDescription =>
+      'Find the perfect donation requests that match your interests.';
 
   @override
   String get verifiedUsersTitle => 'Verified Users';
 
   @override
-  String get verifiedUsersDescription => 'All users are verified to ensure safe and trustworthy donations.';
+  String get verifiedUsersDescription =>
+      'All users are verified to ensure safe and trustworthy donations.';
 
   @override
   String get impactTrackingTitle => 'Impact Tracking';
 
   @override
-  String get impactTrackingDescription => 'Track your donation impact and see the difference you make.';
+  String get impactTrackingDescription =>
+      'Track your donation impact and see the difference you make.';
 
   @override
   String get whyChooseGivingBridgeTitle => 'Why Choose Giving Bridge?';
 
   @override
-  String get platformMakesEasyDescription => 'Our platform makes it easy to connect donors with those in need, creating meaningful relationships and lasting impact.';
+  String get platformMakesEasyDescription =>
+      'Our platform makes it easy to connect donors with those in need, creating meaningful relationships and lasting impact.';
 
   @override
   String get readyToMakeDifferenceTitle => 'Ready to Make a Difference?';
 
   @override
-  String get joinThousandsDescription => 'Join thousands of users who are already making a positive impact in their communities.';
+  String get joinThousandsDescription =>
+      'Join thousands of users who are already making a positive impact in their communities.';
 
   @override
-  String get connectingHeartsChangingLives => 'Connecting hearts, changing lives, one donation at a time.';
+  String get connectingHeartsChangingLives =>
+      'Connecting hearts, changing lives, one donation at a time.';
 
   @override
   String get switchToEnglish => 'Switch to English';
 
   @override
   String get switchToArabic => 'Switch to Arabic';
+
+  @override
+  String get searchHistory => 'Search History';
 
   @override
   String get noSearchHistory => 'No search history';
@@ -2134,10 +2480,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nameTooShortValidation => 'Name must be at least 2 characters';
 
   @override
-  String get passwordTooShortValidation => 'Password must be at least 8 characters';
+  String get passwordTooShortValidation =>
+      'Password must be at least 8 characters';
 
   @override
-  String get passwordMustContainUppercase => 'Password must contain at least one uppercase letter';
+  String get passwordMustContainUppercase => 'Password must contain uppercase';
 
   @override
   String get makeDifferenceToday => 'Make a Difference Today';
@@ -2188,13 +2535,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterByCategory => 'Filter by category';
 
   @override
-  String get requestApprovedDescription => 'Sarah approved your request for winter clothes';
+  String get requestApprovedDescription =>
+      'Sarah approved your request for winter clothes';
 
   @override
   String get newDonationAvailableTitle => 'New donation available';
 
   @override
-  String get newDonationAvailableDescription => 'Food items posted in your area';
+  String get newDonationAvailableDescription =>
+      'Food items posted in your area';
 
   @override
   String get messageFromDonor => 'Message from donor';
@@ -2206,13 +2555,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestPendingTitle => 'Request pending';
 
   @override
-  String get requestPendingDescription => 'Your book request is awaiting approval';
+  String get requestPendingDescription =>
+      'Your book request is awaiting approval';
 
   @override
   String get recentActivityTitle => 'Recent Activity';
 
   @override
-  String get searchDonationsByTitle => 'Search donations by title, description, or location...';
+  String get searchDonationsByTitle =>
+      'Search donations by title, description, or location...';
 
   @override
   String get yourProgress => 'Your Progress';
@@ -2338,13 +2689,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordTooWeak => 'Password is too weak';
 
   @override
-  String get passwordMustContainLowercase => 'Password must contain a lowercase letter';
+  String get passwordMustContainLowercase =>
+      'Password must contain a lowercase letter';
 
   @override
   String get passwordMustContainNumber => 'Password must contain a number';
 
   @override
-  String get passwordMustContainSpecialChar => 'Password must contain a special character';
+  String get passwordMustContainSpecialChar =>
+      'Password must contain a special character';
 
   @override
   String get nameRequired => 'Name is required';
@@ -2389,7 +2742,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get descriptionRequired => 'Description is required';
 
   @override
-  String get descriptionTooLong => 'Description is too long (maximum 1000 characters)';
+  String get descriptionTooLong =>
+      'Description is too long (maximum 1000 characters)';
 
   @override
   String get categoryRequired => 'Category is required';
@@ -2818,14 +3172,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noRouteDefinedForPath => 'No route defined for this path';
 
   @override
-  String errorLoadingDashboard(String error) {
-    return 'Error loading dashboard: $error';
-  }
-
-  @override
-  String get noPermissionAccess => 'You do not have permission to access this page.';
-
-  @override
   String errorLoadingRequests(String error) {
     return 'Error loading requests: $error';
   }
@@ -2862,11 +3208,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminDashboard => 'Admin Dashboard';
 
   @override
-  String requestNumber(String id) {
-    return 'Request #$id';
-  }
-
-  @override
   String get noInternetConnection => 'No internet connection';
 
   @override
@@ -2899,7 +3240,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get searchByNameEmailLocation => 'Search by name, email, or location...';
+  String get searchByNameEmailLocation =>
+      'Search by name, email, or location...';
 
   @override
   String get failedToSearchUsers => 'Failed to search users';
@@ -2975,9 +3317,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get advancedFilters => 'Advanced Filters';
 
   @override
-  String activeFilters(int count) {
-    return '$count active';
-  }
+  String get activeFilters => 'Active Filters';
 
   @override
   String get reasonOptional => 'Reason (Optional)';
@@ -2986,7 +3326,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whyBlockingUser => 'Why are you blocking this user?';
 
   @override
-  String get blockingUserWarning => 'Blocking this user will prevent them from contacting you and viewing your donations.';
+  String get blockingUserWarning =>
+      'Blocking this user will prevent them from contacting you and viewing your donations.';
 
   @override
   String get failedToBlockUser => 'Failed to block user';
@@ -3018,43 +3359,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectCategory => 'Select Category';
 
   @override
-  String get startMakingDifferenceFirst => 'Start making a difference by creating your first donation';
+  String get startMakingDifferenceFirst =>
+      'Start making a difference by creating your first donation';
 
   @override
-  String get noRequestsYet => 'No requests yet';
-
-  @override
-  String get browseAvailableDonations => 'Browse available donations and request items you need';
+  String get browseAvailableDonations =>
+      'Browse available donations and request items you need';
 
   @override
   String get noResultsFound => 'No results found';
 
   @override
-  String get tryAdjustingFilters => 'Try adjusting your filters or search terms';
+  String get noPermissionPage =>
+      'You don\'t have permission to access this page';
 
   @override
-  String get noUsersMatchCriteria => 'No users match your search criteria';
-
-  @override
-  String get noDonationsMatchCriteria => 'No donations match your search criteria';
-
-  @override
-  String get noPermissionPage => 'You do not have permission to access this page.';
-
-  @override
-  String get filterByStatus => 'Filter by status: ';
+  String get filterByStatus => 'Filter by Status:';
 
   @override
   String get allStatuses => 'All Statuses';
 
   @override
-  String fromUser(String name) {
-    return 'From: $name';
+  String fromUser(String user) {
+    return 'From: $user';
   }
 
   @override
-  String toUser(String name) {
-    return 'To: $name';
+  String toUser(String user) {
+    return 'To: $user';
   }
 
   @override
@@ -3066,7 +3398,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get filterByRole => 'Filter by role: ';
+  String get filterByRole => 'Filter by Role:';
 
   @override
   String get allRoles => 'All Roles';
@@ -3118,7 +3450,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockUserTitle => 'Block User';
 
   @override
-  String get blockUserWarning => 'Blocking this user will prevent them from contacting you and viewing your donations.';
+  String get blockUserWarning =>
+      'Blocking this user will prevent them from contacting you and viewing your donations.';
 
   @override
   String get blockUserReasonLabel => 'Reason (Optional)';
@@ -3158,7 +3491,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationsWithFilters => 'Donations with Filters';
 
   @override
-  String get noFiltersApplied => 'No filters applied. Showing all donations.';
+  String get noFiltersApplied => 'No filters applied';
 
   @override
   String get yourImpact => 'Your Impact';
@@ -3189,19 +3522,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetNotificationSettings => 'Reset Notification Settings';
 
   @override
-  String get resetNotificationConfirm => 'This will reset all notification settings to their default values. Are you sure?';
+  String get resetNotificationConfirm =>
+      'This will reset all notification settings to their default values. Are you sure?';
 
   @override
-  String get notificationSettingsReset => 'Notification settings reset to defaults';
+  String get notificationSettingsReset =>
+      'Notification settings reset to defaults';
 
   @override
-  String get pushNotificationsDesc => 'Receive push notifications on your device';
+  String get pushNotificationsDesc =>
+      'Receive push notifications on your device';
 
   @override
   String get emailNotificationsDesc => 'Receive notifications via email';
-
-  @override
-  String get messageNotifications => 'Message Notifications';
 
   @override
   String get messageNotificationsDesc => 'Get notified about new messages';
@@ -3240,13 +3573,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteNotification => 'Delete Notification';
 
   @override
-  String get deleteNotificationConfirm => 'Are you sure you want to delete this notification?';
+  String get deleteNotificationConfirm =>
+      'Are you sure you want to delete this notification?';
 
   @override
   String get syncCompletedSuccess => 'Sync completed successfully';
-
-  @override
-  String get givingBridge => 'GivingBridge';
 
   @override
   String get pleaseSelectReason => 'Please select a reason for reporting';
@@ -3266,19 +3597,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get nameMustBeAtLeast2Characters => 'Name must be at least 2 characters';
+  String get nameMustBeAtLeast2Characters =>
+      'Name must be at least 2 characters';
 
   @override
-  String get passwordMustBeAtLeast8Characters => 'Password must be at least 8 characters';
+  String get passwordMustBeAtLeast8Characters =>
+      'Password must be at least 8 characters';
 
   @override
   String get requestApprovedTitle => 'Request approved';
-
-  @override
-  String get noUsersFoundInSystem => 'No users found in the system';
-
-  @override
-  String get noDonationsFoundInSystem => 'No donations found in the system';
 
   @override
   String get allDonations => 'All donations';
@@ -3302,7 +3629,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationMarkedComplete => 'Donation marked complete';
 
   @override
-  String get donationMarkedCompleteDescription => 'Your book donation was successfully delivered';
+  String get donationMarkedCompleteDescription =>
+      'Your book donation was successfully delivered';
 
   @override
   String get itemViewed => 'Item viewed';
@@ -3320,10 +3648,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatWithRecipients => 'Chat with recipients';
 
   @override
-  String get searchDonationsByTitleDescription => 'Search donations by title, description, or category...';
+  String get searchDonationsByTitleDescription =>
+      'Search donations by title, description, or category...';
 
   @override
-  String get tryAdjustingSearchFilters => 'Try adjusting your search or filters';
+  String get tryAdjustingSearchFilters =>
+      'Try adjusting your search or filters';
 
   @override
   String get clearAllFilters => 'Clear all filters';
@@ -3342,4 +3672,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failedToUpdateDonation => 'Failed to update donation';
+
+  @override
+  String get createdLabel => 'Created';
+
+  @override
+  String createdAt(String date) {
+    return 'Created: $date';
+  }
+
+  @override
+  String get receiverLabel => 'Receiver';
+
+  @override
+  String get donorLabel => 'Donor';
+
+  @override
+  String get messageLabel => 'Message';
+
+  @override
+  String get respondedLabel => 'Responded';
+
+  @override
+  String get unknownUser => 'Unknown';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get phoneLabel => 'Phone';
+
+  @override
+  String get locationLabel => 'Location';
+
+  @override
+  String get joinedLabel => 'Joined';
+
+  @override
+  String joinedDate(String date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String get totalImpact => 'Total Impact';
+
+  @override
+  String get donationsStat => 'Donations';
+
+  @override
+  String get peopleHelpedStat => 'People Helped';
+
+  @override
+  String get donationCategoriesStat => 'Donation Categories';
+
+  @override
+  String get donationNumberPrefix => 'Donation #';
+
+  @override
+  String get filterResults => 'Filter Results';
+
+  @override
+  String get currentFilterConfiguration => 'Current Filter Configuration';
+
+  @override
+  String get searchQuery => 'Search Query';
+
+  @override
+  String get statuses => 'Statuses';
+
+  @override
+  String get locations => 'Locations';
+
+  @override
+  String get pageSize => 'Page Size';
+
+  @override
+  String get tenThousandPlus => '10,000+';
+
+  @override
+  String get fiveThousandPlus => '5,000+';
+
+  @override
+  String get fiftyPlus => '50+';
+
+  @override
+  String get donationsBrandingStat => 'Donations';
+
+  @override
+  String get usersBrandingStat => 'Users';
+
+  @override
+  String get citiesBrandingStat => 'Cities';
+
+  @override
+  String get passwordMinLength => 'Password must be at least 8 characters';
+
+  @override
+  String get signInToAccount => 'Sign In to your';
+
+  @override
+  String get donationNumber => 'Donation #';
+
+  @override
+  String get cities => 'Cities';
 }

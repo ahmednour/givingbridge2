@@ -574,7 +574,7 @@ class _LandingScreenState extends State<LandingScreen>
                     const SizedBox(width: DesignSystem.spaceXXXL),
                     Expanded(
                       flex: isLargeDesktop ? 5 : 4,
-                      child: _buildHeroIllustration(isDark),
+                      child: _buildHeroIllustration(isDark, l10n),
                     ),
                   ],
                 )
@@ -582,7 +582,7 @@ class _LandingScreenState extends State<LandingScreen>
                   children: [
                     _buildHeroContent(theme, isDesktop, l10n),
                     const SizedBox(height: DesignSystem.spaceXXL),
-                    _buildHeroIllustration(isDark),
+                    _buildHeroIllustration(isDark, l10n),
                   ],
                 ),
         ),
@@ -756,7 +756,7 @@ class _LandingScreenState extends State<LandingScreen>
     );
   }
 
-  Widget _buildHeroIllustration(bool isDark) {
+  Widget _buildHeroIllustration(bool isDark, AppLocalizations l10n) {
     return Stack(
       children: [
         // Main image container
@@ -2128,7 +2128,7 @@ class _LandingScreenState extends State<LandingScreen>
       {
         'title': l10n.riceCannedGoods,
         'category': l10n.food,
-        'condition': l10n.new,
+        'condition': l10n.newCondition,
         'donorName': l10n.localBusiness,
         'location': l10n.nasrCity,
         'isNew': true,

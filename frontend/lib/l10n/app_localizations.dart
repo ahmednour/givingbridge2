@@ -62,7 +62,8 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,7 +84,8 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -3362,7 +3365,7 @@ abstract class AppLocalizations {
   /// No description provided for @fairCondition.
   ///
   /// In en, this message translates to:
-  /// **'Fair Condition'**
+  /// **'Fair'**
   String get fairCondition;
 
   /// No description provided for @excellentCondition.
@@ -3677,6 +3680,492 @@ abstract class AppLocalizations {
   /// **'Rahma'**
   String get rahma;
 
+  /// No description provided for @deleteConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\"? This action cannot be undone.'**
+  String deleteConfirmMessage(String title);
+
+  /// No description provided for @donationDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation deleted successfully'**
+  String get donationDeletedSuccessfully;
+
+  /// No description provided for @failedToDeleteDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete donation'**
+  String get failedToDeleteDonation;
+
+  /// No description provided for @networkErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error: {error}'**
+  String networkErrorMessage(String error);
+
+  /// No description provided for @startMakingDifferenceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Start making a difference by creating your first donation'**
+  String get startMakingDifferenceMessage;
+
+  /// No description provided for @tryAdjustingFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your filters or search terms'**
+  String get tryAdjustingFilters;
+
+  /// No description provided for @beFirstToDonate.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to make a donation!'**
+  String get beFirstToDonate;
+
+  /// No description provided for @unableToLoadProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load profile'**
+  String get unableToLoadProfile;
+
+  /// No description provided for @profileInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Information'**
+  String get profileInformation;
+
+  /// No description provided for @notProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get notProvided;
+
+  /// No description provided for @profilePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Picture'**
+  String get profilePicture;
+
+  /// No description provided for @choosePhotoOfYourself.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a clear photo of yourself'**
+  String get choosePhotoOfYourself;
+
+  /// No description provided for @failedToUploadAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload avatar'**
+  String get failedToUploadAvatar;
+
+  /// No description provided for @administrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get administrator;
+
+  /// No description provided for @user.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get user;
+
+  /// No description provided for @basicNotificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Notification Settings'**
+  String get basicNotificationSettings;
+
+  /// No description provided for @enableNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Notifications'**
+  String get enableNotifications;
+
+  /// No description provided for @showNotificationsInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show notifications within the app'**
+  String get showNotificationsInApp;
+
+  /// No description provided for @messageNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Message Notifications'**
+  String get messageNotifications;
+
+  /// No description provided for @getNotifiedNewMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified when you receive new messages'**
+  String get getNotifiedNewMessages;
+
+  /// No description provided for @resetToDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to Defaults'**
+  String get resetToDefaults;
+
+  /// No description provided for @noRequestsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet'**
+  String get noRequestsYet;
+
+  /// No description provided for @noFilteredRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No {filter} requests'**
+  String noFilteredRequests(String filter);
+
+  /// No description provided for @startBrowsingDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'Start browsing donations to make requests'**
+  String get startBrowsingDonations;
+
+  /// No description provided for @tryAdjustingFilterOrBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your filter or browse more donations'**
+  String get tryAdjustingFilterOrBrowse;
+
+  /// No description provided for @requestTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Timeline'**
+  String get requestTimeline;
+
+  /// No description provided for @markAsReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Received'**
+  String get markAsReceived;
+
+  /// No description provided for @noMessageProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'No message provided'**
+  String get noMessageProvided;
+
+  /// No description provided for @noDonationsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No donations available'**
+  String get noDonationsAvailable;
+
+  /// No description provided for @checkBackLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back later for new donations'**
+  String get checkBackLater;
+
+  /// No description provided for @browseAndRequestItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse donations and request items you need'**
+  String get browseAndRequestItems;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// No description provided for @failedToSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send request'**
+  String get failedToSendRequest;
+
+  /// No description provided for @requestingDonationFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'You are requesting \"{title}\" from {donor}.'**
+  String requestingDonationFrom(String title, String donor);
+
+  /// No description provided for @hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hide;
+
+  /// No description provided for @show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get show;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
+
+  /// No description provided for @donationId.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation ID'**
+  String get donationId;
+
+  /// No description provided for @yourMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message:'**
+  String get yourMessage;
+
+  /// No description provided for @rejectionReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejection Reason:'**
+  String get rejectionReasonLabel;
+
+  /// No description provided for @congratulationsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 Congratulations! You\'ve reached {milestone} donations!'**
+  String congratulationsMessage(String milestone);
+
+  /// No description provided for @startConversationWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation with {name}'**
+  String startConversationWith(String name);
+
+  /// No description provided for @attachFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach File'**
+  String get attachFile;
+
+  /// No description provided for @failedToPickImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to pick image: {error}'**
+  String failedToPickImage(String error);
+
+  /// No description provided for @failedToTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to take photo: {error}'**
+  String failedToTakePhoto(String error);
+
+  /// No description provided for @sendingImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending image...'**
+  String get sendingImage;
+
+  /// No description provided for @imageSizeMustBeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Image size must be less than 5MB'**
+  String get imageSizeMustBeLess;
+
+  /// No description provided for @failedToUploadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload image: {error}'**
+  String failedToUploadImage(String error);
+
+  /// No description provided for @failedToGetImageUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to get uploaded image URL'**
+  String get failedToGetImageUrl;
+
+  /// No description provided for @failedToSendImageMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send image message'**
+  String get failedToSendImageMessage;
+
+  /// No description provided for @failedToSendImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send image: {error}'**
+  String failedToSendImage(String error);
+
+  /// No description provided for @requestSentNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent! The donor will be notified.'**
+  String get requestSentNotification;
+
+  /// No description provided for @donorWillSeeContactInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The donor will see your contact information and can approve or decline your request.'**
+  String get donorWillSeeContactInfo;
+
+  /// No description provided for @unknownStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknownStatus;
+
+  /// No description provided for @good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get good;
+
+  /// No description provided for @errorLoadingDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading dashboard: {error}'**
+  String errorLoadingDashboard(String error);
+
+  /// No description provided for @noPermissionAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to access this page.'**
+  String get noPermissionAccess;
+
+  /// No description provided for @overviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overviewTitle;
+
+  /// No description provided for @totalUsersCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Users'**
+  String get totalUsersCard;
+
+  /// No description provided for @pendingRequestsCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Requests'**
+  String get pendingRequestsCard;
+
+  /// No description provided for @totalDonationsCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Donations'**
+  String get totalDonationsCard;
+
+  /// No description provided for @completedRequestsCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed Requests'**
+  String get completedRequestsCard;
+
+  /// No description provided for @quickActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActionsTitle;
+
+  /// No description provided for @manageUsersAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Users'**
+  String get manageUsersAction;
+
+  /// No description provided for @reviewRequestsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Requests'**
+  String get reviewRequestsAction;
+
+  /// No description provided for @recentUsersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Users'**
+  String get recentUsersTitle;
+
+  /// No description provided for @pendingRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Requests'**
+  String get pendingRequestsTitle;
+
+  /// No description provided for @requestNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Request #{id}'**
+  String requestNumber(String id);
+
+  /// No description provided for @noMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No message'**
+  String get noMessage;
+
+  /// No description provided for @givingBridge.
+  ///
+  /// In en, this message translates to:
+  /// **'GivingBridge'**
+  String get givingBridge;
+
+  /// All users with count
+  ///
+  /// In en, this message translates to:
+  /// **'All Users ({count})'**
+  String allUsersCount(int count);
+
+  /// All donations with count
+  ///
+  /// In en, this message translates to:
+  /// **'All Donations ({count})'**
+  String allDonationsCount(int count);
+
+  /// No description provided for @reviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewAction;
+
+  /// Donation by donor and category
+  ///
+  /// In en, this message translates to:
+  /// **'By {donor} • {category}'**
+  String byDonor(String donor, String category);
+
+  /// Request by requester and category
+  ///
+  /// In en, this message translates to:
+  /// **'By {requester} • {category}'**
+  String byRequester(String requester, String category);
+
+  /// No description provided for @noUsersMatchCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'No users match your search criteria'**
+  String get noUsersMatchCriteria;
+
+  /// No description provided for @noUsersFoundInSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found in the system'**
+  String get noUsersFoundInSystem;
+
+  /// No description provided for @noDonationsMatchCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'No donations match your search criteria'**
+  String get noDonationsMatchCriteria;
+
+  /// No description provided for @noDonationsFoundInSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'No donations found in the system'**
+  String get noDonationsFoundInSystem;
+
   /// No description provided for @donorsCountStatic.
   ///
   /// In en, this message translates to:
@@ -3881,18 +4370,6 @@ abstract class AppLocalizations {
   /// **'Like New'**
   String get likeNew;
 
-  /// No description provided for @good.
-  ///
-  /// In en, this message translates to:
-  /// **'Good'**
-  String get good;
-
-  /// No description provided for @new.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get new;
-
   /// No description provided for @eightDonationsToday.
   ///
   /// In en, this message translates to:
@@ -3983,10 +4460,10 @@ abstract class AppLocalizations {
   /// **'Filter preset saved'**
   String get filterPresetSaved;
 
-  /// No description provided for @verifiedOnly.
+  /// Label for verified only filter
   ///
   /// In en, this message translates to:
-  /// **'Verified only'**
+  /// **'Verified Only'**
   String get verifiedOnly;
 
   /// No description provided for @showOnlyVerifiedItems.
@@ -3995,10 +4472,10 @@ abstract class AppLocalizations {
   /// **'Show only verified items'**
   String get showOnlyVerifiedItems;
 
-  /// No description provided for @urgentOnly.
+  /// Label for urgent only filter
   ///
   /// In en, this message translates to:
-  /// **'Urgent only'**
+  /// **'Urgent Only'**
   String get urgentOnly;
 
   /// No description provided for @showOnlyUrgentRequests.
@@ -4103,7 +4580,7 @@ abstract class AppLocalizations {
   /// **'Max Amount'**
   String get maxAmount;
 
-  /// No description provided for @sortBy.
+  /// Label for sort by option
   ///
   /// In en, this message translates to:
   /// **'Sort By'**
@@ -4253,6 +4730,12 @@ abstract class AppLocalizations {
   /// **'Switch to Arabic'**
   String get switchToArabic;
 
+  /// No description provided for @searchHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search History'**
+  String get searchHistory;
+
   /// No description provided for @noSearchHistory.
   ///
   /// In en, this message translates to:
@@ -4277,10 +4760,10 @@ abstract class AppLocalizations {
   /// **'Password must be at least 8 characters'**
   String get passwordTooShortValidation;
 
-  /// No description provided for @passwordMustContainUppercase.
+  /// Password validation message for uppercase requirement
   ///
   /// In en, this message translates to:
-  /// **'Password must contain at least one uppercase letter'**
+  /// **'Password must contain uppercase'**
   String get passwordMustContainUppercase;
 
   /// No description provided for @makeDifferenceToday.
@@ -4367,7 +4850,7 @@ abstract class AppLocalizations {
   /// **'Contact donors'**
   String get contactDonors;
 
-  /// No description provided for @categories.
+  /// Label for categories in filter summary
   ///
   /// In en, this message translates to:
   /// **'Categories'**
@@ -5639,43 +6122,31 @@ abstract class AppLocalizations {
   /// **'No route defined for this path'**
   String get noRouteDefinedForPath;
 
-  /// No description provided for @errorLoadingDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading dashboard: {error}'**
-  String errorLoadingDashboard(String error);
-
-  /// No description provided for @noPermissionAccess.
-  ///
-  /// In en, this message translates to:
-  /// **'You do not have permission to access this page.'**
-  String get noPermissionAccess;
-
-  /// No description provided for @errorLoadingRequests.
+  /// Error message when requests fail to load
   ///
   /// In en, this message translates to:
   /// **'Error loading requests: {error}'**
   String errorLoadingRequests(String error);
 
-  /// No description provided for @errorUpdatingRequest.
+  /// Error message when request update fails
   ///
   /// In en, this message translates to:
   /// **'Error updating request: {error}'**
   String errorUpdatingRequest(String error);
 
-  /// No description provided for @errorLoadingUsers.
+  /// Error message when users fail to load
   ///
   /// In en, this message translates to:
   /// **'Error loading users: {error}'**
   String errorLoadingUsers(String error);
 
-  /// No description provided for @errorDeletingUser.
+  /// Error message when user deletion fails
   ///
   /// In en, this message translates to:
   /// **'Error deleting user: {error}'**
   String errorDeletingUser(String error);
 
-  /// No description provided for @requestUpdatedSuccessfully.
+  /// Success message when request is updated
   ///
   /// In en, this message translates to:
   /// **'Request {status} successfully'**
@@ -5698,12 +6169,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Admin Dashboard'**
   String get adminDashboard;
-
-  /// No description provided for @requestNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Request #{id}'**
-  String requestNumber(String id);
 
   /// No description provided for @noInternetConnection.
   ///
@@ -5813,7 +6278,7 @@ abstract class AppLocalizations {
   /// **'Fair'**
   String get fair;
 
-  /// No description provided for @distance.
+  /// Label for distance filter
   ///
   /// In en, this message translates to:
   /// **'Distance'**
@@ -5825,13 +6290,13 @@ abstract class AppLocalizations {
   /// **'Item Condition'**
   String get itemCondition;
 
-  /// No description provided for @dateRange.
+  /// Label for date range in filter summary
   ///
   /// In en, this message translates to:
   /// **'Date Range'**
   String get dateRange;
 
-  /// No description provided for @amountRange.
+  /// Label for amount range in filter summary
   ///
   /// In en, this message translates to:
   /// **'Amount Range'**
@@ -5897,11 +6362,11 @@ abstract class AppLocalizations {
   /// **'Advanced Filters'**
   String get advancedFilters;
 
-  /// No description provided for @activeFilters.
+  /// Label for active filters count
   ///
   /// In en, this message translates to:
-  /// **'{count} active'**
-  String activeFilters(int count);
+  /// **'Active Filters'**
+  String get activeFilters;
 
   /// No description provided for @reasonOptional.
   ///
@@ -5981,12 +6446,6 @@ abstract class AppLocalizations {
   /// **'Start making a difference by creating your first donation'**
   String get startMakingDifferenceFirst;
 
-  /// No description provided for @noRequestsYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No requests yet'**
-  String get noRequestsYet;
-
   /// No description provided for @browseAvailableDonations.
   ///
   /// In en, this message translates to:
@@ -5999,34 +6458,16 @@ abstract class AppLocalizations {
   /// **'No results found'**
   String get noResultsFound;
 
-  /// No description provided for @tryAdjustingFilters.
-  ///
-  /// In en, this message translates to:
-  /// **'Try adjusting your filters or search terms'**
-  String get tryAdjustingFilters;
-
-  /// No description provided for @noUsersMatchCriteria.
-  ///
-  /// In en, this message translates to:
-  /// **'No users match your search criteria'**
-  String get noUsersMatchCriteria;
-
-  /// No description provided for @noDonationsMatchCriteria.
-  ///
-  /// In en, this message translates to:
-  /// **'No donations match your search criteria'**
-  String get noDonationsMatchCriteria;
-
   /// No description provided for @noPermissionPage.
   ///
   /// In en, this message translates to:
-  /// **'You do not have permission to access this page.'**
+  /// **'You don\'t have permission to access this page'**
   String get noPermissionPage;
 
   /// No description provided for @filterByStatus.
   ///
   /// In en, this message translates to:
-  /// **'Filter by status: '**
+  /// **'Filter by Status:'**
   String get filterByStatus;
 
   /// No description provided for @allStatuses.
@@ -6035,17 +6476,17 @@ abstract class AppLocalizations {
   /// **'All Statuses'**
   String get allStatuses;
 
-  /// No description provided for @fromUser.
+  /// From user label
   ///
   /// In en, this message translates to:
-  /// **'From: {name}'**
-  String fromUser(String name);
+  /// **'From: {user}'**
+  String fromUser(String user);
 
-  /// No description provided for @toUser.
+  /// To user label
   ///
   /// In en, this message translates to:
-  /// **'To: {name}'**
-  String toUser(String name);
+  /// **'To: {user}'**
+  String toUser(String user);
 
   /// No description provided for @deleteUser.
   ///
@@ -6053,7 +6494,7 @@ abstract class AppLocalizations {
   /// **'Delete User'**
   String get deleteUser;
 
-  /// No description provided for @confirmDeleteUser.
+  /// Confirmation message for deleting a user
   ///
   /// In en, this message translates to:
   /// **'Are you sure you want to delete {name}?'**
@@ -6062,7 +6503,7 @@ abstract class AppLocalizations {
   /// No description provided for @filterByRole.
   ///
   /// In en, this message translates to:
-  /// **'Filter by role: '**
+  /// **'Filter by Role:'**
   String get filterByRole;
 
   /// No description provided for @allRoles.
@@ -6227,10 +6668,10 @@ abstract class AppLocalizations {
   /// **'Donations with Filters'**
   String get donationsWithFilters;
 
-  /// No description provided for @noFiltersApplied.
+  /// Message shown when no filters are active
   ///
   /// In en, this message translates to:
-  /// **'No filters applied. Showing all donations.'**
+  /// **'No filters applied'**
   String get noFiltersApplied;
 
   /// No description provided for @yourImpact.
@@ -6304,12 +6745,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receive notifications via email'**
   String get emailNotificationsDesc;
-
-  /// No description provided for @messageNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Message Notifications'**
-  String get messageNotifications;
 
   /// No description provided for @messageNotificationsDesc.
   ///
@@ -6395,12 +6830,6 @@ abstract class AppLocalizations {
   /// **'Sync completed successfully'**
   String get syncCompletedSuccess;
 
-  /// No description provided for @givingBridge.
-  ///
-  /// In en, this message translates to:
-  /// **'GivingBridge'**
-  String get givingBridge;
-
   /// No description provided for @pleaseSelectReason.
   ///
   /// In en, this message translates to:
@@ -6437,7 +6866,7 @@ abstract class AppLocalizations {
   /// **'Name must be at least 2 characters'**
   String get nameMustBeAtLeast2Characters;
 
-  /// No description provided for @passwordMustBeAtLeast8Characters.
+  /// Password validation message for minimum length
   ///
   /// In en, this message translates to:
   /// **'Password must be at least 8 characters'**
@@ -6448,18 +6877,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request approved'**
   String get requestApprovedTitle;
-
-  /// No description provided for @noUsersFoundInSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'No users found in the system'**
-  String get noUsersFoundInSystem;
-
-  /// No description provided for @noDonationsFoundInSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'No donations found in the system'**
-  String get noDonationsFoundInSystem;
 
   /// No description provided for @allDonations.
   ///
@@ -6557,19 +6974,19 @@ abstract class AppLocalizations {
   /// **'Clear all filters'**
   String get clearAllFilters;
 
-  /// No description provided for @demoDonor.
+  /// Label for demo donor login button
   ///
   /// In en, this message translates to:
   /// **'Demo Donor'**
   String get demoDonor;
 
-  /// No description provided for @demoAdmin.
+  /// Label for demo admin login button
   ///
   /// In en, this message translates to:
   /// **'Demo Admin'**
   String get demoAdmin;
 
-  /// No description provided for @demoReceiver.
+  /// Label for demo receiver login button
   ///
   /// In en, this message translates to:
   /// **'Demo Receiver'**
@@ -6586,9 +7003,208 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to update donation'**
   String get failedToUpdateDonation;
+
+  /// No description provided for @createdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get createdLabel;
+
+  /// Created at date
+  ///
+  /// In en, this message translates to:
+  /// **'Created: {date}'**
+  String createdAt(String date);
+
+  /// No description provided for @receiverLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiver'**
+  String get receiverLabel;
+
+  /// No description provided for @donorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor'**
+  String get donorLabel;
+
+  /// No description provided for @messageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get messageLabel;
+
+  /// No description provided for @respondedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Responded'**
+  String get respondedLabel;
+
+  /// No description provided for @unknownUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknownUser;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phoneLabel;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationLabel;
+
+  /// No description provided for @joinedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get joinedLabel;
+
+  /// Joined date label
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {date}'**
+  String joinedDate(String date);
+
+  /// No description provided for @totalImpact.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Impact'**
+  String get totalImpact;
+
+  /// Label for donations statistic in donor impact screen
+  ///
+  /// In en, this message translates to:
+  /// **'Donations'**
+  String get donationsStat;
+
+  /// No description provided for @peopleHelpedStat.
+  ///
+  /// In en, this message translates to:
+  /// **'People Helped'**
+  String get peopleHelpedStat;
+
+  /// No description provided for @donationCategoriesStat.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation Categories'**
+  String get donationCategoriesStat;
+
+  /// Prefix for donation ID display
+  ///
+  /// In en, this message translates to:
+  /// **'Donation #'**
+  String get donationNumberPrefix;
+
+  /// Header for filter results section
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Results'**
+  String get filterResults;
+
+  /// Header for filter configuration details
+  ///
+  /// In en, this message translates to:
+  /// **'Current Filter Configuration'**
+  String get currentFilterConfiguration;
+
+  /// Label for search query in filter summary
+  ///
+  /// In en, this message translates to:
+  /// **'Search Query'**
+  String get searchQuery;
+
+  /// Label for statuses in filter summary
+  ///
+  /// In en, this message translates to:
+  /// **'Statuses'**
+  String get statuses;
+
+  /// Label for locations in filter summary
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get locations;
+
+  /// Label for page size option
+  ///
+  /// In en, this message translates to:
+  /// **'Page Size'**
+  String get pageSize;
+
+  /// Branding statistic value for donations
+  ///
+  /// In en, this message translates to:
+  /// **'10,000+'**
+  String get tenThousandPlus;
+
+  /// Branding statistic value for users
+  ///
+  /// In en, this message translates to:
+  /// **'5,000+'**
+  String get fiveThousandPlus;
+
+  /// Branding statistic value for cities
+  ///
+  /// In en, this message translates to:
+  /// **'50+'**
+  String get fiftyPlus;
+
+  /// Branding label for donations count on login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Donations'**
+  String get donationsBrandingStat;
+
+  /// Branding label for users count on login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get usersBrandingStat;
+
+  /// Branding label for cities count on login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get citiesBrandingStat;
+
+  /// No description provided for @passwordMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get passwordMinLength;
+
+  /// No description provided for @signInToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In to your'**
+  String get signInToAccount;
+
+  /// Prefix for donation ID in request cards
+  ///
+  /// In en, this message translates to:
+  /// **'Donation #'**
+  String get donationNumber;
+
+  /// Label for cities statistic on login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get cities;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -6597,25 +7213,25 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'ar': return AppLocalizationsAr();
-    case 'en': return AppLocalizationsEn();
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

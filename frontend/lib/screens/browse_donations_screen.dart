@@ -37,15 +37,20 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounce;
 
-  final List<GBFilterOption<String>> _categoryOptions = [
-    GBFilterOption(value: 'all', label: 'All', icon: Icons.apps),
-    GBFilterOption(value: 'food', label: 'Food', icon: Icons.restaurant),
-    GBFilterOption(value: 'clothes', label: 'Clothes', icon: Icons.checkroom),
-    GBFilterOption(value: 'books', label: 'Books', icon: Icons.menu_book),
-    GBFilterOption(
-        value: 'electronics', label: 'Electronics', icon: Icons.devices),
-    GBFilterOption(value: 'other', label: 'Other', icon: Icons.category),
-  ];
+  List<GBFilterOption<String>> _getCategoryOptions(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      GBFilterOption(value: 'all', label: l10n.all, icon: Icons.apps),
+      GBFilterOption(value: 'food', label: l10n.food, icon: Icons.restaurant),
+      GBFilterOption(
+          value: 'clothes', label: l10n.clothes, icon: Icons.checkroom),
+      GBFilterOption(value: 'books', label: l10n.books, icon: Icons.menu_book),
+      GBFilterOption(
+          value: 'electronics', label: l10n.electronics, icon: Icons.devices),
+      GBFilterOption(value: 'other', label: l10n.other, icon: Icons.category),
+    ];
+  }
+
   List<String> _selectedCategories = [];
 
   @override
@@ -74,10 +79,13 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
           _applyFilters();
         });
       } else {
-        _showErrorSnackbar(response.error ?? 'Failed to load donations');
+        _showErrorSnackbar(response.error ??
+            AppLocalizations.of(context)!.failedToLoadDonations);
       }
     } catch (e) {
-      _showErrorSnackbar('Network error: ${e.toString()}');
+      _showErrorSnackbar(AppLocalizations.of(context)!
+          .networkErrorMessage
+          .replaceAll('{error}', e.toString()));
     } finally {
       setState(() {
         _isLoading = false;
@@ -176,14 +184,18 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
         );
 
         if (response.success) {
-          _showSuccessSnackbar('Request sent! The donor will be notified.');
+          _showSuccessSnackbar(
+              AppLocalizations.of(context)!.requestSentNotification);
           // Refresh donations to reflect any status changes
           _loadDonations();
         } else {
-          _showErrorSnackbar(response.error ?? 'Failed to send request');
+          _showErrorSnackbar(response.error ??
+              AppLocalizations.of(context)!.failedToSendRequest);
         }
       } catch (e) {
-        _showErrorSnackbar('Network error: ${e.toString()}');
+        _showErrorSnackbar(AppLocalizations.of(context)!
+            .networkErrorMessage
+            .replaceAll('{error}', e.toString()));
       }
     }
   }
@@ -226,7 +238,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
 
                       // Category Filters
                       GBFilterChips<String>(
-                        options: _categoryOptions,
+                        options: _getCategoryOptions(context),
                         selectedValues: _selectedCategories,
                         onChanged: _onCategorySelected,
                         multiSelect: false,
@@ -284,13 +296,14 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
   }
 
   Widget _buildEmptyState() {
+    final l10n = AppLocalizations.of(context)!;
     return GBEmptyState(
       icon: Icons.volunteer_activism,
-      title: 'No donations found',
+      title: l10n.noDonationsFound,
       message: _searchQuery.isNotEmpty || _selectedCategory != 'all'
-          ? 'Try adjusting your filters'
-          : 'Be the first to make a donation!',
-      actionLabel: 'Refresh',
+          ? l10n.tryAdjustingFilters
+          : l10n.beFirstToDonate,
+      actionLabel: l10n.refresh,
       onAction: _loadDonations,
     );
   }
@@ -433,7 +446,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
                 // Action Button (only for receivers)
                 if (user.isReceiver)
                   TouchButton(
-                    text: 'Request Donation',
+                    text: AppLocalizations.of(context)!.requestDonation,
                     onPressed: () => _requestDonation(donation),
                     size: TouchButtonSize.medium,
                     fullWidth: true,
@@ -607,7 +620,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
                   // Action Button (only for receivers)
                   if (user.isReceiver)
                     GBPrimaryButton(
-                      text: 'Request Donation',
+                      text: AppLocalizations.of(context)!.requestDonation,
                       onPressed: () => _requestDonation(donation),
                       size: GBButtonSize.small,
                       fullWidth: true,
@@ -708,7 +721,10 @@ class _RequestDialogState extends State<_RequestDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'You are requesting "${widget.donation.title}" from ${widget.donation.donorName}.',
+              AppLocalizations.of(context)!
+                  .requestingDonationFrom
+                  .replaceAll('{title}', widget.donation.title)
+                  .replaceAll('{donor}', widget.donation.donorName),
               style: DesignSystem.bodyMedium(context),
             ),
             const SizedBox(height: DesignSystem.spaceM),
@@ -725,7 +741,7 @@ class _RequestDialogState extends State<_RequestDialog> {
             ),
             const SizedBox(height: DesignSystem.spaceS),
             Text(
-              'The donor will see your contact information and can approve or decline your request.',
+              AppLocalizations.of(context)!.donorWillSeeContactInfo,
               style: DesignSystem.bodySmall(context).copyWith(
                 color: DesignSystem.textSecondary,
               ),
@@ -739,7 +755,7 @@ class _RequestDialogState extends State<_RequestDialog> {
           child: Text(AppLocalizations.of(context)!.cancel),
         ),
         GBPrimaryButton(
-          text: 'Send Request',
+          text: AppLocalizations.of(context)!.sendRequest,
           onPressed: () {
             Navigator.pop(context, {
               'confirmed': true,

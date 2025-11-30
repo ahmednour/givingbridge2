@@ -91,6 +91,8 @@ class _DonationsWithFiltersScreenState
   }
 
   Widget _buildSearchBar(FilterProvider filterProvider) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(DesignSystem.spaceM),
       color: Theme.of(context).cardColor,
@@ -110,7 +112,7 @@ class _DonationsWithFiltersScreenState
           // Search history button
           IconButton(
             icon: const Icon(Icons.history),
-            tooltip: 'Search History',
+            tooltip: l10n.searchHistory,
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -125,6 +127,8 @@ class _DonationsWithFiltersScreenState
   }
 
   Widget _buildResults(FilterProvider filterProvider) {
+    final l10n = AppLocalizations.of(context)!;
+
     // This would normally fetch and display filtered results
     // For demo purposes, we'll show the current filter state
     return Padding(
@@ -133,7 +137,7 @@ class _DonationsWithFiltersScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Filter Results',
+            l10n.filterResults,
             style: DesignSystem.headlineSmall(context).copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -141,11 +145,11 @@ class _DonationsWithFiltersScreenState
           const SizedBox(height: DesignSystem.spaceM),
           if (!filterProvider.hasActiveFilters)
             Center(
-              child: Text(AppLocalizations.of(context)!.noFiltersApplied),
+              child: Text(l10n.noFiltersApplied),
             )
           else ...[
             Text(
-              'Active Filters: ${filterProvider.activeFiltersCount}',
+              '${l10n.activeFilters}: ${filterProvider.activeFiltersCount}',
               style: DesignSystem.labelLarge(context).copyWith(
                 fontWeight: FontWeight.w600,
                 color: DesignSystem.primaryBlue,
@@ -161,7 +165,7 @@ class _DonationsWithFiltersScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Current Filter Configuration:',
+                          '${l10n.currentFilterConfiguration}:',
                           style: DesignSystem.labelLarge(context).copyWith(
                             fontWeight: FontWeight.w600,
                           ),
@@ -181,35 +185,37 @@ class _DonationsWithFiltersScreenState
   }
 
   Widget _buildFilterSummary(FilterProvider filterProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final summary = filterProvider.filterSummary;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (summary['searchQuery'].isNotEmpty)
-          _buildSummaryItem('Search Query', summary['searchQuery']),
+          _buildSummaryItem(l10n.searchQuery, summary['searchQuery']),
         if ((summary['categories'] as List).isNotEmpty)
           _buildSummaryItem(
-              'Categories', (summary['categories'] as List).join(', ')),
+              l10n.categories, (summary['categories'] as List).join(', ')),
         if ((summary['statuses'] as List).isNotEmpty)
           _buildSummaryItem(
-              'Statuses', (summary['statuses'] as List).join(', ')),
+              l10n.statuses, (summary['statuses'] as List).join(', ')),
         if ((summary['locations'] as List).isNotEmpty)
           _buildSummaryItem(
-              'Locations', (summary['locations'] as List).join(', ')),
+              l10n.locations, (summary['locations'] as List).join(', ')),
         if (summary['startDate'] != null || summary['endDate'] != null)
-          _buildSummaryItem('Date Range',
+          _buildSummaryItem(l10n.dateRange,
               '${summary['startDate'] ?? 'Any'} to ${summary['endDate'] ?? 'Any'}'),
         if (summary['minAmount'] != null || summary['maxAmount'] != null)
-          _buildSummaryItem('Amount Range',
+          _buildSummaryItem(l10n.amountRange,
               '\$${summary['minAmount'] ?? 0} - \$${summary['maxAmount'] ?? '∞'}'),
-        if (summary['verifiedOnly']) _buildSummaryItem('Verified Only', 'Yes'),
-        if (summary['urgentOnly']) _buildSummaryItem('Urgent Only', 'Yes'),
+        if (summary['verifiedOnly'])
+          _buildSummaryItem(l10n.verifiedOnly, l10n.yes),
+        if (summary['urgentOnly']) _buildSummaryItem(l10n.urgentOnly, l10n.yes),
         if (summary['distance'] != null)
-          _buildSummaryItem('Distance', '${summary['distance']} miles'),
+          _buildSummaryItem(l10n.distance, '${summary['distance']} miles'),
         _buildSummaryItem(
-            'Sort By', '${summary['sortBy']} (${summary['sortOrder']})'),
-        _buildSummaryItem('Page Size', summary['pageSize'].toString()),
+            l10n.sortBy, '${summary['sortBy']} (${summary['sortOrder']})'),
+        _buildSummaryItem(l10n.pageSize, summary['pageSize'].toString()),
       ],
     );
   }

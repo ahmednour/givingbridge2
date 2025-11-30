@@ -65,9 +65,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     color: DesignSystem.error,
                   ),
                   const SizedBox(height: 20),
-                  const Text(
-                    'Unable to load profile',
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.unableToLoadProfile,
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
@@ -76,7 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Text(AppLocalizations.of(context)!.pleaseLoginAgain),
                   const SizedBox(height: 30),
                   GBButton(
-                    text: 'Logout',
+                    text: AppLocalizations.of(context)!.logout,
                     onPressed: () async {
                       await authProvider.logout();
                       if (mounted) {
@@ -228,9 +228,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Profile Information',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.profileInformation,
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -261,16 +261,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildInfoDisplay(user) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: [
-        _buildInfoRow(Icons.person, 'Name', user.name),
+        _buildInfoRow(Icons.person, l10n.name, user.name),
         const SizedBox(height: 15),
-        _buildInfoRow(Icons.email, 'Email', user.email),
+        _buildInfoRow(Icons.email, l10n.email, user.email),
         const SizedBox(height: 15),
-        _buildInfoRow(Icons.phone, 'Phone', user.phone ?? 'Not provided'),
+        _buildInfoRow(Icons.phone, l10n.phone, user.phone ?? l10n.notProvided),
         const SizedBox(height: 15),
-        _buildInfoRow(
-            Icons.location_on, 'Location', user.location ?? 'Not provided'),
+        _buildInfoRow(Icons.location_on, l10n.location,
+            user.location ?? l10n.notProvided),
       ],
     );
   }
@@ -328,7 +329,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Please enter your name';
+                return AppLocalizations.of(context)!.pleaseEnterYourName;
               }
               return null;
             },
@@ -371,7 +372,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: GBButton(
-                  text: 'Save Changes',
+                  text: AppLocalizations.of(context)!.saveChanges,
                   onPressed: () => _saveProfile(),
                   variant: GBButtonVariant.primary,
                   size: GBButtonSize.medium,
@@ -568,8 +569,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           content: SizedBox(
             width: 400,
             child: GBImageUpload(
-              label: 'Profile Picture',
-              helperText: 'Choose a clear photo of yourself',
+              label: AppLocalizations.of(context)!.profilePicture,
+              helperText: AppLocalizations.of(context)!.choosePhotoOfYourself,
               maxSizeMB: 2.0,
               width: double.infinity,
               height: 300,
@@ -675,7 +676,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const Icon(Icons.error, color: Colors.white),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(response.error ?? 'Failed to upload avatar'),
+                    child: Text(response.error ??
+                        AppLocalizations.of(context)!.failedToUploadAvatar),
                   ),
                 ],
               ),
@@ -712,15 +714,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   String _getRoleLabel(String role) {
+    final l10n = AppLocalizations.of(context)!;
     switch (role) {
       case 'donor':
-        return 'Donor';
+        return l10n.donor;
       case 'receiver':
-        return 'Receiver';
+        return l10n.receiver;
       case 'admin':
-        return 'Administrator';
+        return l10n.administrator;
       default:
-        return 'User';
+        return l10n.user;
     }
   }
 }

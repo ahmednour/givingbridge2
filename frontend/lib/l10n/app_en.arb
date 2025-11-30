@@ -745,6 +745,232 @@
   "ukhuwah": "Ukhuwah",
   "taawun": "Taawun",
   "rahma": "Rahma",
+  "deleteConfirmMessage": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
+  "@deleteConfirmMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "donationDeletedSuccessfully": "Donation deleted successfully",
+  "failedToDeleteDonation": "Failed to delete donation",
+  "networkErrorMessage": "Network error: {error}",
+  "@networkErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noDonationsYet": "No Donations Yet",
+  "startMakingDifferenceMessage": "Start making a difference by creating your first donation",
+  "createFirstDonation": "Create First Donation",
+  "noDonationsFound": "No donations found",
+  "tryAdjustingFilters": "Try adjusting your filters",
+  "beFirstToDonate": "Be the first to make a donation!",
+  "refresh": "Refresh",
+  "unableToLoadProfile": "Unable to load profile",
+  "profileInformation": "Profile Information",
+  "name": "Name",
+  "email": "Email",
+  "phone": "Phone",
+  "notProvided": "Not provided",
+  "location": "Location",
+  "pleaseEnterYourName": "Please enter your name",
+  "saveChanges": "Save Changes",
+  "profilePicture": "Profile Picture",
+  "choosePhotoOfYourself": "Choose a clear photo of yourself",
+  "failedToUploadAvatar": "Failed to upload avatar",
+  "administrator": "Administrator",
+  "user": "User",
+  "basicNotificationSettings": "Basic Notification Settings",
+  "enableNotifications": "Enable Notifications",
+  "showNotificationsInApp": "Show notifications within the app",
+  "messageNotifications": "Message Notifications",
+  "getNotifiedNewMessages": "Get notified when you receive new messages",
+  "resetToDefaults": "Reset to Defaults",
+  "noRequestsYet": "No requests yet",
+  "noFilteredRequests": "No {filter} requests",
+  "@noFilteredRequests": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "startBrowsingDonations": "Start browsing donations to make requests",
+  "tryAdjustingFilterOrBrowse": "Try adjusting your filter or browse more donations",
+  "requestTimeline": "Request Timeline",
+  "cancelRequest": "Cancel Request",
+  "markAsReceived": "Mark as Received",
+  "availableDonations": "Available Donations",
+  "noMessageProvided": "No message provided",
+  "noDonationsAvailable": "No donations available",
+  "checkBackLater": "Check back later for new donations",
+  "browseAndRequestItems": "Browse donations and request items you need",
+  "donor": "Donor",
+  "receiver": "Receiver",
+  "camera": "Camera",
+  "gallery": "Gallery",
+  "failedToSendRequest": "Failed to send request",
+  "requestingDonationFrom": "You are requesting \"{title}\" from {donor}.",
+  "@requestingDonationFrom": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "donor": {
+        "type": "String"
+      }
+    }
+  },
+  "hide": "Hide",
+  "show": "Show",
+  "undo": "Undo",
+  "statusLabel": "Status",
+  "donationId": "Donation ID",
+  "yourMessage": "Your message:",
+  "justNow": "Just now",
+  "rejectionReasonLabel": "Rejection Reason:",
+  "congratulationsMessage": "🎉 Congratulations! You've reached {milestone} donations!",
+  "@congratulationsMessage": {
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingMessages": "Loading messages...",
+  "startConversationWith": "Start a conversation with {name}",
+  "@startConversationWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachFile": "Attach File",
+  "failedToPickImage": "Failed to pick image: {error}",
+  "@failedToPickImage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToTakePhoto": "Failed to take photo: {error}",
+  "@failedToTakePhoto": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sendingImage": "Sending image...",
+  "imageSizeMustBeLess": "Image size must be less than 5MB",
+  "failedToUploadImage": "Failed to upload image: {error}",
+  "@failedToUploadImage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToGetImageUrl": "Failed to get uploaded image URL",
+  "failedToSendImageMessage": "Failed to send image message",
+  "failedToSendImage": "Failed to send image: {error}",
+  "@failedToSendImage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestSentNotification": "Request sent! The donor will be notified.",
+  "donorWillSeeContactInfo": "The donor will see your contact information and can approve or decline your request.",
+  "unknownStatus": "Unknown",
+  "good": "Good",
+  "fairCondition": "Fair",
+  "errorLoadingDashboard": "Error loading dashboard: {error}",
+  "@errorLoadingDashboard": {
+    "description": "Error message when dashboard fails to load",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noPermissionAccess": "You don't have permission to access this page",
+  "overviewTitle": "Overview",
+  "totalUsersCard": "Total Users",
+  "pendingRequestsCard": "Pending Requests",
+  "totalDonationsCard": "Total Donations",
+  "completedRequestsCard": "Completed Requests",
+  "quickActionsTitle": "Quick Actions",
+  "manageUsersAction": "Manage Users",
+  "reviewRequestsAction": "Review Requests",
+  "recentUsersTitle": "Recent Users",
+  "pendingRequestsTitle": "Pending Requests",
+  "requestNumber": "Request #{id}",
+  "@requestNumber": {
+    "description": "Request number with ID",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "noMessage": "No message",
+  "givingBridge": "Giving Bridge",
+  "allUsersCount": "All Users ({count})",
+  "@allUsersCount": {
+    "description": "All users with count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allDonationsCount": "All Donations ({count})",
+  "@allDonationsCount": {
+    "description": "All donations with count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "claimed": "Claimed",
+  "reviewAction": "Review",
+  "byDonor": "By {donor} • {category}",
+  "@byDonor": {
+    "description": "Donation by donor and category",
+    "placeholders": {
+      "donor": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "byRequester": "By {requester} • {category}",
+  "@byRequester": {
+    "description": "Request by requester and category",
+    "placeholders": {
+      "requester": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noUsersMatchCriteria": "No users match the selected criteria",
+  "noUsersFoundInSystem": "No users found in the system",
+  "noDonationsMatchCriteria": "No donations match the selected criteria",
+  "noDonationsFoundInSystem": "No donations found in the system",
   "donorsCountStatic": "1000+ Donors",
   "donationsCountStatic": "5000+ Donations",
   "menu": "Menu",
@@ -781,7 +1007,6 @@
   "newCairo": "New Cairo",
   "likeNew": "Like New",
   "good": "Good",
-  "new": "New",
   "eightDonationsToday": "8 donations today",
   "sixtySevenPeopleHelped": "67 people helped",
   "errorUploadingAvatar": "Error uploading avatar",
@@ -850,6 +1075,7 @@
   "connectingHeartsChangingLives": "Connecting hearts, changing lives, one donation at a time.",
   "switchToEnglish": "Switch to English",
   "switchToArabic": "التبديل إلى العربية",
+  "searchHistory": "Search History",
   "noSearchHistory": "No search history",
   "nameIsRequired": "Name is required",
   "nameTooShortValidation": "Name must be at least 2 characters",
@@ -1731,5 +1957,259 @@
   "demoAdmin": "Demo Admin",
   "demoReceiver": "Demo Receiver",
   "failedToLoadDonations": "Failed to load donations",
-  "failedToUpdateDonation": "Failed to update donation"
+  "failedToUpdateDonation": "Failed to update donation",
+  "errorLoadingRequests": "Error loading requests: {error}",
+  "@errorLoadingRequests": {
+    "description": "Error message when requests fail to load",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUpdatedSuccessfully": "Request {status} successfully",
+  "@requestUpdatedSuccessfully": {
+    "description": "Success message when request is updated",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "errorUpdatingRequest": "Error updating request: {error}",
+  "@errorUpdatingRequest": {
+    "description": "Error message when request update fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noPermissionPage": "You don't have permission to access this page",
+  "filterByStatus": "Filter by Status:",
+  "allStatuses": "All Statuses",
+  "fromUser": "From: {user}",
+  "@fromUser": {
+    "description": "From user label",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "toUser": "To: {user}",
+  "@toUser": {
+    "description": "To user label",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "createdLabel": "Created",
+  "createdAt": "Created: {date}",
+  "@createdAt": {
+    "description": "Created at date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLabel": "Status",
+  "receiverLabel": "Receiver",
+  "donorLabel": "Donor",
+  "messageLabel": "Message",
+  "respondedLabel": "Responded",
+  "unknownUser": "Unknown",
+  "errorLoadingUsers": "Error loading users: {error}",
+  "@errorLoadingUsers": {
+    "description": "Error message when users fail to load",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteUser": "Delete User",
+  "confirmDeleteUser": "Are you sure you want to delete {name}?",
+  "@confirmDeleteUser": {
+    "description": "Confirmation message for deleting a user",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userDeletedSuccessfully": "User deleted successfully",
+  "errorDeletingUser": "Error deleting user: {error}",
+  "@errorDeletingUser": {
+    "description": "Error message when user deletion fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "emailLabel": "Email",
+  "phoneLabel": "Phone",
+  "locationLabel": "Location",
+  "joinedLabel": "Joined",
+  "joinedDate": "Joined {date}",
+  "@joinedDate": {
+    "description": "Joined date label",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "searchUsers": "Search users...",
+  "filterByRole": "Filter by Role:",
+  "allRoles": "All Roles",
+  "admins": "Admins",
+  "totalImpact": "Total Impact",
+  "donationsStat": "Donations",
+  "@donationsStat": {
+    "description": "Label for donations statistic in donor impact screen"
+  },
+  "peopleHelpedStat": "People Helped",
+  "donationCategoriesStat": "Donation Categories",
+  "donationNumberPrefix": "Donation #",
+  "@donationNumberPrefix": {
+    "description": "Prefix for donation ID display"
+  },
+  "filterResults": "Filter Results",
+  "noFiltersApplied": "No filters applied",
+  "activeFilters": "Active Filters",
+  "currentFilterConfiguration": "Current Filter Configuration",
+  "searchQuery": "Search Query",
+  "categories": "Categories",
+  "statuses": "Statuses",
+  "locations": "Locations",
+  "dateRange": "Date Range",
+  "amountRange": "Amount Range",
+  "verifiedOnly": "Verified Only",
+  "urgentOnly": "Urgent Only",
+  "distance": "Distance",
+  "sortBy": "Sort By",
+  "pageSize": "Page Size",
+  "tenThousandPlus": "10,000+",
+  "@tenThousandPlus": {
+    "description": "Branding statistic value for donations"
+  },
+  "fiveThousandPlus": "5,000+",
+  "@fiveThousandPlus": {
+    "description": "Branding statistic value for users"
+  },
+  "fiftyPlus": "50+",
+  "@fiftyPlus": {
+    "description": "Branding statistic value for cities"
+  },
+  "donationsBrandingStat": "Donations",
+  "@donationsBrandingStat": {
+    "description": "Branding label for donations count on login screen"
+  },
+  "usersBrandingStat": "Users",
+  "@usersBrandingStat": {
+    "description": "Branding label for users count on login screen"
+  },
+  "citiesBrandingStat": "Cities",
+  "@citiesBrandingStat": {
+    "description": "Branding label for cities count on login screen"
+  },
+  "demoDonor": "Demo Donor",
+  "demoAdmin": "Demo Admin",
+  "demoReceiver": "Demo Receiver",
+  "passwordMinLength": "Password must be at least 8 characters",
+  "passwordMustContainUppercase": "Password must contain uppercase",
+  "signInToAccount": "Sign In to your",
+  "donationNumber": "Donation #",
+  "@donationNumber": {
+    "description": "Prefix for donation ID in request cards"
+  },
+  "filterResults": "Filter Results",
+  "@filterResults": {
+    "description": "Header for filter results section"
+  },
+  "noFiltersApplied": "No filters applied",
+  "@noFiltersApplied": {
+    "description": "Message shown when no filters are active"
+  },
+  "activeFilters": "Active Filters",
+  "@activeFilters": {
+    "description": "Label for active filters count"
+  },
+  "currentFilterConfiguration": "Current Filter Configuration",
+  "@currentFilterConfiguration": {
+    "description": "Header for filter configuration details"
+  },
+  "searchQuery": "Search Query",
+  "@searchQuery": {
+    "description": "Label for search query in filter summary"
+  },
+  "categories": "Categories",
+  "@categories": {
+    "description": "Label for categories in filter summary"
+  },
+  "statuses": "Statuses",
+  "@statuses": {
+    "description": "Label for statuses in filter summary"
+  },
+  "locations": "Locations",
+  "@locations": {
+    "description": "Label for locations in filter summary"
+  },
+  "dateRange": "Date Range",
+  "@dateRange": {
+    "description": "Label for date range in filter summary"
+  },
+  "amountRange": "Amount Range",
+  "@amountRange": {
+    "description": "Label for amount range in filter summary"
+  },
+  "verifiedOnly": "Verified Only",
+  "@verifiedOnly": {
+    "description": "Label for verified only filter"
+  },
+  "urgentOnly": "Urgent Only",
+  "@urgentOnly": {
+    "description": "Label for urgent only filter"
+  },
+  "distance": "Distance",
+  "@distance": {
+    "description": "Label for distance filter"
+  },
+  "sortBy": "Sort By",
+  "@sortBy": {
+    "description": "Label for sort by option"
+  },
+  "pageSize": "Page Size",
+  "@pageSize": {
+    "description": "Label for page size option"
+  },
+  "cities": "Cities",
+  "@cities": {
+    "description": "Label for cities statistic on login screen"
+  },
+  "demoDonor": "Demo Donor",
+  "@demoDonor": {
+    "description": "Label for demo donor login button"
+  },
+  "demoAdmin": "Demo Admin",
+  "@demoAdmin": {
+    "description": "Label for demo admin login button"
+  },
+  "demoReceiver": "Demo Receiver",
+  "@demoReceiver": {
+    "description": "Label for demo receiver login button"
+  },
+  "passwordMustBeAtLeast8Characters": "Password must be at least 8 characters",
+  "@passwordMustBeAtLeast8Characters": {
+    "description": "Password validation message for minimum length"
+  },
+  "passwordMustContainUppercase": "Password must contain uppercase",
+  "@passwordMustContainUppercase": {
+    "description": "Password validation message for uppercase requirement"
+  }
 }

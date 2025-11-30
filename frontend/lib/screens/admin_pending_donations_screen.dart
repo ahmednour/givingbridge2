@@ -42,8 +42,9 @@ class _AdminPendingDonationsScreenState
         _isLoading = false;
       });
     } else {
+      final l10n = AppLocalizations.of(context)!;
       setState(() {
-        _error = response.error ?? 'Failed to load pending donations';
+        _error = response.error ?? l10n.failedToLoadPendingDonations;
         _isLoading = false;
       });
     }

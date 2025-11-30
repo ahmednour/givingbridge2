@@ -250,7 +250,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
                     const SizedBox(width: DesignSystem.spaceM),
                     Expanded(
                       child: Text(
-                        'Receiver',
+                        l10n.receiver,
                         style: DesignSystem.headlineSmall(context).copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -1220,9 +1220,9 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Available Donations',
-              style: TextStyle(
+            Text(
+              l10n.availableDonations,
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.textPrimaryColor,
@@ -1499,7 +1499,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
           ),
           const SizedBox(height: AppTheme.spacingM),
           Text(
-            request.message ?? 'No message provided',
+            request.message ?? l10n.noMessageProvided,
             style: const TextStyle(
               fontSize: 14,
               color: AppTheme.textSecondaryColor,
@@ -1550,18 +1550,18 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
               ),
             ),
             const SizedBox(height: AppTheme.spacingXL),
-            const Text(
-              'No donations available',
-              style: TextStyle(
+            Text(
+              l10n.noDonationsAvailable,
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
                 color: AppTheme.textPrimaryColor,
               ),
             ),
             const SizedBox(height: AppTheme.spacingS),
-            const Text(
-              'Check back later for new donations',
-              style: TextStyle(
+            Text(
+              l10n.checkBackLater,
+              style: const TextStyle(
                 fontSize: 14,
                 color: AppTheme.textSecondaryColor,
               ),
@@ -1597,18 +1597,18 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
               ),
             ),
             const SizedBox(height: AppTheme.spacingXL),
-            const Text(
-              'No requests yet',
-              style: TextStyle(
+            Text(
+              l10n.noRequestsYet,
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
                 color: AppTheme.textPrimaryColor,
               ),
             ),
             const SizedBox(height: AppTheme.spacingS),
-            const Text(
-              'Browse donations and request items you need',
-              style: TextStyle(
+            Text(
+              l10n.browseAndRequestItems,
+              style: const TextStyle(
                 fontSize: 14,
                 color: AppTheme.textSecondaryColor,
               ),
@@ -1684,17 +1684,17 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
   String _getStatusLabel(String status) {
     switch (status.toLowerCase()) {
       case 'pending':
-        return 'Pending';
+        return l10n.pending;
       case 'approved':
-        return 'Approved';
+        return l10n.approved;
       case 'declined':
-        return 'Declined';
+        return l10n.declined;
       case 'completed':
-        return 'Completed';
+        return l10n.completed;
       case 'cancelled':
-        return 'Cancelled';
+        return l10n.cancelled;
       default:
-        return 'Unknown';
+        return l10n.unknownStatus;
     }
   }
 

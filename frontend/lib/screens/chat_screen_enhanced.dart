@@ -459,7 +459,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
           ),
           const SizedBox(height: 16),
           Text(
-            'Loading messages...',
+            AppLocalizations.of(context)!.loadingMessages,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: DesignSystem.neutral600,
                 ),
@@ -497,7 +497,9 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
           ),
           const SizedBox(height: 12),
           Text(
-            'Start a conversation with ${widget.otherUserName}',
+            AppLocalizations.of(context)!
+                .startConversationWith
+                .replaceAll('{name}', widget.otherUserName),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: DesignSystem.neutral600,
                 ),
@@ -845,7 +847,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Attach File',
+              AppLocalizations.of(context)!.attachFile,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -855,7 +857,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
               children: [
                 Expanded(
                   child: GBButton(
-                    text: 'Camera',
+                    text: AppLocalizations.of(context)!.camera,
                     variant: GBButtonVariant.secondary,
                     leftIcon: const Icon(Icons.camera_alt, size: 20),
                     onPressed: () {
@@ -867,7 +869,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
                 const SizedBox(width: 16),
                 Expanded(
                   child: GBButton(
-                    text: 'Gallery',
+                    text: AppLocalizations.of(context)!.gallery,
                     variant: GBButtonVariant.secondary,
                     leftIcon: const Icon(Icons.photo_library, size: 20),
                     onPressed: () {
@@ -899,7 +901,9 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
         await _sendImageMessage(image);
       }
     } catch (e) {
-      _showErrorSnackbar('Failed to pick image: ${e.toString()}');
+      _showErrorSnackbar(AppLocalizations.of(context)!
+          .failedToPickImage
+          .replaceAll('{error}', e.toString()));
     }
   }
 
@@ -917,14 +921,16 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
         await _sendImageMessage(image);
       }
     } catch (e) {
-      _showErrorSnackbar('Failed to take photo: ${e.toString()}');
+      _showErrorSnackbar(AppLocalizations.of(context)!
+          .failedToTakePhoto
+          .replaceAll('{error}', e.toString()));
     }
   }
 
   Future<void> _sendImageMessage(XFile imageFile) async {
     try {
       // Show loading indicator
-      _showLoadingSnackbar('Sending image...');
+      _showLoadingSnackbar(AppLocalizations.of(context)!.sendingImage);
 
       // Get file size from XFile
       final int fileSizeInBytes = await imageFile.length();
@@ -932,7 +938,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
 
       // Check file size limit (5MB)
       if (fileSizeInMB > 5.0) {
-        _showErrorSnackbar('Image size must be less than 5MB');
+        _showErrorSnackbar(AppLocalizations.of(context)!.imageSizeMustBeLess);
         return;
       }
 
@@ -943,8 +949,9 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
       final uploadResponse = await messageProvider.uploadImage(imageFile);
 
       if (uploadResponse == null || !uploadResponse.success) {
-        _showErrorSnackbar(
-            'Failed to upload image: ${uploadResponse?.error ?? "Unknown error"}');
+        _showErrorSnackbar(AppLocalizations.of(context)!
+            .failedToUploadImage
+            .replaceAll('{error}', uploadResponse?.error ?? "Unknown error"));
         return;
       }
 
@@ -954,7 +961,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
       final fileSize = uploadResponse.data?['size'] as int?;
 
       if (imageUrl == null) {
-        _showErrorSnackbar('Failed to get uploaded image URL');
+        _showErrorSnackbar(AppLocalizations.of(context)!.failedToGetImageUrl);
         return;
       }
 
@@ -996,7 +1003,8 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
       );
 
       if (!success) {
-        _showErrorSnackbar('Failed to send image message');
+        _showErrorSnackbar(
+            AppLocalizations.of(context)!.failedToSendImageMessage);
         return;
       }
 
@@ -1011,7 +1019,9 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
         ),
       );
     } catch (e) {
-      _showErrorSnackbar('Failed to send image: ${e.toString()}');
+      _showErrorSnackbar(AppLocalizations.of(context)!
+          .failedToSendImage
+          .replaceAll('{error}', e.toString()));
     }
   }
 

@@ -56,10 +56,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-              content: Text(AppLocalizations.of(context)!
-                  .errorLoadingDashboard(e.toString()))),
+          SnackBar(content: Text(l10n.errorLoadingDashboard(e.toString()))),
         );
       }
     } finally {
@@ -70,10 +69,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
-
-    // Check if user is admin
     final l10n = AppLocalizations.of(context)!;
 
+    // Check if user is admin
     if (authProvider.user?.role != 'admin') {
       return Scaffold(
         body: Center(
@@ -107,19 +105,20 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   Widget _buildStatsCards() {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Overview',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        Text(
+          l10n.overviewTitle,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
               child: _buildStatCard(
-                'Total Users',
+                l10n.totalUsersCard,
                 _stats['totalUsers']?.toString() ?? '0',
                 Icons.people,
                 Colors.blue,
@@ -128,7 +127,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             const SizedBox(width: 16),
             Expanded(
               child: _buildStatCard(
-                'Pending Requests',
+                l10n.pendingRequestsCard,
                 _stats['pendingRequests']?.toString() ?? '0',
                 Icons.pending_actions,
                 Colors.orange,
@@ -141,7 +140,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           children: [
             Expanded(
               child: _buildStatCard(
-                'Total Donations',
+                l10n.totalDonationsCard,
                 _stats['totalDonations']?.toString() ?? '0',
                 Icons.volunteer_activism,
                 Colors.green,
@@ -150,7 +149,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             const SizedBox(width: 16),
             Expanded(
               child: _buildStatCard(
-                'Completed Requests',
+                l10n.completedRequestsCard,
                 _stats['completedRequests']?.toString() ?? '0',
                 Icons.check_circle,
                 Colors.purple,
@@ -200,19 +199,20 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   Widget _buildQuickActions() {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Quick Actions',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        Text(
+          l10n.quickActionsTitle,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
               child: _buildActionButton(
-                'Manage Users',
+                l10n.manageUsersAction,
                 Icons.people_outline,
                 () => Navigator.pushNamed(context, '/admin/users'),
               ),
@@ -220,7 +220,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             const SizedBox(width: 16),
             Expanded(
               child: _buildActionButton(
-                'Review Requests',
+                l10n.reviewRequestsAction,
                 Icons.assignment_outlined,
                 () => Navigator.pushNamed(context, '/admin/requests'),
               ),
@@ -261,9 +261,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Recent Users',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              l10n.recentUsersTitle,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             TextButton(
               onPressed: () => Navigator.pushNamed(context, '/admin/users'),
@@ -310,9 +310,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Pending Requests',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              l10n.pendingRequestsTitle,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             TextButton(
               onPressed: () => Navigator.pushNamed(context, '/admin/requests'),
@@ -330,7 +330,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               : Column(
                   children: _pendingRequests.map((request) {
                     return ListTile(
-                      title: Text(l10n.requestNumber(request.id)),
+                      title: Text(l10n.requestNumber(request.id.toString())),
                       subtitle: Text(request.message ?? l10n.noMessage),
                       trailing: Chip(
                         label: Text(request.status.toUpperCase()),

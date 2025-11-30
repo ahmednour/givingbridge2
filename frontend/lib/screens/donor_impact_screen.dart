@@ -33,6 +33,8 @@ class _DonorImpactScreenState extends State<DonorImpactScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -46,9 +48,9 @@ class _DonorImpactScreenState extends State<DonorImpactScreen> {
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
                         children: [
-                          const Text(
-                            'Total Impact',
-                            style: TextStyle(
+                          Text(
+                            l10n.totalImpact,
+                            style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -58,12 +60,12 @@ class _DonorImpactScreenState extends State<DonorImpactScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
                               _buildStatCard(
-                                'Donations',
+                                l10n.donationsStat,
                                 impactData['totalDonations'].toString(),
                                 Icons.favorite,
                               ),
                               _buildStatCard(
-                                'People Helped',
+                                l10n.peopleHelpedStat,
                                 impactData['peopleHelped'].toString(),
                                 Icons.people,
                               ),
@@ -74,9 +76,9 @@ class _DonorImpactScreenState extends State<DonorImpactScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Donation Categories',
-                    style: TextStyle(
+                  Text(
+                    l10n.donationCategoriesStat,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),

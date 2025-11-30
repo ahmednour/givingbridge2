@@ -1464,6 +1464,7 @@
   "connectingHeartsChangingLives": "نربط القلوب، نغير الحياة، تبرع واحد في كل مرة.",
   "switchToEnglish": "Switch to English",
   "switchToArabic": "التبديل إلى العربية",
+  "searchHistory": "سجل البحث",
   "noSearchHistory": "لا يوجد سجل بحث",
   "nameIsRequired": "الاسم مطلوب",
   "nameTooShortValidation": "يجب أن يكون الاسم حرفين على الأقل",
@@ -1637,7 +1638,468 @@
   "newCairo": "القاهرة الجديدة",
   "likeNew": "مثل الجديد",
   "good": "جيد",
-  "new": "جديد",
   "eightDonationsToday": "8 تبرعات اليوم",
-  "sixtySevenPeopleHelped": "67 شخصاً تمت مساعدتهم"
+  "sixtySevenPeopleHelped": "67 شخصاً تمت مساعدتهم",
+  "errorLoadingDashboard": "خطأ في تحميل لوحة التحكم: {error}",
+  "@errorLoadingDashboard": {
+    "description": "رسالة خطأ عند فشل تحميل لوحة التحكم",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noPermissionAccess": "ليس لديك صلاحية للوصول إلى هذه الصفحة",
+  "overviewTitle": "نظرة عامة",
+  "totalUsersCard": "إجمالي المستخدمين",
+  "pendingRequestsCard": "الطلبات المعلقة",
+  "totalDonationsCard": "إجمالي التبرعات",
+  "completedRequestsCard": "الطلبات المكتملة",
+  "quickActionsTitle": "إجراءات سريعة",
+  "manageUsersAction": "إدارة المستخدمين",
+  "reviewRequestsAction": "مراجعة الطلبات",
+  "recentUsersTitle": "المستخدمون الجدد",
+  "pendingRequestsTitle": "الطلبات المعلقة",
+  "requestNumber": "طلب #{id}",
+  "@requestNumber": {
+    "description": "رقم الطلب مع المعرف",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "noMessage": "لا توجد رسالة",
+  "givingBridge": "جسر العطاء",
+  "allUsersCount": "جميع المستخدمين ({count})",
+  "@allUsersCount": {
+    "description": "جميع المستخدمين مع العدد",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allDonationsCount": "جميع التبرعات ({count})",
+  "@allDonationsCount": {
+    "description": "جميع التبرعات مع العدد",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "claimed": "تم المطالبة به",
+  "reviewAction": "مراجعة",
+  "byDonor": "من {donor} • {category}",
+  "@byDonor": {
+    "description": "تبرع من متبرع وفئة",
+    "placeholders": {
+      "donor": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "byRequester": "من {requester} • {category}",
+  "@byRequester": {
+    "description": "طلب من طالب وفئة",
+    "placeholders": {
+      "requester": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noUsersMatchCriteria": "لا يوجد مستخدمون يطابقون المعايير المحددة",
+  "noUsersFoundInSystem": "لم يتم العثور على مستخدمين في النظام",
+  "noDonationsMatchCriteria": "لا توجد تبرعات تطابق المعايير المحددة",
+  "noDonationsFoundInSystem": "لم يتم العثور على تبرعات في النظام",
+  "errorLoadingRequests": "خطأ في تحميل الطلبات: {error}",
+  "@errorLoadingRequests": {
+    "description": "رسالة خطأ عند فشل تحميل الطلبات",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUpdatedSuccessfully": "تم {status} الطلب بنجاح",
+  "@requestUpdatedSuccessfully": {
+    "description": "رسالة نجاح عند تحديث الطلب",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "errorUpdatingRequest": "خطأ في تحديث الطلب: {error}",
+  "@errorUpdatingRequest": {
+    "description": "رسالة خطأ عند فشل تحديث الطلب",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noPermissionPage": "ليس لديك صلاحية للوصول إلى هذه الصفحة",
+  "filterByStatus": "تصفية حسب الحالة:",
+  "allStatuses": "جميع الحالات",
+  "fromUser": "من: {user}",
+  "@fromUser": {
+    "description": "تسمية من المستخدم",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "toUser": "إلى: {user}",
+  "@toUser": {
+    "description": "تسمية إلى المستخدم",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "createdLabel": "تم الإنشاء",
+  "createdAt": "تم الإنشاء: {date}",
+  "@createdAt": {
+    "description": "تاريخ الإنشاء",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLabel": "الحالة",
+  "receiverLabel": "المستقبل",
+  "donorLabel": "المتبرع",
+  "messageLabel": "الرسالة",
+  "respondedLabel": "تم الرد",
+  "unknownUser": "غير معروف",
+  "errorLoadingUsers": "خطأ في تحميل المستخدمين: {error}",
+  "@errorLoadingUsers": {
+    "description": "رسالة خطأ عند فشل تحميل المستخدمين",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteUser": "حذف المستخدم",
+  "confirmDeleteUser": "هل أنت متأكد من حذف {name}؟",
+  "@confirmDeleteUser": {
+    "description": "رسالة تأكيد حذف المستخدم",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userDeletedSuccessfully": "تم حذف المستخدم بنجاح",
+  "errorDeletingUser": "خطأ في حذف المستخدم: {error}",
+  "@errorDeletingUser": {
+    "description": "رسالة خطأ عند فشل حذف المستخدم",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "emailLabel": "البريد الإلكتروني",
+  "phoneLabel": "الهاتف",
+  "locationLabel": "الموقع",
+  "joinedLabel": "انضم",
+  "joinedDate": "انضم {date}",
+  "@joinedDate": {
+    "description": "تسمية تاريخ الانضمام",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "searchUsers": "البحث عن مستخدمين...",
+  "filterByRole": "تصفية حسب الدور:",
+  "allRoles": "جميع الأدوار",
+  "admins": "المديرون",
+  "deleteConfirmMessage": "هل أنت متأكد من أنك تريد حذف \"{title}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+  "@deleteConfirmMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "donationDeletedSuccessfully": "تم حذف التبرع بنجاح",
+  "failedToDeleteDonation": "فشل حذف التبرع",
+  "networkErrorMessage": "خطأ في الشبكة: {error}",
+  "@networkErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "startMakingDifferenceMessage": "ابدأ في إحداث فرق من خلال إنشاء تبرعك الأول",
+  "beFirstToDonate": "كن أول من يتبرع!",
+  "unableToLoadProfile": "تعذر تحميل الملف الشخصي",
+  "profileInformation": "معلومات الملف الشخصي",
+  "notProvided": "غير متوفر",
+  "choosePhotoOfYourself": "اختر صورة واضحة لنفسك",
+  "failedToUploadAvatar": "فشل رفع الصورة الرمزية",
+  "administrator": "مدير",
+  "user": "مستخدم",
+  "basicNotificationSettings": "إعدادات الإشعارات الأساسية",
+  "enableNotifications": "تفعيل الإشعارات",
+  "showNotificationsInApp": "عرض الإشعارات داخل التطبيق",
+  "getNotifiedNewMessages": "احصل على إشعار عند تلقي رسائل جديدة",
+  "resetToDefaults": "إعادة تعيين إلى الافتراضي",
+  "noFilteredRequests": "لا توجد طلبات {filter}",
+  "@noFilteredRequests": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "startBrowsingDonations": "ابدأ بتصفح التبرعات لتقديم الطلبات",
+  "tryAdjustingFilterOrBrowse": "حاول تعديل الفلتر أو تصفح المزيد من التبرعات",
+  "requestTimeline": "الجدول الزمني للطلب",
+  "markAsReceived": "وضع علامة كمستلم",
+  "noMessageProvided": "لم يتم تقديم رسالة",
+  "checkBackLater": "تحقق مرة أخرى لاحقاً للحصول على تبرعات جديدة",
+  "browseAndRequestItems": "تصفح التبرعات واطلب العناصر التي تحتاجها",
+  "profilePicture": "صورة الملف الشخصي",
+  "camera": "الكاميرا",
+  "gallery": "المعرض",
+  "failedToSendRequest": "فشل إرسال الطلب",
+  "requestingDonationFrom": "أنت تطلب \"{title}\" من {donor}.",
+  "@requestingDonationFrom": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "donor": {
+        "type": "String"
+      }
+    }
+  },
+  "hide": "إخفاء",
+  "show": "إظهار",
+  "undo": "تراجع",
+  "statusLabel": "الحالة",
+  "donationId": "معرف التبرع",
+  "yourMessage": "رسالتك:",
+  "justNow": "الآن",
+  "rejectionReasonLabel": "سبب الرفض:",
+  "congratulationsMessage": "🎉 تهانينا! لقد وصلت إلى {milestone} تبرع!",
+  "@congratulationsMessage": {
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingMessages": "جارٍ تحميل الرسائل...",
+  "startConversationWith": "ابدأ محادثة مع {name}",
+  "@startConversationWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachFile": "إرفاق ملف",
+  "failedToPickImage": "فشل اختيار الصورة: {error}",
+  "@failedToPickImage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToTakePhoto": "فشل التقاط الصورة: {error}",
+  "@failedToTakePhoto": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sendingImage": "جارٍ إرسال الصورة...",
+  "imageSizeMustBeLess": "يجب أن يكون حجم الصورة أقل من 5 ميجابايت",
+  "failedToUploadImage": "فشل رفع الصورة: {error}",
+  "@failedToUploadImage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToGetImageUrl": "فشل الحصول على رابط الصورة المرفوعة",
+  "failedToSendImageMessage": "فشل إرسال رسالة الصورة",
+  "failedToSendImage": "فشل إرسال الصورة: {error}",
+  "@failedToSendImage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestSentNotification": "تم إرسال الطلب! سيتم إشعار المتبرع.",
+  "donorWillSeeContactInfo": "سيرى المتبرع معلومات الاتصال الخاصة بك ويمكنه الموافقة أو رفض طلبك.",
+  "unknownStatus": "غير معروف",
+  "good": "جيد",
+  "fairCondition": "مقبول",
+  "totalImpact": "التأثير الإجمالي",
+  "donationsStat": "التبرعات",
+  "@donationsStat": {
+    "description": "تسمية لإحصائية التبرعات في شاشة تأثير المتبرع"
+  },
+  "peopleHelpedStat": "الأشخاص الذين تمت مساعدتهم",
+  "donationCategoriesStat": "فئات التبرعات",
+  "donationNumberPrefix": "تبرع #",
+  "@donationNumberPrefix": {
+    "description": "بادئة لعرض معرف التبرع"
+  },
+  "filterResults": "نتائج التصفية",
+  "noFiltersApplied": "لم يتم تطبيق أي فلاتر",
+  "activeFilters": "الفلاتر النشطة",
+  "currentFilterConfiguration": "تكوين الفلتر الحالي",
+  "searchQuery": "استعلام البحث",
+  "categories": "الفئات",
+  "statuses": "الحالات",
+  "locations": "المواقع",
+  "dateRange": "نطاق التاريخ",
+  "amountRange": "نطاق المبلغ",
+  "verifiedOnly": "موثق فقط",
+  "urgentOnly": "عاجل فقط",
+  "distance": "المسافة",
+  "sortBy": "ترتيب حسب",
+  "pageSize": "حجم الصفحة",
+  "tenThousandPlus": "10,000+",
+  "@tenThousandPlus": {
+    "description": "قيمة إحصائية العلامة التجارية للتبرعات"
+  },
+  "fiveThousandPlus": "5,000+",
+  "@fiveThousandPlus": {
+    "description": "قيمة إحصائية العلامة التجارية للمستخدمين"
+  },
+  "fiftyPlus": "50+",
+  "@fiftyPlus": {
+    "description": "قيمة إحصائية العلامة التجارية للمدن"
+  },
+  "donationsBrandingStat": "التبرعات",
+  "@donationsBrandingStat": {
+    "description": "تسمية العلامة التجارية لعدد التبرعات في شاشة تسجيل الدخول"
+  },
+  "usersBrandingStat": "المستخدمون",
+  "@usersBrandingStat": {
+    "description": "تسمية العلامة التجارية لعدد المستخدمين في شاشة تسجيل الدخول"
+  },
+  "citiesBrandingStat": "المدن",
+  "@citiesBrandingStat": {
+    "description": "تسمية العلامة التجارية لعدد المدن في شاشة تسجيل الدخول"
+  },
+  "demoDonor": "متبرع تجريبي",
+  "demoAdmin": "مدير تجريبي",
+  "demoReceiver": "مستقبل تجريبي",
+  "passwordMinLength": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+  "passwordMustContainUppercase": "يجب أن تحتوي كلمة المرور على حرف كبير",
+  "signInToAccount": "تسجيل الدخول إلى",
+  "donationNumber": "تبرع #",
+  "@donationNumber": {
+    "description": "بادئة لمعرف التبرع في بطاقات الطلبات"
+  },
+  "filterResults": "نتائج التصفية",
+  "@filterResults": {
+    "description": "عنوان قسم نتائج التصفية"
+  },
+  "noFiltersApplied": "لا توجد فلاتر مطبقة",
+  "@noFiltersApplied": {
+    "description": "رسالة تظهر عندما لا توجد فلاتر نشطة"
+  },
+  "activeFilters": "الفلاتر النشطة",
+  "@activeFilters": {
+    "description": "تسمية لعدد الفلاتر النشطة"
+  },
+  "currentFilterConfiguration": "تكوين الفلتر الحالي",
+  "@currentFilterConfiguration": {
+    "description": "عنوان تفاصيل تكوين الفلتر"
+  },
+  "searchQuery": "استعلام البحث",
+  "@searchQuery": {
+    "description": "تسمية لاستعلام البحث في ملخص الفلتر"
+  },
+  "categories": "الفئات",
+  "@categories": {
+    "description": "تسمية للفئات في ملخص الفلتر"
+  },
+  "statuses": "الحالات",
+  "@statuses": {
+    "description": "تسمية للحالات في ملخص الفلتر"
+  },
+  "locations": "المواقع",
+  "@locations": {
+    "description": "تسمية للمواقع في ملخص الفلتر"
+  },
+  "dateRange": "نطاق التاريخ",
+  "@dateRange": {
+    "description": "تسمية لنطاق التاريخ في ملخص الفلتر"
+  },
+  "amountRange": "نطاق المبلغ",
+  "@amountRange": {
+    "description": "تسمية لنطاق المبلغ في ملخص الفلتر"
+  },
+  "verifiedOnly": "موثق فقط",
+  "@verifiedOnly": {
+    "description": "تسمية لفلتر الموثق فقط"
+  },
+  "urgentOnly": "عاجل فقط",
+  "@urgentOnly": {
+    "description": "تسمية لفلتر العاجل فقط"
+  },
+  "distance": "المسافة",
+  "@distance": {
+    "description": "تسمية لفلتر المسافة"
+  },
+  "sortBy": "ترتيب حسب",
+  "@sortBy": {
+    "description": "تسمية لخيار الترتيب"
+  },
+  "pageSize": "حجم الصفحة",
+  "@pageSize": {
+    "description": "تسمية لخيار حجم الصفحة"
+  },
+  "cities": "المدن",
+  "@cities": {
+    "description": "تسمية لإحصائية المدن في شاشة تسجيل الدخول"
+  },
+  "demoDonor": "متبرع تجريبي",
+  "@demoDonor": {
+    "description": "تسمية لزر تسجيل الدخول كمتبرع تجريبي"
+  },
+  "demoAdmin": "مدير تجريبي",
+  "@demoAdmin": {
+    "description": "تسمية لزر تسجيل الدخول كمدير تجريبي"
+  },
+  "demoReceiver": "مستقبل تجريبي",
+  "@demoReceiver": {
+    "description": "تسمية لزر تسجيل الدخول كمستقبل تجريبي"
+  },
+  "passwordMustBeAtLeast8Characters": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+  "@passwordMustBeAtLeast8Characters": {
+    "description": "رسالة التحقق من كلمة المرور للحد الأدنى من الطول"
+  },
+  "passwordMustContainUppercase": "يجب أن تحتوي كلمة المرور على حرف كبير",
+  "@passwordMustContainUppercase": {
+    "description": "رسالة التحقق من كلمة المرور لمتطلب الحرف الكبير"
+  }
 }

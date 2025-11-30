@@ -105,6 +105,7 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
   }
 
   void _showRequestDetails(Request request) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -115,14 +116,18 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildDetailRow('Status', request.status.toUpperCase()),
-              _buildDetailRow('Receiver', request.receiverName ?? 'Unknown'),
-              _buildDetailRow('Donor', request.donorName ?? 'Unknown'),
+              _buildDetailRow(l10n.statusLabel, request.status.toUpperCase()),
+              _buildDetailRow(
+                  l10n.receiverLabel, request.receiverName ?? l10n.unknownUser),
+              _buildDetailRow(
+                  l10n.donorLabel, request.donorName ?? l10n.unknownUser),
               if (request.message != null && request.message!.isNotEmpty)
-                _buildDetailRow('Message', request.message!),
-              _buildDetailRow('Created', _formatDate(request.createdAt)),
+                _buildDetailRow(l10n.messageLabel, request.message!),
+              _buildDetailRow(
+                  l10n.createdLabel, _formatDate(request.createdAt)),
               if (request.respondedAt != null)
-                _buildDetailRow('Responded', _formatDate(request.respondedAt!)),
+                _buildDetailRow(
+                    l10n.respondedLabel, _formatDate(request.respondedAt!)),
             ],
           ),
         ),
@@ -176,12 +181,13 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
   @override
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     // Check if user is admin
     if (authProvider.user?.role != 'admin') {
       return Scaffold(
         body: Center(
-          child: Text(AppLocalizations.of(context)!.noPermissionPage),
+          child: Text(l10n.noPermissionPage),
         ),
       );
     }
@@ -195,7 +201,7 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
             color: Colors.grey[50],
             child: Row(
               children: [
-                Text('${AppLocalizations.of(context)!.filterByStatus} '),
+                Text(l10n.filterByStatus),
                 const SizedBox(width: 8),
                 Expanded(
                   child: DropdownButton<String>(
@@ -203,24 +209,17 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                     isExpanded: true,
                     items: [
                       DropdownMenuItem(
-                          value: 'all',
-                          child:
-                              Text(AppLocalizations.of(context)!.allStatuses)),
+                          value: 'all', child: Text(l10n.allStatuses)),
                       DropdownMenuItem(
-                          value: 'pending',
-                          child: Text(AppLocalizations.of(context)!.pending)),
+                          value: 'pending', child: Text(l10n.pending)),
                       DropdownMenuItem(
-                          value: 'approved',
-                          child: Text(AppLocalizations.of(context)!.approved)),
+                          value: 'approved', child: Text(l10n.approved)),
                       DropdownMenuItem(
-                          value: 'declined',
-                          child: Text(AppLocalizations.of(context)!.declined)),
+                          value: 'declined', child: Text(l10n.declined)),
                       DropdownMenuItem(
-                          value: 'completed',
-                          child: Text(AppLocalizations.of(context)!.completed)),
+                          value: 'completed', child: Text(l10n.completed)),
                       DropdownMenuItem(
-                          value: 'cancelled',
-                          child: Text(AppLocalizations.of(context)!.cancelled)),
+                          value: 'cancelled', child: Text(l10n.cancelled)),
                     ],
                     onChanged: (value) {
                       setState(() => _selectedStatus = value!);
@@ -238,9 +237,7 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                 : RefreshIndicator(
                     onRefresh: _loadRequests,
                     child: _filteredRequests.isEmpty
-                        ? Center(
-                            child: Text(
-                                AppLocalizations.of(context)!.noRequestsFound))
+                        ? Center(child: Text(l10n.noRequestsFound))
                         : ListView.builder(
                             itemCount: _filteredRequests.length,
                             itemBuilder: (context, index) {
@@ -252,17 +249,16 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                                   vertical: 4,
                                 ),
                                 child: ListTile(
-                                  title: Text(AppLocalizations.of(context)!
+                                  title: Text(l10n
                                       .requestNumber(request.id.toString())),
                                   subtitle: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(AppLocalizations.of(context)!
-                                          .fromUser(request.receiverName ??
-                                              'Unknown')),
-                                      Text(AppLocalizations.of(context)!.toUser(
-                                          request.donorName ?? 'Unknown')),
+                                      Text(l10n.fromUser(request.receiverName ??
+                                          l10n.unknownUser)),
+                                      Text(l10n.toUser(request.donorName ??
+                                          l10n.unknownUser)),
                                       if (request.message != null &&
                                           request.message!.isNotEmpty)
                                         Text(
@@ -272,7 +268,8 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                                         ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        'Created: ${_formatDate(request.createdAt)}',
+                                        l10n.createdAt(
+                                            _formatDate(request.createdAt)),
                                         style: const TextStyle(fontSize: 12),
                                       ),
                                     ],
@@ -301,12 +298,10 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                                               value: 'approved',
                                               child: Row(
                                                 children: [
-                                                  Icon(Icons.check,
+                                                  const Icon(Icons.check,
                                                       color: Colors.green),
-                                                  SizedBox(width: 8),
-                                                  Text(AppLocalizations.of(
-                                                          context)!
-                                                      .approve),
+                                                  const SizedBox(width: 8),
+                                                  Text(l10n.approve),
                                                 ],
                                               ),
                                             ),
@@ -314,12 +309,10 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                                               value: 'declined',
                                               child: Row(
                                                 children: [
-                                                  Icon(Icons.close,
+                                                  const Icon(Icons.close,
                                                       color: Colors.red),
-                                                  SizedBox(width: 8),
-                                                  Text(AppLocalizations.of(
-                                                          context)!
-                                                      .decline),
+                                                  const SizedBox(width: 8),
+                                                  Text(l10n.decline),
                                                 ],
                                               ),
                                             ),

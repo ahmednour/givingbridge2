@@ -414,7 +414,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noArchivedConversations => 'لا توجد محادثات مؤرشفة';
 
   @override
-  String get noArchivedConversationsDescription => 'ستظهر محادثاتك المؤرشفة هنا';
+  String get noArchivedConversationsDescription =>
+      'ستظهر محادثاتك المؤرشفة هنا';
 
   @override
   String get unarchive => 'إلغاء الأرشفة';
@@ -474,7 +475,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String pendingOperations(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
       locale: localeName,
-      
     );
     final String countString = countNumberFormat.format(count);
 
@@ -498,7 +498,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get connectHeartsShareHope => 'نربط القلوب، نشارك الأمل';
 
   @override
-  String get landingHeroDescription => 'جسر العطاء يربط المتبرعين السخيين بالمحتاجين، مما يخلق مجتمعاً حيث يتدفق اللطف بحرية وكل تبرع يُحدث فرقاً حقيقياً.';
+  String get landingHeroDescription =>
+      'جسر العطاء يربط المتبرعين السخيين بالمحتاجين، مما يخلق مجتمعاً حيث يتدفق اللطف بحرية وكل تبرع يُحدث فرقاً حقيقياً.';
 
   @override
   String get startDonating => 'ابدأ التبرع';
@@ -513,31 +514,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whyChooseGivingBridge => 'لماذا تختار جسر العطاء؟';
 
   @override
-  String get platformDescription => 'منصتنا تجعل العطاء والاستلام بسيطاً وآمناً وذا معنى.';
+  String get platformDescription =>
+      'منصتنا تجعل العطاء والاستلام بسيطاً وآمناً وذا معنى.';
 
   @override
   String get easyDonations => 'تبرعات سهلة';
 
   @override
-  String get easyDonationsDesc => 'طريقة بسيطة وآمنة للتبرع بالأشياء لمن يحتاجها أكثر.';
+  String get easyDonationsDesc =>
+      'طريقة بسيطة وآمنة للتبرع بالأشياء لمن يحتاجها أكثر.';
 
   @override
   String get smartMatching => 'مطابقة ذكية';
 
   @override
-  String get smartMatchingDesc => 'منصتنا تربط المتبرعين بالمستقبلين بذكاء بناءً على الموقع والاحتياجات.';
+  String get smartMatchingDesc =>
+      'منصتنا تربط المتبرعين بالمستقبلين بذكاء بناءً على الموقع والاحتياجات.';
 
   @override
   String get verifiedUsers => 'مستخدمون موثقون';
 
   @override
-  String get verifiedUsersDesc => 'جميع المستخدمين موثقون لضمان معاملات آمنة وموثوقة.';
+  String get verifiedUsersDesc =>
+      'جميع المستخدمين موثقون لضمان معاملات آمنة وموثوقة.';
 
   @override
   String get impactTracking => 'تتبع التأثير';
 
   @override
-  String get impactTrackingDesc => 'تتبع تبرعاتك وشاهد التأثير الحقيقي الذي تحدثه في مجتمعك.';
+  String get impactTrackingDesc =>
+      'تتبع تبرعاتك وشاهد التأثير الحقيقي الذي تحدثه في مجتمعك.';
 
   @override
   String get howItWorks => 'كيف يعمل';
@@ -552,7 +558,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stepBrowseOrPost => 'تصفح أو انشر';
 
   @override
-  String get stepBrowseOrPostDesc => 'ينشر المتبرعون العناصر، ويتصفح المستقبلون التبرعات المتاحة.';
+  String get stepBrowseOrPostDesc =>
+      'ينشر المتبرعون العناصر، ويتصفح المستقبلون التبرعات المتاحة.';
 
   @override
   String get stepConnect => 'تواصل';
@@ -585,7 +592,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get readyToMakeADifference => 'هل أنت مستعد لإحداث فرق؟';
 
   @override
-  String get joinThousands => 'انضم إلى الآلاف من الأشخاص الذين يجعلون مجتمعاتهم أفضل، تبرع واحد في كل مرة.';
+  String get joinThousands =>
+      'انضم إلى الآلاف من الأشخاص الذين يجعلون مجتمعاتهم أفضل، تبرع واحد في كل مرة.';
 
   @override
   String get browseDonationsAction => 'تصفح التبرعات';
@@ -600,7 +608,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorOccurred => 'حدث خطأ';
 
   @override
-  String get pleaseCheckConnection => 'يرجى التحقق من اتصالك والمحاولة مرة أخرى';
+  String get pleaseCheckConnection =>
+      'يرجى التحقق من اتصالك والمحاولة مرة أخرى';
 
   @override
   String get confirm => 'تأكيد';
@@ -692,7 +701,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noDonationsYet => 'لا توجد تبرعات بعد';
 
   @override
-  String get startMakingDifference => 'ابدأ في إحداث فرق من خلال إنشاء تبرعك الأول';
+  String get startMakingDifference =>
+      'ابدأ في إحداث فرق من خلال إنشاء تبرعك الأول';
 
   @override
   String get createFirstDonation => 'إنشاء أول تبرع';
@@ -701,7 +711,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteDonation => 'حذف التبرع';
 
   @override
-  String get deleteDonationConfirm => 'هل أنت متأكد من أنك تريد حذف هذا التبرع؟';
+  String get deleteDonationConfirm =>
+      'هل أنت متأكد من أنك تريد حذف هذا التبرع؟';
 
   @override
   String get donationDeletedSuccess => 'تم حذف التبرع بنجاح!';
@@ -862,13 +873,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donationRequests => 'طلبات التبرع';
 
   @override
-  String get notifyDonationRequests => 'احصل على إشعار عندما يطلب شخص ما تبرعاتك';
+  String get notifyDonationRequests =>
+      'احصل على إشعار عندما يطلب شخص ما تبرعاتك';
 
   @override
   String get newDonations => 'تبرعات جديدة';
 
   @override
-  String get notifyNewDonations => 'احصل على إشعار حول التبرعات الجديدة في منطقتك';
+  String get notifyNewDonations =>
+      'احصل على إشعار حول التبرعات الجديدة في منطقتك';
 
   @override
   String get statusUpdates => 'تحديثات الحالة';
@@ -880,7 +893,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminders => 'التذكيرات';
 
   @override
-  String get notifyReminders => 'احصل على تذكير بأوقات الاستلام والمواعيد النهائية';
+  String get notifyReminders =>
+      'احصل على تذكير بأوقات الاستلام والمواعيد النهائية';
 
   @override
   String get emailNotifications => 'إشعارات البريد الإلكتروني';
@@ -919,7 +933,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationDeleted => 'تم حذف الإشعار';
 
   @override
-  String get clearAllConfirm => 'هل أنت متأكد من أنك تريد مسح جميع الإشعارات؟ لا يمكن التراجع عن هذا الإجراء.';
+  String get clearAllConfirm =>
+      'هل أنت متأكد من أنك تريد مسح جميع الإشعارات؟ لا يمكن التراجع عن هذا الإجراء.';
 
   @override
   String get allNotificationsCleared => 'تم مسح جميع الإشعارات';
@@ -952,7 +967,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancelRequest => 'إلغاء الطلب';
 
   @override
-  String get cancelRequestConfirm => 'هل أنت متأكد من أنك تريد إلغاء هذا الطلب؟';
+  String get cancelRequestConfirm =>
+      'هل أنت متأكد من أنك تريد إلغاء هذا الطلب؟';
 
   @override
   String get yesCancelRequest => 'نعم، إلغاء';
@@ -1018,7 +1034,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get support247 => 'دعم على مدار الساعة';
 
   @override
-  String get support247Desc => 'فريق الدعم المخصص لدينا جاهز دائمًا لمساعدتك في إحداث فرق.';
+  String get support247Desc =>
+      'فريق الدعم المخصص لدينا جاهز دائمًا لمساعدتك في إحداث فرق.';
 
   @override
   String get simpleSteps => 'خطوات بسيطة لإحداث فرق';
@@ -1027,16 +1044,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatCommunitySays => 'ماذا يقول مجتمعنا';
 
   @override
-  String get realStories => 'قصص حقيقية من المتبرعين والمستقبلين الذين يحدثون فرقًا كل يوم';
+  String get realStories =>
+      'قصص حقيقية من المتبرعين والمستقبلين الذين يحدثون فرقًا كل يوم';
 
   @override
-  String get testimonial1Text => 'بعد خسارة عملي بسبب الوباء، وجدت نفسي بحاجة للمساعدة. في غضون يومين، قدم متبرع البقالة لعائلتي. الآن بعد أن عدت إلى قدمي، أتبرع بانتظام لرد الجميل. هذه المنصة أنقذتنا.';
+  String get testimonial1Text =>
+      'بعد خسارة عملي بسبب الوباء، وجدت نفسي بحاجة للمساعدة. في غضون يومين، قدم متبرع البقالة لعائلتي. الآن بعد أن عدت إلى قدمي، أتبرع بانتظام لرد الجميل. هذه المنصة أنقذتنا.';
 
   @override
-  String get testimonial2Text => 'أنسق التبرعات لحيي. جعلت جيفينج بريدج كل شيء أبسط - من نشر الطلبات إلى تتبع التسليمات. ساعدنا 23 عائلة هذا العام وحده. التأثير حقيقي وقابل للقياس.';
+  String get testimonial2Text =>
+      'أنسق التبرعات لحيي. جعلت جيفينج بريدج كل شيء أبسط - من نشر الطلبات إلى تتبع التسليمات. ساعدنا 23 عائلة هذا العام وحده. التأثير حقيقي وقابل للقياس.';
 
   @override
-  String get testimonial3Text => 'كأم عزباء تعمل في وظيفتين، كان تحمل تكاليف اللوازم المدرسية صعبًا. من خلال جيفينج بريدج، حصل أطفالي على الكتب وجهاز كمبيوتر محمول وملابس. كان المتبرعون محترمين ولطفاء. هذه المنصة نعمة.';
+  String get testimonial3Text =>
+      'كأم عزباء تعمل في وظيفتين، كان تحمل تكاليف اللوازم المدرسية صعبًا. من خلال جيفينج بريدج، حصل أطفالي على الكتب وجهاز كمبيوتر محمول وملابس. كان المتبرعون محترمين ولطفاء. هذه المنصة نعمة.';
 
   @override
   String get enterYourName => 'أدخل اسمك';
@@ -1060,7 +1081,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseEnterYourName => 'يرجى إدخال اسمك';
 
   @override
-  String get pleaseFillRequiredFields => 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح';
+  String get pleaseFillRequiredFields =>
+      'يرجى ملء جميع الحقول المطلوبة بشكل صحيح';
 
   @override
   String get requestsForMyDonations => 'طلبات تبرعاتي';
@@ -1490,10 +1512,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get waitingForApproval => 'في انتظار الموافقة';
 
   @override
-  String get visibleAfterApproval => 'سيكون تبرعك مرئياً للمستقبلين بعد موافقة المسؤول';
+  String get visibleAfterApproval =>
+      'سيكون تبرعك مرئياً للمستقبلين بعد موافقة المسؤول';
 
   @override
-  String get donationCreatedPendingApproval => 'تم إنشاء التبرع بنجاح وهو في انتظار موافقة المسؤول';
+  String get donationCreatedPendingApproval =>
+      'تم إنشاء التبرع بنجاح وهو في انتظار موافقة المسؤول';
 
   @override
   String get statusAvailable => 'متاح';
@@ -1676,7 +1700,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get goodCondition => 'حالة جيدة';
 
   @override
-  String get fairCondition => 'حالة مقبولة';
+  String get fairCondition => 'مقبول';
 
   @override
   String get excellentCondition => 'حالة ممتازة';
@@ -1835,6 +1859,287 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rahma => 'رحمة';
 
   @override
+  String deleteConfirmMessage(String title) {
+    return 'هل أنت متأكد من أنك تريد حذف \"$title\"؟ لا يمكن التراجع عن هذا الإجراء.';
+  }
+
+  @override
+  String get donationDeletedSuccessfully => 'تم حذف التبرع بنجاح';
+
+  @override
+  String get failedToDeleteDonation => 'فشل حذف التبرع';
+
+  @override
+  String networkErrorMessage(String error) {
+    return 'خطأ في الشبكة: $error';
+  }
+
+  @override
+  String get startMakingDifferenceMessage =>
+      'ابدأ في إحداث فرق من خلال إنشاء تبرعك الأول';
+
+  @override
+  String get tryAdjustingFilters => 'حاول تعديل الفلاتر أو مصطلحات البحث';
+
+  @override
+  String get beFirstToDonate => 'كن أول من يتبرع!';
+
+  @override
+  String get unableToLoadProfile => 'تعذر تحميل الملف الشخصي';
+
+  @override
+  String get profileInformation => 'معلومات الملف الشخصي';
+
+  @override
+  String get notProvided => 'غير متوفر';
+
+  @override
+  String get profilePicture => 'صورة الملف الشخصي';
+
+  @override
+  String get choosePhotoOfYourself => 'اختر صورة واضحة لنفسك';
+
+  @override
+  String get failedToUploadAvatar => 'فشل رفع الصورة الرمزية';
+
+  @override
+  String get administrator => 'مدير';
+
+  @override
+  String get user => 'مستخدم';
+
+  @override
+  String get basicNotificationSettings => 'إعدادات الإشعارات الأساسية';
+
+  @override
+  String get enableNotifications => 'تفعيل الإشعارات';
+
+  @override
+  String get showNotificationsInApp => 'عرض الإشعارات داخل التطبيق';
+
+  @override
+  String get messageNotifications => 'إشعارات الرسائل';
+
+  @override
+  String get getNotifiedNewMessages => 'احصل على إشعار عند تلقي رسائل جديدة';
+
+  @override
+  String get resetToDefaults => 'إعادة تعيين إلى الافتراضي';
+
+  @override
+  String get noRequestsYet => 'لا توجد طلبات بعد';
+
+  @override
+  String noFilteredRequests(String filter) {
+    return 'لا توجد طلبات $filter';
+  }
+
+  @override
+  String get startBrowsingDonations => 'ابدأ بتصفح التبرعات لتقديم الطلبات';
+
+  @override
+  String get tryAdjustingFilterOrBrowse =>
+      'حاول تعديل الفلتر أو تصفح المزيد من التبرعات';
+
+  @override
+  String get requestTimeline => 'الجدول الزمني للطلب';
+
+  @override
+  String get markAsReceived => 'وضع علامة كمستلم';
+
+  @override
+  String get noMessageProvided => 'لم يتم تقديم رسالة';
+
+  @override
+  String get noDonationsAvailable => 'No donations available';
+
+  @override
+  String get checkBackLater => 'تحقق مرة أخرى لاحقاً للحصول على تبرعات جديدة';
+
+  @override
+  String get browseAndRequestItems =>
+      'تصفح التبرعات واطلب العناصر التي تحتاجها';
+
+  @override
+  String get camera => 'الكاميرا';
+
+  @override
+  String get gallery => 'المعرض';
+
+  @override
+  String get failedToSendRequest => 'فشل إرسال الطلب';
+
+  @override
+  String requestingDonationFrom(String title, String donor) {
+    return 'أنت تطلب \"$title\" من $donor.';
+  }
+
+  @override
+  String get hide => 'إخفاء';
+
+  @override
+  String get show => 'إظهار';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get statusLabel => 'الحالة';
+
+  @override
+  String get donationId => 'معرف التبرع';
+
+  @override
+  String get yourMessage => 'رسالتك:';
+
+  @override
+  String get rejectionReasonLabel => 'سبب الرفض:';
+
+  @override
+  String congratulationsMessage(String milestone) {
+    return '🎉 تهانينا! لقد وصلت إلى $milestone تبرع!';
+  }
+
+  @override
+  String startConversationWith(String name) {
+    return 'ابدأ محادثة مع $name';
+  }
+
+  @override
+  String get attachFile => 'إرفاق ملف';
+
+  @override
+  String failedToPickImage(String error) {
+    return 'فشل اختيار الصورة: $error';
+  }
+
+  @override
+  String failedToTakePhoto(String error) {
+    return 'فشل التقاط الصورة: $error';
+  }
+
+  @override
+  String get sendingImage => 'جارٍ إرسال الصورة...';
+
+  @override
+  String get imageSizeMustBeLess => 'يجب أن يكون حجم الصورة أقل من 5 ميجابايت';
+
+  @override
+  String failedToUploadImage(String error) {
+    return 'فشل رفع الصورة: $error';
+  }
+
+  @override
+  String get failedToGetImageUrl => 'فشل الحصول على رابط الصورة المرفوعة';
+
+  @override
+  String get failedToSendImageMessage => 'فشل إرسال رسالة الصورة';
+
+  @override
+  String failedToSendImage(String error) {
+    return 'فشل إرسال الصورة: $error';
+  }
+
+  @override
+  String get requestSentNotification => 'تم إرسال الطلب! سيتم إشعار المتبرع.';
+
+  @override
+  String get donorWillSeeContactInfo =>
+      'سيرى المتبرع معلومات الاتصال الخاصة بك ويمكنه الموافقة أو رفض طلبك.';
+
+  @override
+  String get unknownStatus => 'غير معروف';
+
+  @override
+  String get good => 'جيد';
+
+  @override
+  String errorLoadingDashboard(String error) {
+    return 'خطأ في تحميل لوحة التحكم: $error';
+  }
+
+  @override
+  String get noPermissionAccess => 'ليس لديك صلاحية للوصول إلى هذه الصفحة';
+
+  @override
+  String get overviewTitle => 'نظرة عامة';
+
+  @override
+  String get totalUsersCard => 'إجمالي المستخدمين';
+
+  @override
+  String get pendingRequestsCard => 'الطلبات المعلقة';
+
+  @override
+  String get totalDonationsCard => 'إجمالي التبرعات';
+
+  @override
+  String get completedRequestsCard => 'الطلبات المكتملة';
+
+  @override
+  String get quickActionsTitle => 'إجراءات سريعة';
+
+  @override
+  String get manageUsersAction => 'إدارة المستخدمين';
+
+  @override
+  String get reviewRequestsAction => 'مراجعة الطلبات';
+
+  @override
+  String get recentUsersTitle => 'المستخدمون الجدد';
+
+  @override
+  String get pendingRequestsTitle => 'الطلبات المعلقة';
+
+  @override
+  String requestNumber(String id) {
+    return 'طلب #$id';
+  }
+
+  @override
+  String get noMessage => 'لا توجد رسالة';
+
+  @override
+  String get givingBridge => 'جسر العطاء';
+
+  @override
+  String allUsersCount(int count) {
+    return 'جميع المستخدمين ($count)';
+  }
+
+  @override
+  String allDonationsCount(int count) {
+    return 'جميع التبرعات ($count)';
+  }
+
+  @override
+  String get reviewAction => 'مراجعة';
+
+  @override
+  String byDonor(String donor, String category) {
+    return 'من $donor • $category';
+  }
+
+  @override
+  String byRequester(String requester, String category) {
+    return 'من $requester • $category';
+  }
+
+  @override
+  String get noUsersMatchCriteria =>
+      'لا يوجد مستخدمون يطابقون المعايير المحددة';
+
+  @override
+  String get noUsersFoundInSystem => 'لم يتم العثور على مستخدمين في النظام';
+
+  @override
+  String get noDonationsMatchCriteria =>
+      'لا توجد تبرعات تطابق المعايير المحددة';
+
+  @override
+  String get noDonationsFoundInSystem => 'لم يتم العثور على تبرعات في النظام';
+
+  @override
   String get donorsCountStatic => '1000+ متبرع';
 
   @override
@@ -1935,12 +2240,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get likeNew => 'مثل الجديد';
-
-  @override
-  String get good => 'جيد';
-
-  @override
-  String get new => 'جديد';
 
   @override
   String get eightDonationsToday => '8 تبرعات اليوم';
@@ -2056,7 +2355,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get order => 'الترتيب';
 
   @override
-  String get searchDonationsCategoriesLocations => 'البحث في التبرعات والفئات والمواقع...';
+  String get searchDonationsCategoriesLocations =>
+      'البحث في التبرعات والفئات والمواقع...';
 
   @override
   String get tellDonorWhyYouNeed => 'أخبر المتبرع لماذا تحتاج هذا...';
@@ -2065,10 +2365,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get messageOptional => 'رسالة (اختياري)';
 
   @override
-  String get tellDonorWhyYouNeedDonation => 'أخبر المتبرع لماذا تحتاج هذا التبرع...';
+  String get tellDonorWhyYouNeedDonation =>
+      'أخبر المتبرع لماذا تحتاج هذا التبرع...';
 
   @override
-  String get searchUsers => 'البحث عن المستخدمين...';
+  String get searchUsers => 'البحث عن مستخدمين...';
 
   @override
   String get givingBridgeTitle => 'جسر العطاء';
@@ -2077,52 +2378,63 @@ class AppLocalizationsAr extends AppLocalizations {
   String get connectHeartsShareHopeTitle => 'نربط القلوب، نشارك الأمل';
 
   @override
-  String get joinCommunityDescription => 'انضم إلى مجتمعنا من المتبرعين السخيين والمحتاجين. أحدث فرقاً مع كل تبرع، وأنشئ علاقات دائمة، وابنِ عالماً أفضل معاً.';
+  String get joinCommunityDescription =>
+      'انضم إلى مجتمعنا من المتبرعين السخيين والمحتاجين. أحدث فرقاً مع كل تبرع، وأنشئ علاقات دائمة، وابنِ عالماً أفضل معاً.';
 
   @override
   String get easyDonationsTitle => 'تبرعات سهلة';
 
   @override
-  String get easyDonationsDescription => 'عملية تبرع بسيطة وآمنة ببضع نقرات فقط.';
+  String get easyDonationsDescription =>
+      'عملية تبرع بسيطة وآمنة ببضع نقرات فقط.';
 
   @override
   String get smartMatchingTitle => 'مطابقة ذكية';
 
   @override
-  String get smartMatchingDescription => 'اعثر على طلبات التبرع المثالية التي تتناسب مع اهتماماتك.';
+  String get smartMatchingDescription =>
+      'اعثر على طلبات التبرع المثالية التي تتناسب مع اهتماماتك.';
 
   @override
   String get verifiedUsersTitle => 'مستخدمون موثقون';
 
   @override
-  String get verifiedUsersDescription => 'جميع المستخدمون موثقون لضمان تبرعات آمنة وموثوقة.';
+  String get verifiedUsersDescription =>
+      'جميع المستخدمون موثقون لضمان تبرعات آمنة وموثوقة.';
 
   @override
   String get impactTrackingTitle => 'تتبع التأثير';
 
   @override
-  String get impactTrackingDescription => 'تتبع تأثير تبرعك وشاهد الفرق الذي تحدثه.';
+  String get impactTrackingDescription =>
+      'تتبع تأثير تبرعك وشاهد الفرق الذي تحدثه.';
 
   @override
   String get whyChooseGivingBridgeTitle => 'لماذا تختار جسر العطاء؟';
 
   @override
-  String get platformMakesEasyDescription => 'منصتنا تسهل ربط المتبرعين بالمحتاجين، مما يخلق علاقات ذات معنى وتأثير دائم.';
+  String get platformMakesEasyDescription =>
+      'منصتنا تسهل ربط المتبرعين بالمحتاجين، مما يخلق علاقات ذات معنى وتأثير دائم.';
 
   @override
   String get readyToMakeDifferenceTitle => 'هل أنت مستعد لإحداث فرق؟';
 
   @override
-  String get joinThousandsDescription => 'انضم إلى آلاف المستخدمين الذين يحدثون بالفعل تأثيراً إيجابياً في مجتمعاتهم.';
+  String get joinThousandsDescription =>
+      'انضم إلى آلاف المستخدمين الذين يحدثون بالفعل تأثيراً إيجابياً في مجتمعاتهم.';
 
   @override
-  String get connectingHeartsChangingLives => 'نربط القلوب، نغير الحياة، تبرع واحد في كل مرة.';
+  String get connectingHeartsChangingLives =>
+      'نربط القلوب، نغير الحياة، تبرع واحد في كل مرة.';
 
   @override
   String get switchToEnglish => 'Switch to English';
 
   @override
   String get switchToArabic => 'التبديل إلى العربية';
+
+  @override
+  String get searchHistory => 'سجل البحث';
 
   @override
   String get noSearchHistory => 'لا يوجد سجل بحث';
@@ -2134,10 +2446,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nameTooShortValidation => 'يجب أن يكون الاسم حرفين على الأقل';
 
   @override
-  String get passwordTooShortValidation => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+  String get passwordTooShortValidation =>
+      'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
 
   @override
-  String get passwordMustContainUppercase => 'يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل';
+  String get passwordMustContainUppercase =>
+      'يجب أن تحتوي كلمة المرور على حرف كبير';
 
   @override
   String get makeDifferenceToday => 'أحدث فرقاً اليوم';
@@ -2188,7 +2502,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterByCategory => 'تصفية حسب الفئة';
 
   @override
-  String get requestApprovedDescription => 'وافقت سارة على طلبك للملابس الشتوية';
+  String get requestApprovedDescription =>
+      'وافقت سارة على طلبك للملابس الشتوية';
 
   @override
   String get newDonationAvailableTitle => 'تبرع جديد متاح';
@@ -2206,13 +2521,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get requestPendingTitle => 'طلب معلق';
 
   @override
-  String get requestPendingDescription => 'طلب الكتاب الخاص بك في انتظار الموافقة';
+  String get requestPendingDescription =>
+      'طلب الكتاب الخاص بك في انتظار الموافقة';
 
   @override
   String get recentActivityTitle => 'النشاط الأخير';
 
   @override
-  String get searchDonationsByTitle => 'البحث في التبرعات حسب العنوان أو الوصف أو الموقع...';
+  String get searchDonationsByTitle =>
+      'البحث في التبرعات حسب العنوان أو الوصف أو الموقع...';
 
   @override
   String get yourProgress => 'تقدمك';
@@ -2338,13 +2655,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordTooWeak => 'كلمة المرور ضعيفة';
 
   @override
-  String get passwordMustContainLowercase => 'يجب أن تحتوي كلمة المرور على حرف صغير';
+  String get passwordMustContainLowercase =>
+      'يجب أن تحتوي كلمة المرور على حرف صغير';
 
   @override
   String get passwordMustContainNumber => 'يجب أن تحتوي كلمة المرور على رقم';
 
   @override
-  String get passwordMustContainSpecialChar => 'يجب أن تحتوي كلمة المرور على رمز خاص';
+  String get passwordMustContainSpecialChar =>
+      'يجب أن تحتوي كلمة المرور على رمز خاص';
 
   @override
   String get nameRequired => 'الاسم مطلوب';
@@ -2668,7 +2987,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get messageSent => 'تم إرسال الرسالة بنجاح';
 
   @override
-  String get failedToSendMessage => 'فشل إرسال الرسالة. يرجى المحاولة مرة أخرى.';
+  String get failedToSendMessage =>
+      'فشل إرسال الرسالة. يرجى المحاولة مرة أخرى.';
 
   @override
   String get you => 'أنت';
@@ -2818,14 +3138,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noRouteDefinedForPath => 'لم يتم تحديد مسار لهذا المسار';
 
   @override
-  String errorLoadingDashboard(String error) {
-    return 'خطأ في تحميل لوحة التحكم: $error';
-  }
-
-  @override
-  String get noPermissionAccess => 'ليس لديك إذن للوصول إلى هذه الصفحة.';
-
-  @override
   String errorLoadingRequests(String error) {
     return 'خطأ في تحميل الطلبات: $error';
   }
@@ -2847,7 +3159,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String requestUpdatedSuccessfully(String status) {
-    return 'تم تحديث الطلب $status بنجاح';
+    return 'تم $status الطلب بنجاح';
   }
 
   @override
@@ -2860,11 +3172,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminDashboard => 'لوحة تحكم المدير';
-
-  @override
-  String requestNumber(String id) {
-    return 'طلب #$id';
-  }
 
   @override
   String get noInternetConnection => 'لا يوجد اتصال بالإنترنت';
@@ -2899,7 +3206,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get searchByNameEmailLocation => 'البحث بالاسم أو البريد الإلكتروني أو الموقع...';
+  String get searchByNameEmailLocation =>
+      'البحث بالاسم أو البريد الإلكتروني أو الموقع...';
 
   @override
   String get failedToSearchUsers => 'فشل البحث عن المستخدمين';
@@ -2975,9 +3283,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get advancedFilters => 'فلاتر متقدمة';
 
   @override
-  String activeFilters(int count) {
-    return '$count نشط';
-  }
+  String get activeFilters => 'الفلاتر النشطة';
 
   @override
   String get reasonOptional => 'السبب (اختياري)';
@@ -2986,7 +3292,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whyBlockingUser => 'لماذا تحظر هذا المستخدم؟';
 
   @override
-  String get blockingUserWarning => 'حظر هذا المستخدم سيمنعه من الاتصال بك ومشاهدة تبرعاتك.';
+  String get blockingUserWarning =>
+      'حظر هذا المستخدم سيمنعه من الاتصال بك ومشاهدة تبرعاتك.';
 
   @override
   String get failedToBlockUser => 'فشل حظر المستخدم';
@@ -3018,43 +3325,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get selectCategory => 'اختر الفئة';
 
   @override
-  String get startMakingDifferenceFirst => 'ابدأ في إحداث فرق من خلال إنشاء تبرعك الأول';
+  String get startMakingDifferenceFirst =>
+      'ابدأ في إحداث فرق من خلال إنشاء تبرعك الأول';
 
   @override
-  String get noRequestsYet => 'لا توجد طلبات بعد';
-
-  @override
-  String get browseAvailableDonations => 'تصفح التبرعات المتاحة واطلب العناصر التي تحتاجها';
+  String get browseAvailableDonations =>
+      'تصفح التبرعات المتاحة واطلب العناصر التي تحتاجها';
 
   @override
   String get noResultsFound => 'لم يتم العثور على نتائج';
 
   @override
-  String get tryAdjustingFilters => 'حاول تعديل الفلاتر أو مصطلحات البحث';
+  String get noPermissionPage => 'ليس لديك صلاحية للوصول إلى هذه الصفحة';
 
   @override
-  String get noUsersMatchCriteria => 'لا يوجد مستخدمون يطابقون معايير البحث';
-
-  @override
-  String get noDonationsMatchCriteria => 'لا توجد تبرعات تطابق معايير البحث';
-
-  @override
-  String get noPermissionPage => 'ليس لديك إذن للوصول إلى هذه الصفحة.';
-
-  @override
-  String get filterByStatus => 'تصفية حسب الحالة: ';
+  String get filterByStatus => 'تصفية حسب الحالة:';
 
   @override
   String get allStatuses => 'جميع الحالات';
 
   @override
-  String fromUser(String name) {
-    return 'من: $name';
+  String fromUser(String user) {
+    return 'من: $user';
   }
 
   @override
-  String toUser(String name) {
-    return 'إلى: $name';
+  String toUser(String user) {
+    return 'إلى: $user';
   }
 
   @override
@@ -3062,11 +3359,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String confirmDeleteUser(String name) {
-    return 'هل أنت متأكد من أنك تريد حذف $name؟';
+    return 'هل أنت متأكد من حذف $name؟';
   }
 
   @override
-  String get filterByRole => 'تصفية حسب الدور: ';
+  String get filterByRole => 'تصفية حسب الدور:';
 
   @override
   String get allRoles => 'جميع الأدوار';
@@ -3118,7 +3415,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get blockUserTitle => 'حظر المستخدم';
 
   @override
-  String get blockUserWarning => 'حظر هذا المستخدم سيمنعه من الاتصال بك ومشاهدة تبرعاتك.';
+  String get blockUserWarning =>
+      'حظر هذا المستخدم سيمنعه من الاتصال بك ومشاهدة تبرعاتك.';
 
   @override
   String get blockUserReasonLabel => 'السبب (اختياري)';
@@ -3158,7 +3456,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donationsWithFilters => 'التبرعات مع الفلاتر';
 
   @override
-  String get noFiltersApplied => 'لم يتم تطبيق فلاتر. عرض جميع التبرعات.';
+  String get noFiltersApplied => 'لا توجد فلاتر مطبقة';
 
   @override
   String get yourImpact => 'تأثيرك';
@@ -3189,19 +3487,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resetNotificationSettings => 'إعادة تعيين إعدادات الإشعارات';
 
   @override
-  String get resetNotificationConfirm => 'سيؤدي هذا إلى إعادة تعيين جميع إعدادات الإشعارات إلى قيمها الافتراضية. هل أنت متأكد؟';
+  String get resetNotificationConfirm =>
+      'سيؤدي هذا إلى إعادة تعيين جميع إعدادات الإشعارات إلى قيمها الافتراضية. هل أنت متأكد؟';
 
   @override
-  String get notificationSettingsReset => 'تم إعادة تعيين إعدادات الإشعارات إلى الافتراضية';
+  String get notificationSettingsReset =>
+      'تم إعادة تعيين إعدادات الإشعارات إلى الافتراضية';
 
   @override
   String get pushNotificationsDesc => 'تلقي الإشعارات الفورية على جهازك';
 
   @override
   String get emailNotificationsDesc => 'تلقي الإشعارات عبر البريد الإلكتروني';
-
-  @override
-  String get messageNotifications => 'إشعارات الرسائل';
 
   @override
   String get messageNotificationsDesc => 'احصل على إشعارات حول الرسائل الجديدة';
@@ -3240,13 +3537,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteNotification => 'حذف الإشعار';
 
   @override
-  String get deleteNotificationConfirm => 'هل أنت متأكد أنك تريد حذف هذا الإشعار؟';
+  String get deleteNotificationConfirm =>
+      'هل أنت متأكد أنك تريد حذف هذا الإشعار؟';
 
   @override
   String get syncCompletedSuccess => 'تمت المزامنة بنجاح';
-
-  @override
-  String get givingBridge => 'جسر العطاء';
 
   @override
   String get pleaseSelectReason => 'يرجى اختيار سبب للإبلاغ';
@@ -3266,19 +3561,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get nameMustBeAtLeast2Characters => 'يجب أن يكون الاسم حرفين على الأقل';
+  String get nameMustBeAtLeast2Characters =>
+      'يجب أن يكون الاسم حرفين على الأقل';
 
   @override
-  String get passwordMustBeAtLeast8Characters => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+  String get passwordMustBeAtLeast8Characters =>
+      'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
 
   @override
   String get requestApprovedTitle => 'تمت الموافقة على الطلب';
-
-  @override
-  String get noUsersFoundInSystem => 'لم يتم العثور على مستخدمين في النظام';
-
-  @override
-  String get noDonationsFoundInSystem => 'لم يتم العثور على تبرعات في النظام';
 
   @override
   String get allDonations => 'جميع التبرعات';
@@ -3302,13 +3593,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donationMarkedComplete => 'تم وضع علامة مكتمل على التبرع';
 
   @override
-  String get donationMarkedCompleteDescription => 'تم تسليم تبرع الكتاب الخاص بك بنجاح';
+  String get donationMarkedCompleteDescription =>
+      'تم تسليم تبرع الكتاب الخاص بك بنجاح';
 
   @override
   String get itemViewed => 'تم عرض العنصر';
 
   @override
-  String get itemViewedDescription => 'شاهد 12 شخصاً تبرع الكمبيوتر المحمول الخاص بك';
+  String get itemViewedDescription =>
+      'شاهد 12 شخصاً تبرع الكمبيوتر المحمول الخاص بك';
 
   @override
   String get messageReceived => 'تم استلام رسالة';
@@ -3320,7 +3613,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatWithRecipients => 'الدردشة مع المستلمين';
 
   @override
-  String get searchDonationsByTitleDescription => 'البحث في التبرعات حسب العنوان أو الوصف أو الفئة...';
+  String get searchDonationsByTitleDescription =>
+      'البحث في التبرعات حسب العنوان أو الوصف أو الفئة...';
 
   @override
   String get tryAdjustingSearchFilters => 'حاول تعديل البحث أو الفلاتر';
@@ -3342,4 +3636,107 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get failedToUpdateDonation => 'فشل تحديث التبرع';
+
+  @override
+  String get createdLabel => 'تم الإنشاء';
+
+  @override
+  String createdAt(String date) {
+    return 'تم الإنشاء: $date';
+  }
+
+  @override
+  String get receiverLabel => 'المستقبل';
+
+  @override
+  String get donorLabel => 'المتبرع';
+
+  @override
+  String get messageLabel => 'الرسالة';
+
+  @override
+  String get respondedLabel => 'تم الرد';
+
+  @override
+  String get unknownUser => 'غير معروف';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get phoneLabel => 'الهاتف';
+
+  @override
+  String get locationLabel => 'الموقع';
+
+  @override
+  String get joinedLabel => 'انضم';
+
+  @override
+  String joinedDate(String date) {
+    return 'انضم $date';
+  }
+
+  @override
+  String get totalImpact => 'التأثير الإجمالي';
+
+  @override
+  String get donationsStat => 'التبرعات';
+
+  @override
+  String get peopleHelpedStat => 'الأشخاص الذين تمت مساعدتهم';
+
+  @override
+  String get donationCategoriesStat => 'فئات التبرعات';
+
+  @override
+  String get donationNumberPrefix => 'تبرع #';
+
+  @override
+  String get filterResults => 'نتائج التصفية';
+
+  @override
+  String get currentFilterConfiguration => 'تكوين الفلتر الحالي';
+
+  @override
+  String get searchQuery => 'استعلام البحث';
+
+  @override
+  String get statuses => 'الحالات';
+
+  @override
+  String get locations => 'المواقع';
+
+  @override
+  String get pageSize => 'حجم الصفحة';
+
+  @override
+  String get tenThousandPlus => '10,000+';
+
+  @override
+  String get fiveThousandPlus => '5,000+';
+
+  @override
+  String get fiftyPlus => '50+';
+
+  @override
+  String get donationsBrandingStat => 'التبرعات';
+
+  @override
+  String get usersBrandingStat => 'المستخدمون';
+
+  @override
+  String get citiesBrandingStat => 'المدن';
+
+  @override
+  String get passwordMinLength => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+
+  @override
+  String get signInToAccount => 'تسجيل الدخول إلى';
+
+  @override
+  String get donationNumber => 'تبرع #';
+
+  @override
+  String get cities => 'المدن';
 }

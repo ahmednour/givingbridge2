@@ -129,6 +129,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
   }
 
   void _showUserDetails(User user) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -137,12 +138,13 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildDetailRow('Email', user.email),
-            _buildDetailRow('Role', user.role.toUpperCase()),
-            if (user.phone != null) _buildDetailRow('Phone', user.phone!),
+            _buildDetailRow(l10n.emailLabel, user.email),
+            _buildDetailRow(l10n.role, user.role.toUpperCase()),
+            if (user.phone != null)
+              _buildDetailRow(l10n.phoneLabel, user.phone!),
             if (user.location != null)
-              _buildDetailRow('Location', user.location!),
-            _buildDetailRow('Joined', _formatDate(user.createdAt)),
+              _buildDetailRow(l10n.locationLabel, user.location!),
+            _buildDetailRow(l10n.joinedLabel, _formatDate(user.createdAt)),
           ],
         ),
         actions: [
@@ -177,12 +179,13 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
   @override
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     // Check if user is admin
     if (authProvider.user?.role != 'admin') {
       return Scaffold(
         body: Center(
-          child: Text(AppLocalizations.of(context)!.noPermissionPage),
+          child: Text(l10n.noPermissionPage),
         ),
       );
     }
@@ -198,7 +201,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
               children: [
                 TextField(
                   decoration: InputDecoration(
-                    hintText: AppLocalizations.of(context)!.searchUsers,
+                    hintText: l10n.searchUsers,
                     prefixIcon: const Icon(Icons.search),
                     border: const OutlineInputBorder(),
                   ),
@@ -210,7 +213,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                 const SizedBox(height: 16),
                 Row(
                   children: [
-                    Text('${AppLocalizations.of(context)!.filterByRole} '),
+                    Text(l10n.filterByRole),
                     const SizedBox(width: 8),
                     Expanded(
                       child: DropdownButton<String>(
@@ -218,21 +221,13 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                         isExpanded: true,
                         items: [
                           DropdownMenuItem(
-                              value: 'all',
-                              child:
-                                  Text(AppLocalizations.of(context)!.allRoles)),
+                              value: 'all', child: Text(l10n.allRoles)),
                           DropdownMenuItem(
-                              value: 'donor',
-                              child:
-                                  Text(AppLocalizations.of(context)!.donors)),
+                              value: 'donor', child: Text(l10n.donors)),
                           DropdownMenuItem(
-                              value: 'receiver',
-                              child: Text(
-                                  AppLocalizations.of(context)!.receivers)),
+                              value: 'receiver', child: Text(l10n.receivers)),
                           DropdownMenuItem(
-                              value: 'admin',
-                              child:
-                                  Text(AppLocalizations.of(context)!.admins)),
+                              value: 'admin', child: Text(l10n.admins)),
                         ],
                         onChanged: (value) {
                           setState(() => _selectedRole = value!);
@@ -252,9 +247,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                 : RefreshIndicator(
                     onRefresh: _loadUsers,
                     child: _filteredUsers.isEmpty
-                        ? Center(
-                            child: Text(
-                                AppLocalizations.of(context)!.noUsersFound))
+                        ? Center(child: Text(l10n.noUsersFound))
                         : ListView.builder(
                             itemCount: _filteredUsers.length,
                             itemBuilder: (context, index) {
@@ -281,9 +274,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                       Expanded(child: Text(user.name)),
                                       if (isCurrentUser)
                                         Chip(
-                                          label: Text(
-                                              AppLocalizations.of(context)!
-                                                  .you),
+                                          label: Text(l10n.you),
                                           backgroundColor: Colors.blue,
                                           labelStyle: const TextStyle(
                                               color: Colors.white),
@@ -310,7 +301,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                           ),
                                           const SizedBox(width: 8),
                                           Text(
-                                            'Joined ${_formatDate(user.createdAt)}',
+                                            l10n.joinedDate(
+                                                _formatDate(user.createdAt)),
                                             style:
                                                 const TextStyle(fontSize: 12),
                                           ),
@@ -338,8 +330,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                           children: [
                                             const Icon(Icons.visibility),
                                             const SizedBox(width: 8),
-                                            Text(AppLocalizations.of(context)!
-                                                .viewDetails),
+                                            Text(l10n.viewDetails),
                                           ],
                                         ),
                                       ),
@@ -351,8 +342,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                               const Icon(Icons.delete,
                                                   color: Colors.red),
                                               const SizedBox(width: 8),
-                                              Text(AppLocalizations.of(context)!
-                                                  .deleteUser),
+                                              Text(l10n.deleteUser),
                                             ],
                                           ),
                                         ),

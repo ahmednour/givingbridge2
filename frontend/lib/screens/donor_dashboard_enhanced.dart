@@ -135,7 +135,8 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        '🎉 Congratulations! You\'ve reached $milestone donations!',
+                        l10n.congratulationsMessage
+                            .replaceAll('{milestone}', milestone.toString()),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -216,7 +217,8 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
     );
   }
 
-  Widget _buildDesktopSidebar(BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
+  Widget _buildDesktopSidebar(
+      BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
     return Container(
       width: 280,
       decoration: BoxDecoration(
@@ -242,7 +244,8 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                       height: 40,
                       decoration: BoxDecoration(
                         gradient: DesignSystem.donorGradient,
-                        borderRadius: BorderRadius.circular(DesignSystem.radiusM),
+                        borderRadius:
+                            BorderRadius.circular(DesignSystem.radiusM),
                       ),
                       child: const Icon(
                         Icons.volunteer_activism,
@@ -266,21 +269,22 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
               ],
             ),
           ),
-          
+
           const Divider(height: 1),
-          
+
           // User Section
           Padding(
             padding: const EdgeInsets.all(DesignSystem.spaceM),
             child: _buildUserSection(authProvider),
           ),
-          
+
           const Divider(height: 1),
-          
+
           // Navigation Items
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: DesignSystem.spaceM),
+              padding:
+                  const EdgeInsets.symmetric(vertical: DesignSystem.spaceM),
               children: [
                 _buildNavItem(
                   context,
@@ -297,7 +301,9 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                   DesignSystem.accentPink,
                   'donations',
                   () => setState(() => _currentRoute = 'donations'),
-                  badge: _donations.isNotEmpty ? _donations.length.toString() : null,
+                  badge: _donations.isNotEmpty
+                      ? _donations.length.toString()
+                      : null,
                 ),
                 _buildNavItem(
                   context,
@@ -332,9 +338,9 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
               ],
             ),
           ),
-          
+
           const Divider(height: 1),
-          
+
           // Logout Button
           Padding(
             padding: const EdgeInsets.all(DesignSystem.spaceM),
@@ -364,7 +370,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
     String? badge,
   }) {
     final isActive = _currentRoute == route;
-    
+
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: DesignSystem.spaceM,
@@ -380,13 +386,16 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
             decoration: BoxDecoration(
               color: isActive ? color.withOpacity(0.1) : Colors.transparent,
               borderRadius: BorderRadius.circular(DesignSystem.radiusM),
-              border: isActive ? Border.all(color: color.withOpacity(0.3)) : null,
+              border:
+                  isActive ? Border.all(color: color.withOpacity(0.3)) : null,
             ),
             child: Row(
               children: [
                 Icon(
                   icon,
-                  color: isActive ? color : DesignSystem.getTextColor(context).withOpacity(0.7),
+                  color: isActive
+                      ? color
+                      : DesignSystem.getTextColor(context).withOpacity(0.7),
                   size: 20,
                 ),
                 const SizedBox(width: DesignSystem.spaceM),
@@ -394,7 +403,8 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                   child: Text(
                     label,
                     style: DesignSystem.bodyMedium(context).copyWith(
-                      color: isActive ? color : DesignSystem.getTextColor(context),
+                      color:
+                          isActive ? color : DesignSystem.getTextColor(context),
                       fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
                     ),
                   ),
@@ -407,7 +417,8 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                     ),
                     decoration: BoxDecoration(
                       color: color,
-                      borderRadius: BorderRadius.circular(DesignSystem.radiusPill),
+                      borderRadius:
+                          BorderRadius.circular(DesignSystem.radiusPill),
                     ),
                     child: Text(
                       badge,
@@ -425,8 +436,6 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
       ),
     );
   }
-
-
 
   Widget _buildMobileBottomNav(BuildContext context, AppLocalizations l10n) {
     return Container(
@@ -481,7 +490,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
     VoidCallback onTap,
   ) {
     final isActive = _currentRoute == route;
-    
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -518,7 +527,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
 
   Widget _buildLanguageToggle(BuildContext context) {
     final localeProvider = Provider.of<LocaleProvider>(context);
-    
+
     return Container(
       decoration: BoxDecoration(
         color: DesignSystem.getSurfaceColor(context),
@@ -535,9 +544,10 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
     );
   }
 
-  Widget _buildLanguageButton(String locale, String label, LocaleProvider localeProvider) {
+  Widget _buildLanguageButton(
+      String locale, String label, LocaleProvider localeProvider) {
     final isActive = localeProvider.locale.languageCode == locale;
-    
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -555,7 +565,8 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
           child: Text(
             label,
             style: DesignSystem.bodySmall(context).copyWith(
-              color: isActive ? Colors.white : DesignSystem.getTextColor(context),
+              color:
+                  isActive ? Colors.white : DesignSystem.getTextColor(context),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -615,8 +626,6 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
       ),
     );
   }
-
-
 
   void _showMobileMenu(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -1076,7 +1085,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.goalTracking, 
+          l10n.goalTracking,
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
@@ -1180,8 +1189,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                 // Search and Filter Section with animations
                 if (_donations.isNotEmpty && !_isLoading) ...[
                   GBSearchBar<Donation>(
-                    hint:
-                        l10n.searchDonationsByTitleDescription,
+                    hint: l10n.searchDonationsByTitleDescription,
                     onSearch: (query) => _onSearchChanged(query),
                     onChanged: (query) => _onSearchChanged(query),
                   )
@@ -1190,23 +1198,23 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                       .slideY(begin: 0.1, end: 0),
                   const SizedBox(height: DesignSystem.spaceL),
                   GBFilterChips<String>(
-                    label: 'Status',
+                    label: l10n.statusLabel,
                     options: [
                       GBFilterOption<String>(
                         value: 'available',
-                        label: 'Available',
+                        label: l10n.available,
                         icon: Icons.check_circle_outline,
                         color: DesignSystem.success,
                       ),
                       GBFilterOption<String>(
                         value: 'pending',
-                        label: 'Pending',
+                        label: l10n.pending,
                         icon: Icons.pending_outlined,
                         color: DesignSystem.warning,
                       ),
                       GBFilterOption<String>(
                         value: 'completed',
-                        label: 'Completed',
+                        label: l10n.completed,
                         icon: Icons.done_all,
                         color: DesignSystem.primaryBlue,
                       ),
@@ -1650,17 +1658,18 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
   }
 
   String _getStatusLabel(String status) {
+    final l10n = AppLocalizations.of(context)!;
     switch (status.toLowerCase()) {
       case 'available':
-        return 'Available';
+        return l10n.available;
       case 'pending':
-        return 'Pending';
+        return l10n.pending;
       case 'completed':
-        return 'Completed';
+        return l10n.completed;
       case 'cancelled':
-        return 'Cancelled';
+        return l10n.cancelled;
       default:
-        return 'Unknown';
+        return l10n.unknownStatus;
     }
   }
 

@@ -271,11 +271,11 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
     return GBEmptyState(
       icon: Icons.inbox_outlined,
       title: _selectedFilter == 'all'
-          ? 'No requests yet'
-          : 'No ${_selectedFilter} requests',
+          ? l10n.noRequestsYet
+          : l10n.noFilteredRequests.replaceAll('{filter}', _selectedFilter),
       message: _selectedFilter == 'all'
-          ? 'Start browsing donations to make requests'
-          : 'Try adjusting your filter or browse more donations',
+          ? l10n.startBrowsingDonations
+          : l10n.tryAdjustingFilterOrBrowse,
       actionLabel: l10n.browseDonations,
       onAction: () => Navigator.pop(context),
     );
@@ -346,7 +346,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
 
             // Donation Info
             Text(
-              'Requested from ${request.donorName}',
+              '${AppLocalizations.of(context)!.requestFrom} ${request.donorName}',
               style: const TextStyle(
                 fontSize: 12,
                 color: DesignSystem.textSecondary,
@@ -354,7 +354,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
             ),
             const SizedBox(height: DesignSystem.spaceXS),
             Text(
-              'Donation ID: ${request.donationId}',
+              '${AppLocalizations.of(context)!.donationId}: ${request.donationId}',
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -364,9 +364,9 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
 
             if (request.message != null && request.message!.isNotEmpty) ...[
               const SizedBox(height: DesignSystem.spaceS),
-              const Text(
-                'Your message:',
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.yourMessage,
+                style: const TextStyle(
                   fontSize: 12,
                   color: DesignSystem.textSecondary,
                   fontWeight: FontWeight.w500,
@@ -439,8 +439,8 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                         ),
                         SizedBox(width: DesignSystem.spaceXS),
                         Text(
-                          'Request Timeline',
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.requestTimeline,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: DesignSystem.primaryBlue,
@@ -466,7 +466,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                 if (request.isPending) ...[
                   Expanded(
                     child: GBButton(
-                      text: 'Cancel Request',
+                      text: AppLocalizations.of(context)!.cancelRequest,
                       onPressed: () => _cancelRequest(request),
                       variant: GBButtonVariant.outline,
                       size: GBButtonSize.small,
@@ -475,7 +475,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                 ] else if (request.isApproved) ...[
                   Expanded(
                     child: GBButton(
-                      text: 'Mark as Received',
+                      text: AppLocalizations.of(context)!.markAsReceived,
                       onPressed: () => _markAsCompleted(request),
                       variant: GBButtonVariant.primary,
                       size: GBButtonSize.small,
@@ -484,7 +484,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                 ] else if (request.isCompleted) ...[
                   Expanded(
                     child: GBButton(
-                      text: 'Completed',
+                      text: AppLocalizations.of(context)!.completed,
                       onPressed: null,
                       variant: GBButtonVariant.outline,
                       size: GBButtonSize.small,
@@ -493,7 +493,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                 ] else if (request.isDeclined) ...[
                   Expanded(
                     child: GBButton(
-                      text: 'Declined',
+                      text: AppLocalizations.of(context)!.declined,
                       onPressed: null,
                       variant: GBButtonVariant.outline,
                       size: GBButtonSize.small,
@@ -531,7 +531,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
     } else if (difference.inMinutes > 0) {
       return '${difference.inMinutes}m ago';
     } else {
-      return 'Just now';
+      return AppLocalizations.of(context)!.justNow;
     }
   }
 

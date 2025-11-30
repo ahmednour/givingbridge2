@@ -87,10 +87,10 @@ class _LoginScreenState extends State<LoginScreen> {
       return l10n.requiredField;
     }
     if (value.length < 8) {
-      return AppLocalizations.of(context)!.passwordMustBeAtLeast8Characters;
+      return l10n.passwordMustBeAtLeast8Characters;
     }
     if (!RegExp(r'[A-Z]').hasMatch(value)) {
-      return AppLocalizations.of(context)!.passwordMustContainUppercase;
+      return l10n.passwordMustContainUppercase;
     }
     return null;
   }
@@ -213,11 +213,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildStat('10,000+', 'Donations'),
+                    _buildStat('10,000+', l10n.donations, context),
                     SizedBox(width: DesignSystem.spaceXXL),
-                    _buildStat('5,000+', 'Users'),
+                    _buildStat('5,000+', l10n.users, context),
                     SizedBox(width: DesignSystem.spaceXXXL),
-                    _buildStat('50+', 'Cities'),
+                    _buildStat('50+', l10n.cities, context),
                   ],
                 )
                     .animate(delay: 600.ms)
@@ -231,7 +231,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildStat(String value, String label) {
+  Widget _buildStat(String value, String label, BuildContext context) {
     return Column(
       children: [
         Text(
@@ -435,7 +435,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: WrapAlignment.center,
                     children: [
                       WebButton(
-                        text: AppLocalizations.of(context)!.demoDonor,
+                        text: l10n.demoDonor,
                         variant: WebButtonVariant.ghost,
                         size: WebButtonSize.small,
                         onPressed: () {
@@ -445,7 +445,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                       ),
                       WebButton(
-                        text: AppLocalizations.of(context)!.demoAdmin,
+                        text: l10n.demoAdmin,
                         variant: WebButtonVariant.ghost,
                         size: WebButtonSize.small,
                         onPressed: () {
@@ -455,7 +455,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                       ),
                       WebButton(
-                        text: AppLocalizations.of(context)!.demoReceiver,
+                        text: l10n.demoReceiver,
                         variant: WebButtonVariant.ghost,
                         size: WebButtonSize.small,
                         onPressed: () {

@@ -566,7 +566,7 @@ class _MessagesScreenEnhancedState extends State<MessagesScreenEnhanced>
           content: Text(l10n.conversationArchived),
           backgroundColor: DesignSystem.success,
           action: SnackBarAction(
-            label: 'Undo',
+            label: l10n.undo,
             textColor: Colors.white,
             onPressed: () {
               messageProvider.unarchiveConversation(

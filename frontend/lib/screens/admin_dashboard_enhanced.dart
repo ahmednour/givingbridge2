@@ -22,19 +22,19 @@ class AdminDashboardEnhanced extends StatefulWidget {
 
 class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
   String _currentRoute = 'overview';
-  
+
   // Real data state
   List<User> _users = [];
   List<Donation> _donations = [];
   List<DonationRequest> _requests = [];
   bool _isLoading = false;
-  
+
   // Search and filter state
   String _userSearchQuery = '';
   String _donationSearchQuery = '';
   String _selectedUserRole = 'all';
   String _selectedDonationCategory = 'all';
-  
+
   // Stats
   Map<String, dynamic> _stats = {
     'totalUsers': 0,
@@ -64,15 +64,15 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
 
   Future<void> _loadData() async {
     setState(() => _isLoading = true);
-    
+
     await Future.wait([
       _loadUsers(),
       _loadDonations(),
       _loadRequests(),
     ]);
-    
+
     _calculateStats();
-    
+
     setState(() => _isLoading = false);
   }
 
@@ -102,7 +102,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
       setState(() {
         final data = response.data as Map<String, dynamic>;
         _requests = (data['requests'] as List<dynamic>)
-            .map((json) => DonationRequest.fromJson(json as Map<String, dynamic>))
+            .map((json) =>
+                DonationRequest.fromJson(json as Map<String, dynamic>))
             .toList();
       });
     }
@@ -112,7 +113,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     final donors = _users.where((u) => u.role == 'donor').length;
     final receivers = _users.where((u) => u.role == 'receiver').length;
     final pendingReqs = _requests.where((r) => r.status == 'pending').length;
-    
+
     setState(() {
       _stats = {
         'totalUsers': _users.length,
@@ -124,14 +125,16 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
         'admins': _users.where((u) => u.role == 'admin').length,
         'availableDonations': _donations.where((d) => d.isAvailable).length,
         'claimedDonations': _donations.where((d) => !d.isAvailable).length,
-        'approvedRequests': _requests.where((r) => r.status == 'approved').length,
+        'approvedRequests':
+            _requests.where((r) => r.status == 'approved').length,
       };
     });
   }
 
-  Future<void> _handleLogout(BuildContext context, AuthProvider authProvider) async {
+  Future<void> _handleLogout(
+      BuildContext context, AuthProvider authProvider) async {
     final l10n = AppLocalizations.of(context)!;
-    
+
     // Show confirmation dialog
     final confirmed = await showDialog<bool>(
       context: context,
@@ -153,7 +156,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
         ],
       ),
     );
-    
+
     if (confirmed == true) {
       await authProvider.logout();
       if (context.mounted) {
@@ -168,18 +171,22 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     final localeProvider = Provider.of<LocaleProvider>(context);
     final authProvider = Provider.of<AuthProvider>(context);
     final isDesktop = MediaQuery.of(context).size.width >= 1024;
-    
+
     return Directionality(
       textDirection: localeProvider.textDirection,
       child: Scaffold(
         backgroundColor: DesignSystem.getBackgroundColor(context),
-        body: isDesktop ? _buildDesktopLayout(context, l10n, authProvider) : _buildMobileLayout(context, l10n, authProvider),
-        bottomNavigationBar: !isDesktop ? _buildMobileBottomNav(context, l10n) : null,
+        body: isDesktop
+            ? _buildDesktopLayout(context, l10n, authProvider)
+            : _buildMobileLayout(context, l10n, authProvider),
+        bottomNavigationBar:
+            !isDesktop ? _buildMobileBottomNav(context, l10n) : null,
       ),
     );
   }
 
-  Widget _buildDesktopLayout(BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
+  Widget _buildDesktopLayout(
+      BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
     return Row(
       children: [
         // Desktop Sidebar (without collapse functionality)
@@ -208,7 +215,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                           height: 40,
                           decoration: BoxDecoration(
                             color: DesignSystem.primaryBlue,
-                            borderRadius: BorderRadius.circular(DesignSystem.radiusM),
+                            borderRadius:
+                                BorderRadius.circular(DesignSystem.radiusM),
                           ),
                           child: const Icon(
                             Icons.admin_panel_settings,
@@ -233,26 +241,27 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                   ],
                 ),
               ),
-              
+
               const Divider(height: 1),
-              
+
               // User Section
               Padding(
                 padding: const EdgeInsets.all(DesignSystem.spaceM),
                 child: _buildUserSection(context, l10n, authProvider),
               ),
-              
+
               const Divider(height: 1),
-              
+
               // Navigation Items
               Expanded(
                 child: ListView.builder(
-                  padding: const EdgeInsets.symmetric(vertical: DesignSystem.spaceM),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: DesignSystem.spaceM),
                   itemCount: _getNavItems(l10n).length,
                   itemBuilder: (context, index) {
                     final item = _getNavItems(l10n)[index];
                     final isActive = _currentRoute == item['route'];
-                    
+
                     return Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: DesignSystem.spaceM,
@@ -262,16 +271,20 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                         color: Colors.transparent,
                         child: InkWell(
                           onTap: item['onTap'] as VoidCallback,
-                          borderRadius: BorderRadius.circular(DesignSystem.radiusM),
+                          borderRadius:
+                              BorderRadius.circular(DesignSystem.radiusM),
                           child: Container(
                             padding: const EdgeInsets.all(DesignSystem.spaceM),
                             decoration: BoxDecoration(
                               color: isActive
                                   ? (item['color'] as Color).withOpacity(0.1)
                                   : Colors.transparent,
-                              borderRadius: BorderRadius.circular(DesignSystem.radiusM),
+                              borderRadius:
+                                  BorderRadius.circular(DesignSystem.radiusM),
                               border: isActive
-                                  ? Border.all(color: (item['color'] as Color).withOpacity(0.3))
+                                  ? Border.all(
+                                      color: (item['color'] as Color)
+                                          .withOpacity(0.3))
                                   : null,
                             ),
                             child: Row(
@@ -280,18 +293,22 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                                   item['icon'] as IconData,
                                   color: isActive
                                       ? item['color'] as Color
-                                      : DesignSystem.getTextColor(context).withOpacity(0.7),
+                                      : DesignSystem.getTextColor(context)
+                                          .withOpacity(0.7),
                                   size: 20,
                                 ),
                                 const SizedBox(width: DesignSystem.spaceM),
                                 Expanded(
                                   child: Text(
                                     item['label'] as String,
-                                    style: DesignSystem.bodyMedium(context).copyWith(
+                                    style: DesignSystem.bodyMedium(context)
+                                        .copyWith(
                                       color: isActive
                                           ? item['color'] as Color
                                           : DesignSystem.getTextColor(context),
-                                      fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
+                                      fontWeight: isActive
+                                          ? FontWeight.w600
+                                          : FontWeight.w400,
                                     ),
                                   ),
                                 ),
@@ -300,13 +317,14 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                           ),
                         ),
                       ),
-                    ).animate(delay: Duration(milliseconds: 100 * index))
+                    )
+                        .animate(delay: Duration(milliseconds: 100 * index))
                         .slideX(begin: -0.3, duration: 300.ms)
                         .fadeIn();
                   },
                 ),
               ),
-              
+
               // Logout Button
               const Divider(height: 1),
               Padding(
@@ -320,7 +338,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                       padding: const EdgeInsets.all(DesignSystem.spaceM),
                       decoration: BoxDecoration(
                         color: DesignSystem.error.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(DesignSystem.radiusM),
+                        borderRadius:
+                            BorderRadius.circular(DesignSystem.radiusM),
                         border: Border.all(
                           color: DesignSystem.error.withOpacity(0.3),
                         ),
@@ -351,7 +370,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             ],
           ),
         ),
-        
+
         // Main Content
         Expanded(
           child: _buildMainContent(context, l10n),
@@ -360,7 +379,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     );
   }
 
-  Widget _buildMobileLayout(BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
+  Widget _buildMobileLayout(
+      BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
     return Column(
       children: [
         // Mobile App Bar
@@ -407,11 +427,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    Text(
+                    const Text(
                       'admin@givingbridge.com',
-                      style: DesignSystem.bodySmall(context).copyWith(
-                        color: DesignSystem.getTextColor(context).withOpacity(0.7),
-                      ),
+                      style: TextStyle(fontSize: 12),
                     ),
                   ],
                 ),
@@ -439,11 +457,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     );
   }
 
-
-
   Widget _buildMobileBottomNav(BuildContext context, AppLocalizations l10n) {
     final navItems = _getNavItems(l10n);
-    
+
     return Container(
       decoration: BoxDecoration(
         color: DesignSystem.getSurfaceColor(context),
@@ -475,7 +491,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                         item['icon'] as IconData,
                         color: isActive
                             ? item['color'] as Color
-                            : DesignSystem.getTextColor(context).withOpacity(0.6),
+                            : DesignSystem.getTextColor(context)
+                                .withOpacity(0.6),
                         size: 20,
                       ),
                       const SizedBox(height: 2),
@@ -484,7 +501,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                         style: DesignSystem.bodySmall(context).copyWith(
                           color: isActive
                               ? item['color'] as Color
-                              : DesignSystem.getTextColor(context).withOpacity(0.6),
+                              : DesignSystem.getTextColor(context)
+                                  .withOpacity(0.6),
                           fontSize: 10,
                         ),
                       ),
@@ -561,7 +579,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     ];
   }
 
-  Widget _buildUserSection(BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
+  Widget _buildUserSection(
+      BuildContext context, AppLocalizations l10n, AuthProvider authProvider) {
     return Container(
       padding: const EdgeInsets.all(DesignSystem.spaceM),
       decoration: BoxDecoration(
@@ -592,11 +611,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                Text(
+                const Text(
                   'admin@givingbridge.com',
-                  style: DesignSystem.bodySmall(context).copyWith(
-                    color: DesignSystem.getTextColor(context).withOpacity(0.7),
-                  ),
+                  style: TextStyle(fontSize: 12),
                 ),
               ],
             ),
@@ -608,7 +625,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
 
   Widget _buildLanguageToggle(BuildContext context) {
     final localeProvider = Provider.of<LocaleProvider>(context);
-    
+
     return Container(
       decoration: BoxDecoration(
         color: DesignSystem.getSurfaceColor(context),
@@ -624,9 +641,10 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     );
   }
 
-  Widget _buildLanguageButton(String locale, String label, LocaleProvider localeProvider) {
+  Widget _buildLanguageButton(
+      String locale, String label, LocaleProvider localeProvider) {
     final isActive = localeProvider.locale.languageCode == locale;
-    
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -644,7 +662,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           child: Text(
             label,
             style: DesignSystem.bodySmall(context).copyWith(
-              color: isActive ? Colors.white : DesignSystem.getTextColor(context),
+              color:
+                  isActive ? Colors.white : DesignSystem.getTextColor(context),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -682,11 +701,11 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
   Widget _buildOverviewContent(BuildContext context, AppLocalizations l10n) {
     final isDesktop = MediaQuery.of(context).size.width >= 1024;
     final crossAxisCount = isDesktop ? 3 : 2;
-    
+
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -706,28 +725,35 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 icon: Icons.people,
                 color: DesignSystem.primaryBlue,
                 isLoading: _isLoading,
-              ).animate(delay: 100.ms).slideY(begin: 0.3, duration: 400.ms).fadeIn(),
-              
+              )
+                  .animate(delay: 100.ms)
+                  .slideY(begin: 0.3, duration: 400.ms)
+                  .fadeIn(),
               GBStatCard(
                 title: l10n.totalDonations,
                 value: _stats['totalDonations'].toString(),
                 icon: Icons.volunteer_activism,
                 color: DesignSystem.success,
                 isLoading: _isLoading,
-              ).animate(delay: 200.ms).slideY(begin: 0.3, duration: 400.ms).fadeIn(),
-              
+              )
+                  .animate(delay: 200.ms)
+                  .slideY(begin: 0.3, duration: 400.ms)
+                  .fadeIn(),
               GBStatCard(
                 title: l10n.pendingRequests,
                 value: _stats['pendingRequests'].toString(),
                 icon: Icons.pending_actions,
                 color: DesignSystem.warning,
                 isLoading: _isLoading,
-              ).animate(delay: 300.ms).slideY(begin: 0.3, duration: 400.ms).fadeIn(),
+              )
+                  .animate(delay: 300.ms)
+                  .slideY(begin: 0.3, duration: 400.ms)
+                  .fadeIn(),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Recent Activity Section
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -746,9 +772,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           // Activity List - Real Data
           Container(
             decoration: BoxDecoration(
@@ -765,7 +791,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     );
   }
 
-  Widget _buildActivityItem(String title, String subtitle, String time, IconData icon, Color color) {
+  Widget _buildActivityItem(
+      String title, String subtitle, String time, IconData icon, Color color) {
     return Container(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       decoration: BoxDecoration(
@@ -826,11 +853,11 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
   // Users Management Page
   Widget _buildUsersContent(BuildContext context, AppLocalizations l10n) {
     final isDesktop = MediaQuery.of(context).size.width >= 1024;
-    
+
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       child: Column(
@@ -850,9 +877,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               color: DesignSystem.getTextColor(context).withOpacity(0.7),
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // User Stats - Real Data
           GridView.count(
             shrinkWrap: true,
@@ -888,16 +915,17 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Search and Filter Section
           Row(
             children: [
               Expanded(
                 flex: 2,
                 child: TextField(
-                  onChanged: (value) => setState(() => _userSearchQuery = value),
+                  onChanged: (value) =>
+                      setState(() => _userSearchQuery = value),
                   decoration: InputDecoration(
                     hintText: '${l10n.search} ${l10n.users.toLowerCase()}...',
                     prefixIcon: const Icon(Icons.search),
@@ -928,23 +956,25 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                   items: [
                     DropdownMenuItem(value: 'all', child: Text(l10n.all)),
                     DropdownMenuItem(value: 'donor', child: Text(l10n.donor)),
-                    DropdownMenuItem(value: 'receiver', child: Text(l10n.receiver)),
+                    DropdownMenuItem(
+                        value: 'receiver', child: Text(l10n.receiver)),
                     DropdownMenuItem(value: 'admin', child: Text(l10n.admin)),
                   ],
-                  onChanged: (value) => setState(() => _selectedUserRole = value ?? 'all'),
+                  onChanged: (value) =>
+                      setState(() => _selectedUserRole = value ?? 'all'),
                 ),
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceL),
-          
+
           // Users Table Header
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'All Users (${_getFilteredUsers().length})',
+                l10n.allUsersCount(_getFilteredUsers().length),
                 style: DesignSystem.headlineSmall(context).copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -957,22 +987,24 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           _getFilteredUsers().isEmpty
               ? GBEmptyState(
                   icon: Icons.people,
                   title: l10n.noUsersFound,
-                  message: _userSearchQuery.isNotEmpty || _selectedUserRole != 'all'
-                      ? l10n.noUsersMatchCriteria
-                      : l10n.noUsersFoundInSystem,
+                  message:
+                      _userSearchQuery.isNotEmpty || _selectedUserRole != 'all'
+                          ? l10n.noUsersMatchCriteria
+                          : l10n.noUsersFoundInSystem,
                 )
               : Container(
                   decoration: BoxDecoration(
                     color: DesignSystem.getSurfaceColor(context),
                     borderRadius: BorderRadius.circular(DesignSystem.radiusL),
-                    border: Border.all(color: DesignSystem.getBorderColor(context)),
+                    border:
+                        Border.all(color: DesignSystem.getBorderColor(context)),
                   ),
                   child: Column(
                     children: _getFilteredUsers().take(20).map((user) {
@@ -981,7 +1013,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                         user.name,
                         user.email,
                         user.role.toUpperCase(),
-                        'Active',
+                        l10n.active,
                         roleColor,
                       );
                     }).toList(),
@@ -1007,52 +1039,60 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
 
   List<User> _getFilteredUsers() {
     var filtered = _users;
-    
+
     // Filter by role
     if (_selectedUserRole != 'all') {
-      filtered = filtered.where((u) => u.role.toLowerCase() == _selectedUserRole.toLowerCase()).toList();
+      filtered = filtered
+          .where((u) => u.role.toLowerCase() == _selectedUserRole.toLowerCase())
+          .toList();
     }
-    
+
     // Filter by search query
     if (_userSearchQuery.isNotEmpty) {
       final query = _userSearchQuery.toLowerCase();
-      filtered = filtered.where((u) => 
-        u.name.toLowerCase().contains(query) ||
-        u.email.toLowerCase().contains(query)
-      ).toList();
+      filtered = filtered
+          .where((u) =>
+              u.name.toLowerCase().contains(query) ||
+              u.email.toLowerCase().contains(query))
+          .toList();
     }
-    
+
     return filtered;
   }
 
   List<Donation> _getFilteredDonations() {
     var filtered = _donations;
-    
+
     // Filter by category
     if (_selectedDonationCategory != 'all') {
-      filtered = filtered.where((d) => d.category.toLowerCase() == _selectedDonationCategory.toLowerCase()).toList();
+      filtered = filtered
+          .where((d) =>
+              d.category.toLowerCase() ==
+              _selectedDonationCategory.toLowerCase())
+          .toList();
     }
-    
+
     // Filter by search query
     if (_donationSearchQuery.isNotEmpty) {
       final query = _donationSearchQuery.toLowerCase();
-      filtered = filtered.where((d) => 
-        d.title.toLowerCase().contains(query) ||
-        d.description.toLowerCase().contains(query) ||
-        d.donorName.toLowerCase().contains(query)
-      ).toList();
+      filtered = filtered
+          .where((d) =>
+              d.title.toLowerCase().contains(query) ||
+              d.description.toLowerCase().contains(query) ||
+              d.donorName.toLowerCase().contains(query))
+          .toList();
     }
-    
+
     return filtered;
   }
 
   List<Widget> _buildRecentActivityItems() {
     List<Widget> activities = [];
-    
+
     // Add recent users
     final recentUsers = _users.take(3).toList();
     final l10n = AppLocalizations.of(context)!;
-    
+
     for (final user in recentUsers) {
       activities.add(_buildActivityItem(
         l10n.newUserRegisteredActivity,
@@ -1062,7 +1102,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
         _getRoleColor(user.role),
       ));
     }
-    
+
     // Add recent donations
     final recentDonations = _donations.take(2).toList();
     for (final donation in recentDonations) {
@@ -1074,7 +1114,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
         DesignSystem.accentPink,
       ));
     }
-    
+
     // Add recent requests
     final recentRequests = _requests.take(2).toList();
     for (final request in recentRequests) {
@@ -1086,7 +1126,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
         DesignSystem.primaryBlue,
       ));
     }
-    
+
     if (activities.isEmpty) {
       activities.add(
         Padding(
@@ -1102,17 +1142,17 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
         ),
       );
     }
-    
+
     return activities.take(5).toList(); // Limit to 5 items
   }
 
   String _getTimeAgo(DateTime? dateTime) {
     final l10n = AppLocalizations.of(context)!;
     if (dateTime == null) return l10n.unknownTime;
-    
+
     final now = DateTime.now();
     final difference = now.difference(dateTime);
-    
+
     if (difference.inMinutes < 1) {
       return l10n.justNowTime;
     } else if (difference.inMinutes < 60) {
@@ -1126,7 +1166,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     }
   }
 
-  Widget _buildUserRow(String name, String email, String role, String status, Color roleColor) {
+  Widget _buildUserRow(
+      String name, String email, String role, String status, Color roleColor) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       decoration: BoxDecoration(
@@ -1194,7 +1236,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               vertical: DesignSystem.spaceXS,
             ),
             decoration: BoxDecoration(
-              color: status == 'Active' 
+              color: status == l10n.active
                   ? DesignSystem.success.withOpacity(0.1)
                   : DesignSystem.warning.withOpacity(0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusPill),
@@ -1202,7 +1244,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             child: Text(
               status,
               style: DesignSystem.bodySmall(context).copyWith(
-                color: status == 'Active' ? DesignSystem.success : DesignSystem.warning,
+                color: status == l10n.active
+                    ? DesignSystem.success
+                    : DesignSystem.warning,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1218,8 +1262,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    final pendingRequests = _requests.where((r) => r.status == 'pending').toList();
-    
+    final pendingRequests =
+        _requests.where((r) => r.status == 'pending').toList();
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       child: Column(
@@ -1239,9 +1284,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               color: DesignSystem.getTextColor(context).withOpacity(0.7),
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Request Stats - Real Data
           GridView.count(
             shrinkWrap: true,
@@ -1258,22 +1303,22 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 color: DesignSystem.primaryBlue,
               ),
               GBStatCard(
-                title: 'Pending',
+                title: l10n.pending,
                 value: _stats['pendingRequests'].toString(),
                 icon: Icons.pending_actions,
                 color: DesignSystem.warning,
               ),
               GBStatCard(
-                title: 'Approved',
+                title: l10n.approved,
                 value: (_stats['approvedRequests'] ?? 0).toString(),
                 icon: Icons.check_circle,
                 color: DesignSystem.success,
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Pending Requests - Real Data
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1292,9 +1337,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           pendingRequests.isEmpty
               ? GBEmptyState(
                   icon: Icons.assignment,
@@ -1305,14 +1350,15 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                   decoration: BoxDecoration(
                     color: DesignSystem.getSurfaceColor(context),
                     borderRadius: BorderRadius.circular(DesignSystem.radiusL),
-                    border: Border.all(color: DesignSystem.getBorderColor(context)),
+                    border:
+                        Border.all(color: DesignSystem.getBorderColor(context)),
                   ),
                   child: Column(
                     children: pendingRequests.take(10).map((request) {
                       return _buildRequestRow(
-                        request.message ?? 'Request',
+                        request.message ?? l10n.request,
                         request.receiverName,
-                        'Request',
+                        l10n.request,
                         request.status,
                       );
                     }).toList(),
@@ -1323,7 +1369,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     );
   }
 
-  Widget _buildRequestRow(String title, String requester, String category, String status) {
+  Widget _buildRequestRow(
+      String title, String requester, String category, String status) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       decoration: BoxDecoration(
@@ -1361,7 +1409,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                   ),
                 ),
                 Text(
-                  'By $requester • $category',
+                  l10n.byRequester(requester, category),
                   style: DesignSystem.bodySmall(context).copyWith(
                     color: DesignSystem.getTextColor(context).withOpacity(0.7),
                   ),
@@ -1370,7 +1418,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             ),
           ),
           GBButton(
-            text: 'Review',
+            text: l10n.reviewAction,
             onPressed: () {},
             variant: GBButtonVariant.secondary,
             size: GBButtonSize.small,
@@ -1386,7 +1434,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       child: Column(
@@ -1406,9 +1454,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               color: DesignSystem.getTextColor(context).withOpacity(0.7),
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Donation Stats - Real Data
           GridView.count(
             shrinkWrap: true,
@@ -1425,31 +1473,33 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 color: DesignSystem.accentPink,
               ),
               GBStatCard(
-                title: 'Available',
+                title: l10n.available,
                 value: (_stats['availableDonations'] ?? 0).toString(),
                 icon: Icons.check_circle,
                 color: DesignSystem.success,
               ),
               GBStatCard(
-                title: 'Claimed',
+                title: l10n.claimed,
                 value: (_stats['claimedDonations'] ?? 0).toString(),
                 icon: Icons.done_all,
                 color: DesignSystem.info,
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Search and Filter Section
           Row(
             children: [
               Expanded(
                 flex: 2,
                 child: TextField(
-                  onChanged: (value) => setState(() => _donationSearchQuery = value),
+                  onChanged: (value) =>
+                      setState(() => _donationSearchQuery = value),
                   decoration: InputDecoration(
-                    hintText: '${l10n.search} ${l10n.donations.toLowerCase()}...',
+                    hintText:
+                        '${l10n.search} ${l10n.donations.toLowerCase()}...',
                     prefixIcon: const Icon(Icons.search),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(DesignSystem.radiusM),
@@ -1478,27 +1528,31 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                   items: [
                     DropdownMenuItem(value: 'all', child: Text(l10n.all)),
                     DropdownMenuItem(value: 'food', child: Text(l10n.food)),
-                    DropdownMenuItem(value: 'clothes', child: Text(l10n.clothes)),
+                    DropdownMenuItem(
+                        value: 'clothes', child: Text(l10n.clothes)),
                     DropdownMenuItem(value: 'books', child: Text(l10n.books)),
-                    DropdownMenuItem(value: 'electronics', child: Text(l10n.electronics)),
-                    DropdownMenuItem(value: 'furniture', child: Text(l10n.furniture)),
+                    DropdownMenuItem(
+                        value: 'electronics', child: Text(l10n.electronics)),
+                    DropdownMenuItem(
+                        value: 'furniture', child: Text(l10n.furniture)),
                     DropdownMenuItem(value: 'toys', child: Text(l10n.toys)),
                     DropdownMenuItem(value: 'other', child: Text(l10n.other)),
                   ],
-                  onChanged: (value) => setState(() => _selectedDonationCategory = value ?? 'all'),
+                  onChanged: (value) => setState(
+                      () => _selectedDonationCategory = value ?? 'all'),
                 ),
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceL),
-          
+
           // Donations Table Header
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'All Donations (${_getFilteredDonations().length})',
+                l10n.allDonationsCount(_getFilteredDonations().length),
                 style: DesignSystem.headlineSmall(context).copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -1511,14 +1565,15 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           _getFilteredDonations().isEmpty
               ? GBEmptyState(
                   icon: Icons.volunteer_activism,
                   title: l10n.noDonations,
-                  message: _donationSearchQuery.isNotEmpty || _selectedDonationCategory != 'all'
+                  message: _donationSearchQuery.isNotEmpty ||
+                          _selectedDonationCategory != 'all'
                       ? l10n.noDonationsMatchCriteria
                       : l10n.noDonationsFoundInSystem,
                 )
@@ -1526,7 +1581,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                   decoration: BoxDecoration(
                     color: DesignSystem.getSurfaceColor(context),
                     borderRadius: BorderRadius.circular(DesignSystem.radiusL),
-                    border: Border.all(color: DesignSystem.getBorderColor(context)),
+                    border:
+                        Border.all(color: DesignSystem.getBorderColor(context)),
                   ),
                   child: Column(
                     children: _getFilteredDonations().take(20).map((donation) {
@@ -1534,7 +1590,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                         donation.title,
                         donation.donorName,
                         donation.category,
-                        donation.isAvailable ? 'Available' : 'Claimed',
+                        donation.isAvailable ? l10n.available : l10n.claimed,
                       );
                     }).toList(),
                   ),
@@ -1544,7 +1600,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     );
   }
 
-  Widget _buildDonationRow(String title, String donor, String category, String status) {
+  Widget _buildDonationRow(
+      String title, String donor, String category, String status) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       decoration: BoxDecoration(
@@ -1582,7 +1640,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                   ),
                 ),
                 Text(
-                  'By $donor • $category',
+                  l10n.byDonor(donor, category),
                   style: DesignSystem.bodySmall(context).copyWith(
                     color: DesignSystem.getTextColor(context).withOpacity(0.7),
                   ),
@@ -1596,7 +1654,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               vertical: DesignSystem.spaceXS,
             ),
             decoration: BoxDecoration(
-              color: status == 'Available' 
+              color: status == l10n.available
                   ? DesignSystem.success.withOpacity(0.1)
                   : DesignSystem.info.withOpacity(0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusPill),
@@ -1604,7 +1662,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             child: Text(
               status,
               style: DesignSystem.bodySmall(context).copyWith(
-                color: status == 'Available' ? DesignSystem.success : DesignSystem.info,
+                color: status == l10n.available
+                    ? DesignSystem.success
+                    : DesignSystem.info,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1620,14 +1680,17 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    
+
     // Calculate analytics from real data
-    final activeUsers = _users.length; // All users are considered active for now
-    final successRate = _stats['totalRequests'] > 0 
-        ? ((_stats['approvedRequests'] ?? 0) / _stats['totalRequests'] * 100).toStringAsFixed(1)
+    final activeUsers =
+        _users.length; // All users are considered active for now
+    final successRate = _stats['totalRequests'] > 0
+        ? ((_stats['approvedRequests'] ?? 0) / _stats['totalRequests'] * 100)
+            .toStringAsFixed(1)
         : '0.0';
-    final totalTransactions = _stats['totalRequests'] + _stats['totalDonations'];
-    
+    final totalTransactions =
+        _stats['totalRequests'] + _stats['totalDonations'];
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       child: Column(
@@ -1647,9 +1710,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               color: DesignSystem.getTextColor(context).withOpacity(0.7),
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Key Metrics - Real Data
           GridView.count(
             shrinkWrap: true,
@@ -1660,7 +1723,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             childAspectRatio: isDesktop ? 2 : 1.5,
             children: [
               GBStatCard(
-                title: 'Donors',
+                title: l10n.donors,
                 value: (_stats['donors'] ?? 0).toString(),
                 icon: Icons.trending_up,
                 color: DesignSystem.success,
@@ -1678,16 +1741,16 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 color: DesignSystem.success,
               ),
               GBStatCard(
-                title: 'Receivers',
+                title: l10n.receivers,
                 value: (_stats['receivers'] ?? 0).toString(),
                 icon: Icons.inbox,
                 color: DesignSystem.warning,
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Platform Statistics - Real Data
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1706,9 +1769,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           Container(
             padding: const EdgeInsets.all(DesignSystem.spaceXL),
             decoration: BoxDecoration(
@@ -1718,13 +1781,26 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             ),
             child: Column(
               children: [
-                _buildStatRow(l10n.totalTransactions, totalTransactions.toString(), Icons.swap_horiz, DesignSystem.primaryBlue),
+                _buildStatRow(
+                    l10n.totalTransactions,
+                    totalTransactions.toString(),
+                    Icons.swap_horiz,
+                    DesignSystem.primaryBlue),
                 const SizedBox(height: DesignSystem.spaceL),
-                _buildStatRow(l10n.availableDonations, (_stats['availableDonations'] ?? 0).toString(), Icons.volunteer_activism, DesignSystem.success),
+                _buildStatRow(
+                    l10n.availableDonations,
+                    (_stats['availableDonations'] ?? 0).toString(),
+                    Icons.volunteer_activism,
+                    DesignSystem.success),
                 const SizedBox(height: DesignSystem.spaceL),
-                _buildStatRow(l10n.pendingRequests, _stats['pendingRequests'].toString(), Icons.pending_actions, DesignSystem.warning),
+                _buildStatRow(
+                    l10n.pendingRequests,
+                    _stats['pendingRequests'].toString(),
+                    Icons.pending_actions,
+                    DesignSystem.warning),
                 const SizedBox(height: DesignSystem.spaceL),
-                _buildStatRow(l10n.totalUsers, _stats['totalUsers'].toString(), Icons.people, DesignSystem.primaryBlue),
+                _buildStatRow(l10n.totalUsers, _stats['totalUsers'].toString(),
+                    Icons.people, DesignSystem.primaryBlue),
               ],
             ),
           ),
@@ -1772,7 +1848,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
   // Settings Page
   Widget _buildSettingsContent(BuildContext context, AppLocalizations l10n) {
     final localeProvider = Provider.of<LocaleProvider>(context);
-    
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       child: Column(
@@ -1792,9 +1868,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               color: DesignSystem.getTextColor(context).withOpacity(0.7),
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Language Settings
           Text(
             l10n.language,
@@ -1809,9 +1885,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               color: DesignSystem.getTextColor(context).withOpacity(0.7),
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           Container(
             decoration: BoxDecoration(
               color: DesignSystem.getSurfaceColor(context),
@@ -1847,9 +1923,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ],
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Notification Settings
           Text(
             l10n.notificationSettings,
@@ -1864,9 +1940,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               color: DesignSystem.getTextColor(context).withOpacity(0.7),
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           Container(
             decoration: BoxDecoration(
               color: DesignSystem.getSurfaceColor(context),
@@ -1899,9 +1975,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ],
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // Platform Information
           Text(
             l10n.platformInformation,
@@ -1909,9 +1985,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           Container(
             decoration: BoxDecoration(
               color: DesignSystem.getSurfaceColor(context),
@@ -1920,17 +1996,23 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             ),
             child: Column(
               children: [
-                _buildInfoRow(l10n.platformName, l10n.givingBridge, Icons.business),
+                _buildInfoRow(
+                    l10n.platformName, l10n.givingBridge, Icons.business),
                 _buildInfoRow(l10n.version, '1.0.0', Icons.info),
-                _buildInfoRow(l10n.supportEmail, 'support@givingbridge.com', Icons.email),
-                _buildInfoRow(l10n.totalUsers, _stats['totalUsers'].toString(), Icons.people),
-                _buildInfoRow(l10n.totalDonations, _stats['totalDonations'].toString(), Icons.volunteer_activism),
+                _buildInfoRow(
+                    l10n.supportEmail, 'support@givingbridge.com', Icons.email),
+                _buildInfoRow(l10n.totalUsers, _stats['totalUsers'].toString(),
+                    Icons.people),
+                _buildInfoRow(
+                    l10n.totalDonations,
+                    _stats['totalDonations'].toString(),
+                    Icons.volunteer_activism),
               ],
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceXL),
-          
+
           // System Settings
           Text(
             l10n.systemSettings,
@@ -1938,9 +2020,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          
+
           const SizedBox(height: DesignSystem.spaceM),
-          
+
           Container(
             decoration: BoxDecoration(
               color: DesignSystem.getSurfaceColor(context),
@@ -2041,7 +2123,9 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 ),
                 child: Icon(
                   icon,
-                  color: isSelected ? DesignSystem.primaryBlue : DesignSystem.neutral600,
+                  color: isSelected
+                      ? DesignSystem.primaryBlue
+                      : DesignSystem.neutral600,
                   size: 20,
                 ),
               ),
@@ -2131,5 +2215,4 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
       ),
     );
   }
-
 }

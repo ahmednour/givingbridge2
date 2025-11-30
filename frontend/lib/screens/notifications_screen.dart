@@ -39,14 +39,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               children: [
                 // Header
                 Text(
-                  'Basic Notification Settings',
+                  l10n.basicNotificationSettings,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: DesignSystem.spaceS),
                 Text(
-                  'Simplified notification settings for MVP. Only basic in-app notifications for messages are supported.',
+                  l10n.manageYourNotifications,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: DesignSystem.textSecondary,
                   ),
@@ -76,8 +76,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
                       // Enable In-App Notifications
                       _buildSettingToggle(
-                        'Enable Notifications',
-                        'Show notifications within the app',
+                        l10n.enableNotifications,
+                        l10n.showNotificationsInApp,
                         provider.inAppNotifications,
                         (value) => provider.updateInAppNotifications(value),
                         theme,
@@ -87,8 +87,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
                       // Message Notifications
                       _buildSettingToggle(
-                        'Message Notifications',
-                        'Get notified when you receive new messages',
+                        l10n.messageNotifications,
+                        l10n.getNotifiedNewMessages,
                         provider.messages,
                         (value) => provider.updateMessages(value),
                         theme,
@@ -101,7 +101,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
                 // Reset Button
                 GBButton(
-                  text: 'Reset to Defaults',
+                  text: l10n.resetToDefaults,
                   onPressed: () => _showResetDialog(context, provider),
                   variant: GBButtonVariant.outline,
                   size: GBButtonSize.medium,
@@ -166,7 +166,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: Text(AppLocalizations.of(context)!.cancel),
           ),
           GBButton(
-            text: 'Reset',
+            text: l10n.reset,
             onPressed: () {
               provider.resetToDefaults();
               Navigator.pop(context);

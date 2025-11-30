@@ -268,7 +268,7 @@ class _DonorBrowseRequestsScreenState extends State<DonorBrowseRequestsScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Donation #${request.donationId}',
+                        '${l10n.donationNumber}${request.donationId}',
                         style: const TextStyle(
                           fontSize: 14,
                           color: DesignSystem.textSecondary,

@@ -193,10 +193,11 @@ class _CreateDonationScreenEnhancedState
         );
         Navigator.pop(context, true);
       } else {
-        _showErrorSnackbar(donationProvider.error ?? 'An error occurred');
+        _showErrorSnackbar(donationProvider.error ?? l10n.errorOccurred);
       }
     } catch (e) {
-      _showErrorSnackbar('Network error: ${e.toString()}');
+      _showErrorSnackbar(
+          l10n.networkErrorMessage.replaceAll('{error}', e.toString()));
     } finally {
       setState(() {
         _isLoading = false;
@@ -289,26 +290,26 @@ class _CreateDonationScreenEnhancedState
       case DonationCategory.other:
         return l10n.other;
       case DonationCategory.medical:
-        return 'Medical';
+        return l10n.medical;
       case DonationCategory.education:
-        return 'Education';
+        return l10n.education;
       case DonationCategory.housing:
-        return 'Housing';
+        return l10n.housing;
       case DonationCategory.emergency:
-        return 'Emergency';
+        return l10n.emergency;
     }
   }
 
   String _getConditionLocalizedName(DonationCondition condition) {
     switch (condition) {
       case DonationCondition.newCondition:
-        return 'New';
+        return l10n.newCondition;
       case DonationCondition.likeNew:
-        return 'Like New';
+        return l10n.likeNew;
       case DonationCondition.good:
-        return 'Good';
+        return l10n.good;
       case DonationCondition.fair:
-        return 'Fair';
+        return l10n.fairCondition;
     }
   }
 

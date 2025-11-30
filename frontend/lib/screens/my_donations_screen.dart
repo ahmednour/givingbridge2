@@ -43,10 +43,13 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
           _donations = response.data!;
         });
       } else {
-        _showErrorSnackbar(response.error ?? AppLocalizations.of(context)!.failedToLoadDonations);
+        _showErrorSnackbar(response.error ??
+            AppLocalizations.of(context)!.failedToLoadDonations);
       }
     } catch (e) {
-      _showErrorSnackbar('Network error: ${e.toString()}');
+      _showErrorSnackbar(AppLocalizations.of(context)!
+          .networkErrorMessage
+          .replaceAll('{error}', e.toString()));
     } finally {
       setState(() {
         _isLoading = false;
@@ -127,27 +130,31 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
             : (l10n.statusAvailable));
         _loadDonations(); // Refresh the list
       } else {
-        _showErrorSnackbar(response.error ?? AppLocalizations.of(context)!.failedToUpdateDonation);
+        _showErrorSnackbar(response.error ??
+            AppLocalizations.of(context)!.failedToUpdateDonation);
       }
     } catch (e) {
-      _showErrorSnackbar('Network error: ${e.toString()}');
+      _showErrorSnackbar(AppLocalizations.of(context)!
+          .networkErrorMessage
+          .replaceAll('{error}', e.toString()));
     }
   }
 
   Future<void> _deleteDonation(Donation donation) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.deleteDonation),
+        title: Text(l10n.deleteDonation),
         content: Text(
-            'Are you sure you want to delete "${donation.title}"? This action cannot be undone.'),
+            l10n.deleteConfirmMessage.replaceAll('{title}', donation.title)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(AppLocalizations.of(context)!.cancel),
+            child: Text(l10n.cancel),
           ),
           GBButton(
-            text: 'Delete',
+            text: l10n.delete,
             onPressed: () => Navigator.pop(context, true),
             variant: GBButtonVariant.danger,
             size: GBButtonSize.small,
@@ -161,13 +168,14 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
         final response =
             await ApiService.deleteDonation(donation.id.toString());
         if (response.success) {
-          _showSuccessSnackbar('Donation deleted successfully');
+          _showSuccessSnackbar(l10n.donationDeletedSuccessfully);
           _loadDonations(); // Refresh the list
         } else {
-          _showErrorSnackbar(response.error ?? 'Failed to delete donation');
+          _showErrorSnackbar(response.error ?? l10n.failedToDeleteDonation);
         }
       } catch (e) {
-        _showErrorSnackbar('Network error: ${e.toString()}');
+        _showErrorSnackbar(
+            l10n.networkErrorMessage.replaceAll('{error}', e.toString()));
       }
     }
   }
@@ -210,11 +218,12 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
   }
 
   Widget _buildEmptyState() {
+    final l10n = AppLocalizations.of(context)!;
     return GBEmptyState(
       icon: Icons.volunteer_activism,
-      title: 'No Donations Yet',
-      message: 'Start making a difference by\ncreating your first donation',
-      actionLabel: 'Create First Donation',
+      title: l10n.noDonationsYet,
+      message: l10n.startMakingDifferenceMessage,
+      actionLabel: l10n.createFirstDonation,
       onAction: _createDonation,
     );
   }
@@ -464,9 +473,10 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
                             child: DirectionalColumn(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  'Rejection Reason:',
-                                  style: TextStyle(
+                                Text(
+                                  AppLocalizations.of(context)!
+                                      .rejectionReasonLabel,
+                                  style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.red,
@@ -543,7 +553,7 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
                     children: [
                       Expanded(
                         child: GBOutlineButton(
-                          text: 'Edit',
+                          text: AppLocalizations.of(context)!.edit,
                           onPressed: () => _editDonation(donation),
                           size: GBButtonSize.small,
                         ),
@@ -551,7 +561,9 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
                       const SizedBox(width: DesignSystem.spaceM),
                       Expanded(
                         child: GBButton(
-                          text: donation.isAvailable ? 'Hide' : 'Show',
+                          text: donation.isAvailable
+                              ? AppLocalizations.of(context)!.hide
+                              : AppLocalizations.of(context)!.show,
                           onPressed: () => _toggleAvailability(donation),
                           variant: donation.isAvailable
                               ? GBButtonVariant.secondary
