@@ -135,8 +135,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        l10n.congratulationsMessage
-                            .replaceAll('{milestone}', milestone.toString()),
+                        'Congratulations! You reached $milestone donations!',
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),

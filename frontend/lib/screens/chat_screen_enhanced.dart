@@ -497,9 +497,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
           ),
           const SizedBox(height: 12),
           Text(
-            AppLocalizations.of(context)!
-                .startConversationWith
-                .replaceAll('{name}', widget.otherUserName),
+            '${AppLocalizations.of(context)!.startConversation} ${widget.otherUserName}',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: DesignSystem.neutral600,
                 ),
@@ -901,9 +899,8 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
         await _sendImageMessage(image);
       }
     } catch (e) {
-      _showErrorSnackbar(AppLocalizations.of(context)!
-          .failedToPickImage
-          .replaceAll('{error}', e.toString()));
+      _showErrorSnackbar(
+          AppLocalizations.of(context)!.failedToPickImage(e.toString()));
     }
   }
 
@@ -921,9 +918,8 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
         await _sendImageMessage(image);
       }
     } catch (e) {
-      _showErrorSnackbar(AppLocalizations.of(context)!
-          .failedToTakePhoto
-          .replaceAll('{error}', e.toString()));
+      _showErrorSnackbar(
+          AppLocalizations.of(context)!.failedToTakePhoto(e.toString()));
     }
   }
 
@@ -950,8 +946,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
 
       if (uploadResponse == null || !uploadResponse.success) {
         _showErrorSnackbar(AppLocalizations.of(context)!
-            .failedToUploadImage
-            .replaceAll('{error}', uploadResponse?.error ?? "Unknown error"));
+            .failedToUploadImage(uploadResponse?.error ?? "Unknown error"));
         return;
       }
 
@@ -1019,9 +1014,8 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
         ),
       );
     } catch (e) {
-      _showErrorSnackbar(AppLocalizations.of(context)!
-          .failedToSendImage
-          .replaceAll('{error}', e.toString()));
+      _showErrorSnackbar(
+          AppLocalizations.of(context)!.failedToSendImage(e.toString()));
     }
   }
 

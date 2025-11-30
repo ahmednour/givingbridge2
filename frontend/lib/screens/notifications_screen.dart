@@ -27,6 +27,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: DesignSystem.getBackgroundColor(context),
@@ -153,17 +154,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   void _showResetDialog(BuildContext context, NotificationProvider provider) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.resetNotificationSettings),
+        title: Text(l10n.resetNotificationSettings),
         content: Text(
-          AppLocalizations.of(context)!.resetNotificationConfirm,
+          l10n.resetNotificationConfirm,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppLocalizations.of(context)!.cancel),
+            child: Text(l10n.cancel),
           ),
           GBButton(
             text: l10n.reset,
@@ -172,8 +174,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(
-                      AppLocalizations.of(context)!.notificationSettingsReset),
+                  content: Text(l10n.notificationSettingsReset),
                   backgroundColor: DesignSystem.success,
                 ),
               );

@@ -83,9 +83,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
             AppLocalizations.of(context)!.failedToLoadDonations);
       }
     } catch (e) {
-      _showErrorSnackbar(AppLocalizations.of(context)!
-          .networkErrorMessage
-          .replaceAll('{error}', e.toString()));
+      _showErrorSnackbar(AppLocalizations.of(context)!.failedToLoadDonations);
     } finally {
       setState(() {
         _isLoading = false;
@@ -193,9 +191,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
               AppLocalizations.of(context)!.failedToSendRequest);
         }
       } catch (e) {
-        _showErrorSnackbar(AppLocalizations.of(context)!
-            .networkErrorMessage
-            .replaceAll('{error}', e.toString()));
+        _showErrorSnackbar(AppLocalizations.of(context)!.failedToSendRequest);
       }
     }
   }
@@ -721,10 +717,7 @@ class _RequestDialogState extends State<_RequestDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              AppLocalizations.of(context)!
-                  .requestingDonationFrom
-                  .replaceAll('{title}', widget.donation.title)
-                  .replaceAll('{donor}', widget.donation.donorName),
+              '${AppLocalizations.of(context)!.requestDonation}: ${widget.donation.title}',
               style: DesignSystem.bodyMedium(context),
             ),
             const SizedBox(height: DesignSystem.spaceM),

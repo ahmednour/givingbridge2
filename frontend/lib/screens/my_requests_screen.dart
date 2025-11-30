@@ -272,7 +272,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
       icon: Icons.inbox_outlined,
       title: _selectedFilter == 'all'
           ? l10n.noRequestsYet
-          : l10n.noFilteredRequests.replaceAll('{filter}', _selectedFilter),
+          : '${l10n.noRequests} ($_selectedFilter)',
       message: _selectedFilter == 'all'
           ? l10n.startBrowsingDonations
           : l10n.tryAdjustingFilterOrBrowse,
@@ -430,14 +430,14 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const DirectionalRow(
+                    DirectionalRow(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.timeline,
                           size: 18,
                           color: DesignSystem.primaryBlue,
                         ),
-                        SizedBox(width: DesignSystem.spaceXS),
+                        const SizedBox(width: DesignSystem.spaceXS),
                         Text(
                           AppLocalizations.of(context)!.requestTimeline,
                           style: const TextStyle(

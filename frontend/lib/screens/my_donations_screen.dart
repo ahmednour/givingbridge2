@@ -47,9 +47,7 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
             AppLocalizations.of(context)!.failedToLoadDonations);
       }
     } catch (e) {
-      _showErrorSnackbar(AppLocalizations.of(context)!
-          .networkErrorMessage
-          .replaceAll('{error}', e.toString()));
+      _showErrorSnackbar(AppLocalizations.of(context)!.failedToLoadDonations);
     } finally {
       setState(() {
         _isLoading = false;
@@ -134,9 +132,7 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
             AppLocalizations.of(context)!.failedToUpdateDonation);
       }
     } catch (e) {
-      _showErrorSnackbar(AppLocalizations.of(context)!
-          .networkErrorMessage
-          .replaceAll('{error}', e.toString()));
+      _showErrorSnackbar(AppLocalizations.of(context)!.failedToUpdateDonation);
     }
   }
 
@@ -146,8 +142,7 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.deleteDonation),
-        content: Text(
-            l10n.deleteConfirmMessage.replaceAll('{title}', donation.title)),
+        content: Text('${l10n.deleteConfirmMessage} ${donation.title}?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -174,8 +169,7 @@ class _MyDonationsScreenState extends State<MyDonationsScreen> {
           _showErrorSnackbar(response.error ?? l10n.failedToDeleteDonation);
         }
       } catch (e) {
-        _showErrorSnackbar(
-            l10n.networkErrorMessage.replaceAll('{error}', e.toString()));
+        _showErrorSnackbar(l10n.failedToDeleteDonation);
       }
     }
   }

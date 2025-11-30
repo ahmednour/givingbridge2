@@ -1208,6 +1208,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
 
   Widget _buildAvailableDonations(
       BuildContext context, ThemeData theme, bool isDark, bool isDesktop) {
+    final l10n = AppLocalizations.of(context)!;
     // Use filtered donations if search/filter is active, otherwise use all
     final donationsToShow =
         _searchQuery.isNotEmpty || _selectedCategories.isNotEmpty
@@ -1445,6 +1446,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
   }
 
   Widget _buildRequestCard(dynamic request) {
+    final l10n = AppLocalizations.of(context)!;
     final statusColor = _getStatusColor(request.status);
 
     return Container(
@@ -1526,6 +1528,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
   }
 
   Widget _buildEmptyState() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(AppTheme.spacingXXL),
       decoration: BoxDecoration(
@@ -1573,6 +1576,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
   }
 
   Widget _buildEmptyRequestsState() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(AppTheme.spacingXXL),
       decoration: BoxDecoration(
@@ -1682,6 +1686,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
   }
 
   String _getStatusLabel(String status) {
+    final l10n = AppLocalizations.of(context)!;
     switch (status.toLowerCase()) {
       case 'pending':
         return l10n.pending;

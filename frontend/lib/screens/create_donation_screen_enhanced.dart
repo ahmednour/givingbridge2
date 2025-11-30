@@ -193,11 +193,11 @@ class _CreateDonationScreenEnhancedState
         );
         Navigator.pop(context, true);
       } else {
-        _showErrorSnackbar(donationProvider.error ?? l10n.errorOccurred);
+        _showErrorSnackbar(donationProvider.error ??
+            AppLocalizations.of(context)!.errorOccurred);
       }
     } catch (e) {
-      _showErrorSnackbar(
-          l10n.networkErrorMessage.replaceAll('{error}', e.toString()));
+      _showErrorSnackbar(AppLocalizations.of(context)!.errorOccurred);
     } finally {
       setState(() {
         _isLoading = false;
@@ -301,6 +301,7 @@ class _CreateDonationScreenEnhancedState
   }
 
   String _getConditionLocalizedName(DonationCondition condition) {
+    final l10n = AppLocalizations.of(context)!;
     switch (condition) {
       case DonationCondition.newCondition:
         return l10n.newCondition;
