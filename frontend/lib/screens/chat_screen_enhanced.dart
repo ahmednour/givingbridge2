@@ -117,8 +117,8 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
     SocketService().onNewMessage = (message) {
       if ((message.conversationId != null &&
               message.conversationId == widget.conversationId) ||
-          (message.senderId == widget.otherUserId ||
-              message.receiverId == widget.otherUserId)) {
+          (message.senderId.toString() == widget.otherUserId ||
+              message.receiverId.toString() == widget.otherUserId)) {
         messageProvider.addNewMessage(message);
         _scrollToBottom();
 
@@ -454,7 +454,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircularProgressIndicator(
+          const CircularProgressIndicator(
             valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.primaryBlue),
           ),
           const SizedBox(height: 16),
@@ -481,7 +481,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
               color: DesignSystem.primaryBlue.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            child: Icon(
+            child: const Icon(
               Icons.chat_bubble_outline,
               size: 64,
               color: DesignSystem.primaryBlue,
@@ -716,7 +716,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
                             duration: const Duration(milliseconds: 300),
                             width: 4,
                             height: 4,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: DesignSystem.primaryBlue,
                               shape: BoxShape.circle,
                             ),
@@ -751,7 +751,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
           // Attachment Button
           IconButton(
             onPressed: _showAttachmentOptions,
-            icon: Icon(
+            icon: const Icon(
               Icons.attach_file,
               color: DesignSystem.neutral600,
             ),
@@ -816,7 +816,7 @@ class _ChatScreenEnhancedState extends State<ChatScreenEnhanced>
                     ? _sendMessage
                     : null,
                 borderRadius: BorderRadius.circular(24),
-                child: Center(
+                child: const Center(
                   child: Icon(
                     Icons.send_rounded,
                     color: Colors.white,

@@ -308,22 +308,22 @@ class GBSkeletonCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(DesignSystem.radiusL),
         border: Border.all(color: DesignSystem.border, width: 1.5),
       ),
-      child: Column(
+      child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const GBSkeletonLoader(
+              GBSkeletonLoader(
                 width: 64,
                 height: 64,
                 borderRadius:
                     BorderRadius.all(Radius.circular(DesignSystem.radiusM)),
               ),
-              const SizedBox(width: DesignSystem.spaceL),
+              SizedBox(width: DesignSystem.spaceL),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     GBSkeletonLoader(width: double.infinity, height: 20),
                     SizedBox(height: DesignSystem.spaceS),
                     GBSkeletonLoader(width: 200, height: 16),
@@ -332,8 +332,8 @@ class GBSkeletonCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: DesignSystem.spaceL),
-          const GBSkeletonLoader(width: 100, height: 24),
+          SizedBox(height: DesignSystem.spaceL),
+          GBSkeletonLoader(width: 100, height: 24),
         ],
       ),
     );

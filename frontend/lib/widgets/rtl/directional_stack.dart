@@ -22,7 +22,7 @@ class DirectionalStack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRTL = RTLLayoutService.isRTL(context);
-    
+
     // Convert alignment to RTL if it's an Alignment (not AlignmentDirectional)
     AlignmentGeometry directionalAlignment = alignment;
     if (alignment is Alignment) {
@@ -34,7 +34,8 @@ class DirectionalStack extends StatelessWidget {
 
     return Stack(
       alignment: directionalAlignment,
-      textDirection: textDirection ?? RTLLayoutService.getTextDirection(context),
+      textDirection:
+          textDirection ?? RTLLayoutService.getTextDirection(context),
       fit: fit,
       clipBehavior: clipBehavior,
       children: children,
@@ -92,18 +93,14 @@ class DirectionalPositioned extends StatelessWidget {
     super.key,
     required TextDirection textDirection,
     double? start,
-    double? top,
+    this.top,
     double? end,
-    double? bottom,
-    double? width,
-    double? height,
+    this.bottom,
+    this.width,
+    this.height,
     required this.child,
   })  : left = textDirection == TextDirection.ltr ? start : end,
-        right = textDirection == TextDirection.ltr ? end : start,
-        top = top,
-        bottom = bottom,
-        width = width,
-        height = height;
+        right = textDirection == TextDirection.ltr ? end : start;
 
   final double? left;
   final double? top;
@@ -116,11 +113,11 @@ class DirectionalPositioned extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRTL = RTLLayoutService.isRTL(context);
-    
+
     // Swap left and right positions for RTL
     double? directionalLeft = left;
     double? directionalRight = right;
-    
+
     if (isRTL && (left != null || right != null)) {
       directionalLeft = right;
       directionalRight = left;

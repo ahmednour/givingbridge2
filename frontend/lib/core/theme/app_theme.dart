@@ -234,7 +234,7 @@ class AppTheme {
         1,
       );
     }
-    return MaterialColor(color.value.toInt(), swatch);
+    return MaterialColor(color.value, swatch);
   }
 
   // Dark Theme

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../../lib/services/search_service.dart';
+import 'package:giving_bridge_frontend/services/search_service.dart';
 
 void main() {
   group('SearchService', () {
@@ -76,7 +76,8 @@ void main() {
         final historyItem = SearchHistoryItem.fromJson(json);
 
         expect(historyItem.term, equals('winter clothes'));
-        expect(historyItem.lastSearched, equals(DateTime.parse('2023-10-01T12:00:00.000Z')));
+        expect(historyItem.lastSearched,
+            equals(DateTime.parse('2023-10-01T12:00:00.000Z')));
       });
 
       test('should convert SearchHistoryItem to JSON', () {
@@ -114,10 +115,7 @@ void main() {
 
     group('PopularSearchTerm', () {
       test('should create PopularSearchTerm from JSON', () {
-        final json = {
-          'search_term': 'clothes',
-          'search_count': 10
-        };
+        final json = {'search_term': 'clothes', 'search_count': 10};
 
         final popularTerm = PopularSearchTerm.fromJson(json);
 
@@ -177,7 +175,8 @@ void main() {
 
         final trend = SearchTrend.fromJson(json);
 
-        expect(trend.searchDate, equals(DateTime.parse('2023-10-01T00:00:00.000Z')));
+        expect(trend.searchDate,
+            equals(DateTime.parse('2023-10-01T00:00:00.000Z')));
         expect(trend.searchCount, equals(5));
         expect(trend.uniqueUsers, equals(3));
       });

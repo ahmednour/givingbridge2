@@ -77,16 +77,17 @@ void main() {
                     Expanded(
                       child: Card(
                         child: Padding(
+                          // ignore: unnecessary_const
                           padding: const EdgeInsets.all(16.0),
                           child: Text('البطاقة الأولى'),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: Card(
                         child: Padding(
-                          padding: const EdgeInsets.all(16.0),
+                          padding: EdgeInsets.all(16.0),
                           child: Text('البطاقة الثانية'),
                         ),
                       ),

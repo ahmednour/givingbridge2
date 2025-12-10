@@ -8,19 +8,19 @@ void main() {
   group('LocalizedTextField Tests', () {
     testWidgets('renders correctly in LTR mode', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedTextField(
               decoration: InputDecoration(
                 labelText: 'Test Field',
@@ -36,21 +36,22 @@ void main() {
       expect(find.byType(TextField), findsOneWidget);
     });
 
-    testWidgets('sets correct text direction for RTL', (WidgetTester tester) async {
+    testWidgets('sets correct text direction for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedTextField(
               decoration: InputDecoration(
                 labelText: 'Test Field',
@@ -65,21 +66,22 @@ void main() {
       expect(textField.textAlign, TextAlign.right);
     });
 
-    testWidgets('swaps prefix and suffix icons for RTL', (WidgetTester tester) async {
+    testWidgets('swaps prefix and suffix icons for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedTextField(
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.search),
@@ -95,9 +97,10 @@ void main() {
       expect(find.byType(TextField), findsOneWidget);
     });
 
-    testWidgets('handles Arabic text input correctly', (WidgetTester tester) async {
+    testWidgets('handles Arabic text input correctly',
+        (WidgetTester tester) async {
       final controller = TextEditingController();
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ar'),
@@ -128,7 +131,8 @@ void main() {
   });
 
   group('LocalizedTextFormField Tests', () {
-    testWidgets('renders correctly with validation', (WidgetTester tester) async {
+    testWidgets('renders correctly with validation',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
@@ -164,9 +168,10 @@ void main() {
       expect(find.byType(TextFormField), findsOneWidget);
     });
 
-    testWidgets('shows validation error in RTL mode', (WidgetTester tester) async {
+    testWidgets('shows validation error in RTL mode',
+        (WidgetTester tester) async {
       final formKey = GlobalKey<FormState>();
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ar'),
@@ -210,7 +215,7 @@ void main() {
   group('LocalizedDropdownButton Tests', () {
     testWidgets('renders correctly with items', (WidgetTester tester) async {
       String? selectedValue;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
@@ -242,9 +247,10 @@ void main() {
       expect(find.byType(DropdownButton<String>), findsOneWidget);
     });
 
-    testWidgets('opens dropdown menu correctly in RTL', (WidgetTester tester) async {
+    testWidgets('opens dropdown menu correctly in RTL',
+        (WidgetTester tester) async {
       String? selectedValue;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ar'),
@@ -265,7 +271,8 @@ void main() {
               onChanged: (value) => selectedValue = value,
               items: const [
                 DropdownMenuItem(value: 'option1', child: Text('الخيار الأول')),
-                DropdownMenuItem(value: 'option2', child: Text('الخيار الثاني')),
+                DropdownMenuItem(
+                    value: 'option2', child: Text('الخيار الثاني')),
               ],
             ),
           ),
@@ -273,7 +280,7 @@ void main() {
       );
 
       expect(find.text('اختر خيار'), findsOneWidget);
-      
+
       // Tap to open dropdown
       await tester.tap(find.byType(DropdownButton<String>));
       await tester.pumpAndSettle();
@@ -284,9 +291,10 @@ void main() {
   });
 
   group('LocalizedButton Tests', () {
-    testWidgets('LocalizedElevatedButton renders correctly', (WidgetTester tester) async {
+    testWidgets('LocalizedElevatedButton renders correctly',
+        (WidgetTester tester) async {
       bool pressed = false;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
@@ -311,26 +319,27 @@ void main() {
 
       expect(find.text('Press Me'), findsOneWidget);
       expect(find.byType(ElevatedButton), findsOneWidget);
-      
+
       await tester.tap(find.byType(ElevatedButton));
       expect(pressed, true);
     });
 
-    testWidgets('LocalizedElevatedButton with icon adjusts alignment for RTL', (WidgetTester tester) async {
+    testWidgets('LocalizedElevatedButton with icon adjusts alignment for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedElevatedButton(
               onPressed: null,
               icon: Icon(Icons.add),
@@ -346,21 +355,22 @@ void main() {
       expect(find.byType(ElevatedButton), findsOneWidget);
     });
 
-    testWidgets('LocalizedTextButton renders correctly', (WidgetTester tester) async {
+    testWidgets('LocalizedTextButton renders correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedTextButton(
               onPressed: null,
               child: Text('Text Button'),
@@ -373,21 +383,22 @@ void main() {
       expect(find.byType(TextButton), findsOneWidget);
     });
 
-    testWidgets('LocalizedOutlinedButton renders correctly', (WidgetTester tester) async {
+    testWidgets('LocalizedOutlinedButton renders correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedOutlinedButton(
               onPressed: null,
               child: Text('Outlined Button'),
@@ -400,21 +411,22 @@ void main() {
       expect(find.byType(OutlinedButton), findsOneWidget);
     });
 
-    testWidgets('LocalizedIconButton renders correctly', (WidgetTester tester) async {
+    testWidgets('LocalizedIconButton renders correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedIconButton(
               onPressed: null,
               icon: Icon(Icons.favorite),
@@ -427,21 +439,22 @@ void main() {
       expect(find.byType(IconButton), findsOneWidget);
     });
 
-    testWidgets('LocalizedIconButton converts padding for RTL', (WidgetTester tester) async {
+    testWidgets('LocalizedIconButton converts padding for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: LocalizedIconButton(
               onPressed: null,
               icon: Icon(Icons.favorite),

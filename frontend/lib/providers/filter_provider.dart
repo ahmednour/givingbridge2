@@ -34,12 +34,12 @@ class FilterProvider extends ChangeNotifier {
   int _pageSize = 20;
 
   // Presets
-  Map<String, Map<String, dynamic>> _savedFilterPresets = {};
+  final Map<String, Map<String, dynamic>> _savedFilterPresets = {};
 
   // Search suggestions and history
-  List<SearchSuggestion> _searchSuggestions = [];
-  List<SearchHistoryItem> _searchHistory = [];
-  List<PopularSearchTerm> _popularTerms = [];
+  final List<SearchSuggestion> _searchSuggestions = [];
+  final List<SearchHistoryItem> _searchHistory = [];
+  final List<PopularSearchTerm> _popularTerms = [];
   bool _isLoadingSuggestions = false;
   bool _isLoadingHistory = false;
 
@@ -299,7 +299,7 @@ class FilterProvider extends ChangeNotifier {
   // Search suggestions methods
   Future<void> getSearchSuggestions(String query, {String type = 'all'}) async {
     if (query.length < 2) {
-      _searchSuggestions = [];
+      _searchSuggestions.clear();
       notifyListeners();
       return;
     }
@@ -312,18 +312,19 @@ class FilterProvider extends ChangeNotifier {
       await Future.delayed(const Duration(milliseconds: 300));
 
       // Mock suggestions
-      _searchSuggestions = [
+      _searchSuggestions.clear();
+      _searchSuggestions.add(
         SearchSuggestion(
           text: query,
           type: 'donation_title',
           category: 'food',
         ),
-      ];
+      );
     } catch (e) {
       if (kDebugMode) {
         print('Error getting search suggestions: $e');
       }
-      _searchSuggestions = [];
+      _searchSuggestions.clear();
     } finally {
       _isLoadingSuggestions = false;
       notifyListeners();
@@ -331,7 +332,7 @@ class FilterProvider extends ChangeNotifier {
   }
 
   void clearSearchSuggestions() {
-    _searchSuggestions = [];
+    _searchSuggestions.clear();
     notifyListeners();
   }
 
@@ -344,12 +345,12 @@ class FilterProvider extends ChangeNotifier {
       await Future.delayed(const Duration(milliseconds: 200));
 
       // Mock history
-      _searchHistory = [];
+      _searchHistory.clear();
     } catch (e) {
       if (kDebugMode) {
         print('Error loading search history: $e');
       }
-      _searchHistory = [];
+      _searchHistory.clear();
     } finally {
       _isLoadingHistory = false;
       notifyListeners();
@@ -361,7 +362,7 @@ class FilterProvider extends ChangeNotifier {
       // Simulate API call - replace with actual SearchService call
       await Future.delayed(const Duration(milliseconds: 200));
 
-      _searchHistory = [];
+      _searchHistory.clear();
       notifyListeners();
       return true;
     } catch (e) {
@@ -378,13 +379,13 @@ class FilterProvider extends ChangeNotifier {
       await Future.delayed(const Duration(milliseconds: 200));
 
       // Mock popular terms
-      _popularTerms = [];
+      _popularTerms.clear();
       notifyListeners();
     } catch (e) {
       if (kDebugMode) {
         print('Error loading popular terms: $e');
       }
-      _popularTerms = [];
+      _popularTerms.clear();
     }
   }
 }

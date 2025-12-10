@@ -45,8 +45,11 @@ void main() {
       expect(semantics, isNotNull);
 
       // Verify semantic information is available
-      expect(semantics.getSemanticsData().hasFlag(SemanticsFlag.hasEnabledState), isTrue);
-      expect(semantics.getSemanticsData().hasFlag(SemanticsFlag.isButton), isTrue);
+      expect(
+          semantics.getSemanticsData().hasFlag(SemanticsFlag.hasEnabledState),
+          isTrue);
+      expect(
+          semantics.getSemanticsData().hasFlag(SemanticsFlag.isButton), isTrue);
     });
 
     testWidgets('Keyboard Navigation', (WidgetTester tester) async {
@@ -256,7 +259,8 @@ void main() {
 
         // Verify buttons have proper semantic information
         expect(semantics, isNotNull);
-        expect(semantics.getSemanticsData().hasFlag(SemanticsFlag.isButton), isTrue);
+        expect(semantics.getSemanticsData().hasFlag(SemanticsFlag.isButton),
+            isTrue);
       }
     });
 
@@ -278,15 +282,15 @@ void main() {
 
     testWidgets('RTL Accessibility', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          supportedLocales: const [Locale('ar'), Locale('en')],
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          supportedLocales: [Locale('ar'), Locale('en')],
+          localizationsDelegates: [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: const GivingBridgeApp(),
+          home: GivingBridgeApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -307,8 +311,8 @@ void main() {
     testWidgets('Overall Accessibility Compliance',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: const GivingBridgeApp(),
+        const MaterialApp(
+          home: GivingBridgeApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -320,7 +324,9 @@ void main() {
       // Verify key accessibility features are present (if semantics are available)
       // Check for basic accessibility features - this may not always be true in tests
       // so we'll make it more lenient
-      expect(semantics.getSemanticsData().hasFlag(SemanticsFlag.hasEnabledState), isA<bool>());
+      expect(
+          semantics.getSemanticsData().hasFlag(SemanticsFlag.hasEnabledState),
+          isA<bool>());
     });
   });
 }

@@ -71,7 +71,7 @@ class DirectionalAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final isRTL = RTLLayoutService.isRTL(context);
-    
+
     // Reverse actions order for RTL
     List<Widget>? directionalActions;
     if (actions != null) {
@@ -80,10 +80,7 @@ class DirectionalAppBar extends StatelessWidget implements PreferredSizeWidget {
 
     // Determine center title based on RTL context
     bool? directionalCenterTitle = centerTitle;
-    if (directionalCenterTitle == null) {
-      // Default behavior: center title in RTL, left-align in LTR
-      directionalCenterTitle = isRTL;
-    }
+    directionalCenterTitle ??= isRTL;
 
     // Create directional leading widget if needed
     Widget? directionalLeading = leading;
@@ -127,8 +124,8 @@ class DirectionalAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size.fromHeight(
-    toolbarHeight ?? kToolbarHeight + (bottom?.preferredSize.height ?? 0.0),
-  );
+        toolbarHeight ?? kToolbarHeight + (bottom?.preferredSize.height ?? 0.0),
+      );
 }
 
 /// A helper widget for creating RTL-aware app bar actions
@@ -149,7 +146,7 @@ class DirectionalAppBarAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRTL = RTLLayoutService.isRTL(context);
-    
+
     // Convert padding to RTL if provided
     EdgeInsetsGeometry? directionalPadding = padding;
     if (padding != null && padding is EdgeInsets) {

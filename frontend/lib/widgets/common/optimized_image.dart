@@ -169,7 +169,7 @@ class OptimizedImage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: DesignSystem.spaceS),
-            Text(
+            const Text(
               'Loading...',
               style: TextStyle(
                 fontSize: 12,
@@ -190,7 +190,7 @@ class OptimizedImage extends StatelessWidget {
         color: DesignSystem.neutral100,
         borderRadius: borderRadius,
       ),
-      child: Center(
+      child: const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -199,7 +199,7 @@ class OptimizedImage extends StatelessWidget {
               size: 32,
               color: DesignSystem.textSecondary,
             ),
-            const SizedBox(height: DesignSystem.spaceS),
+            SizedBox(height: DesignSystem.spaceS),
             Text(
               'Image not available',
               style: TextStyle(

@@ -66,6 +66,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings => 'الإعدادات';
 
   @override
+  String get more => 'المزيد';
+
+  @override
   String get createDonation => 'إنشاء تبرع';
 
   @override
@@ -3739,4 +3742,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cities => 'المدن';
+
+  @override
+  String get reviewed => 'تمت المراجعة';
+
+  @override
+  String get resolved => 'تم الحل';
+
+  @override
+  String get dismissed => 'تم الرفض';
 }

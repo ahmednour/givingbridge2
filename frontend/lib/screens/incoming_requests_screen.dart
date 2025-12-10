@@ -245,7 +245,7 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
       icon: Icons.inbox,
       title: _selectedFilter == 'all'
           ? l10n.noIncomingRequests
-          : 'No ${_selectedFilter} requests',
+          : 'No $_selectedFilter requests',
       message: _selectedFilter == 'all'
           ? l10n.whenReceiversRequest
           : 'Try adjusting your filter',
@@ -284,7 +284,7 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
                 const Spacer(),
                 Text(
                   _formatDate(request.createdAt),
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 12,
                     color: DesignSystem.textSecondary,
                   ),
@@ -324,7 +324,7 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
                       ),
                       Text(
                         request.receiverEmail,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 12,
                           color: DesignSystem.textSecondary,
                         ),
@@ -333,7 +333,7 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
                           request.receiverPhone!.isNotEmpty)
                         Text(
                           request.receiverPhone!,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             color: DesignSystem.textSecondary,
                           ),
@@ -368,7 +368,7 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
 
             if (request.message != null && request.message!.isNotEmpty) ...[
               const SizedBox(height: DesignSystem.spaceS),
-              Text(
+              const Text(
                 'رسالة المستقبل:',
                 style: TextStyle(
                   fontSize: 12,
@@ -399,7 +399,7 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
             if (request.responseMessage != null &&
                 request.responseMessage!.isNotEmpty) ...[
               const SizedBox(height: DesignSystem.spaceS),
-              Text(
+              const Text(
                 'ردك:',
                 style: TextStyle(
                   fontSize: 12,
@@ -465,7 +465,7 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
                     size: 20,
                   ),
                   const SizedBox(width: DesignSystem.spaceXS),
-                  Expanded(
+                  const Expanded(
                     child: Text(
                       'تم القبول - في انتظار تأكيد المستقبل للاستلام',
                       style: TextStyle(
@@ -484,14 +484,14 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
                 ],
               ),
             ] else if (request.isCompleted) ...[
-              DirectionalRow(
+              const DirectionalRow(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.done_all,
                     color: Colors.blue,
                     size: 20,
                   ),
-                  const SizedBox(width: DesignSystem.spaceXS),
+                  SizedBox(width: DesignSystem.spaceXS),
                   Text(
                     'مكتمل - تم استلام التبرع بنجاح!',
                     style: TextStyle(

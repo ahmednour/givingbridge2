@@ -7,7 +7,7 @@ import '../core/theme/app_theme.dart';
 class LanguageSelector extends StatelessWidget {
   final bool showAsButton;
   final bool showCurrentLanguage;
-  
+
   const LanguageSelector({
     Key? key,
     this.showAsButton = false,
@@ -27,9 +27,10 @@ class LanguageSelector extends StatelessWidget {
     );
   }
 
-  Widget _buildLanguageButton(BuildContext context, LocaleProvider localeProvider) {
+  Widget _buildLanguageButton(
+      BuildContext context, LocaleProvider localeProvider) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return InkWell(
       onTap: () => _showLanguageModal(context, localeProvider),
       borderRadius: BorderRadius.circular(AppTheme.radiusM),
@@ -66,9 +67,10 @@ class LanguageSelector extends StatelessWidget {
     );
   }
 
-  Widget _buildLanguageDropdown(BuildContext context, LocaleProvider localeProvider) {
+  Widget _buildLanguageDropdown(
+      BuildContext context, LocaleProvider localeProvider) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingM),
       decoration: BoxDecoration(
@@ -179,11 +181,12 @@ class LanguageSelector extends StatelessWidget {
 
   void _showLanguageModal(BuildContext context, LocaleProvider localeProvider) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppTheme.radiusL)),
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(AppTheme.radiusL)),
       ),
       builder: (BuildContext context) {
         return Container(
@@ -204,14 +207,14 @@ class LanguageSelector extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppTheme.spacingL),
-              
+
               // Title
               Text(
                 l10n.selectLanguagePrompt,
                 style: AppTheme.headingMedium,
               ),
               const SizedBox(height: AppTheme.spacingM),
-              
+
               // Current language indicator
               if (showCurrentLanguage) ...[
                 Text(
@@ -222,7 +225,7 @@ class LanguageSelector extends StatelessWidget {
                 ),
                 const SizedBox(height: AppTheme.spacingS),
               ],
-              
+
               // Language options
               _buildLanguageOption(
                 context,
@@ -239,7 +242,7 @@ class LanguageSelector extends StatelessWidget {
                 l10n.arabic,
                 localeProvider.locale.languageCode == 'ar',
               ),
-              
+
               const SizedBox(height: AppTheme.spacingL),
             ],
           ),
@@ -284,7 +287,7 @@ class LanguageSelector extends StatelessWidget {
               ),
             ),
             if (isSelected)
-              Icon(
+              const Icon(
                 Icons.check_circle,
                 color: AppTheme.primaryColor,
                 size: 20,
@@ -295,9 +298,10 @@ class LanguageSelector extends StatelessWidget {
     );
   }
 
-  void _changeLanguage(BuildContext context, LocaleProvider localeProvider, String languageCode) {
+  void _changeLanguage(BuildContext context, LocaleProvider localeProvider,
+      String languageCode) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     localeProvider.setLocale(Locale(languageCode)).then((_) {
       // Show success message
       ScaffoldMessenger.of(context).showSnackBar(
@@ -325,7 +329,7 @@ class LanguageToggleButton extends StatelessWidget {
         return IconButton(
           onPressed: () {
             localeProvider.toggleLocale();
-            
+
             final l10n = AppLocalizations.of(context)!;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -353,7 +357,9 @@ class LanguageToggleButton extends StatelessWidget {
               ),
             ),
           ),
-          tooltip: localeProvider.isArabic ? AppLocalizations.of(context)!.switchToEnglish : AppLocalizations.of(context)!.switchToArabic,
+          tooltip: localeProvider.isArabic
+              ? AppLocalizations.of(context)!.switchToEnglish
+              : AppLocalizations.of(context)!.switchToArabic,
         );
       },
     );

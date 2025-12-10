@@ -19,6 +19,7 @@
   "messages": "الرسائل",
   "profile": "الملف الشخصي",
   "settings": "الإعدادات",
+  "more": "المزيد",
   "createDonation": "إنشاء تبرع",
   "title": "العنوان",
   "description": "الوصف",
@@ -2101,5 +2102,8 @@
   "passwordMustContainUppercase": "يجب أن تحتوي كلمة المرور على حرف كبير",
   "@passwordMustContainUppercase": {
     "description": "رسالة التحقق من كلمة المرور لمتطلب الحرف الكبير"
-  }
+  },
+  "reviewed": "تمت المراجعة",
+  "resolved": "تم الحل",
+  "dismissed": "تم الرفض"
 }

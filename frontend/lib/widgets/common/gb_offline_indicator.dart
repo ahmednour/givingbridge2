@@ -272,7 +272,7 @@ class GBOfflineStatusSheet extends StatelessWidget {
               padding: const EdgeInsets.all(DesignSystem.spaceXXL),
               child: Column(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.check_circle_outline,
                     size: 64,
                     color: DesignSystem.success,
@@ -329,7 +329,8 @@ class GBOfflineStatusSheet extends StatelessWidget {
                               Navigator.pop(context);
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(AppLocalizations.of(context)!.syncCompleted),
+                                  content: Text(AppLocalizations.of(context)!
+                                      .syncCompleted),
                                   backgroundColor: DesignSystem.success,
                                 ),
                               );
@@ -441,7 +442,7 @@ class GBOfflineStatusSheet extends StatelessWidget {
               ),
               child: Text(
                 'Retry $retryCount',
-                style: TextStyle(
+                style: const TextStyle(
                   color: DesignSystem.warning,
                   fontSize: 11,
                   fontWeight: FontWeight.w600,

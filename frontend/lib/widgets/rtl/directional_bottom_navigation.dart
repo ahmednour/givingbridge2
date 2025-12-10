@@ -56,22 +56,19 @@ class DirectionalBottomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRTL = RTLLayoutService.isRTL(context);
-    
+
     // Reverse items order for RTL
     final directionalItems = isRTL ? items.reversed.toList() : items;
-    
+
     // Adjust current index for RTL
-    final directionalCurrentIndex = isRTL 
-        ? (items.length - 1 - currentIndex) 
-        : currentIndex;
+    final directionalCurrentIndex =
+        isRTL ? (items.length - 1 - currentIndex) : currentIndex;
 
     // Create RTL-aware onTap callback
     ValueChanged<int>? directionalOnTap;
     if (onTap != null) {
       directionalOnTap = (int index) {
-        final originalIndex = isRTL 
-            ? (items.length - 1 - index) 
-            : index;
+        final originalIndex = isRTL ? (items.length - 1 - index) : index;
         onTap!(originalIndex);
       };
     }
@@ -134,29 +131,25 @@ class DirectionalNavigationBar extends StatelessWidget {
   final ShapeBorder? indicatorShape;
   final double? height;
   final NavigationDestinationLabelBehavior? labelBehavior;
-  final MaterialStateProperty<Color?>? overlayColor;
+  final WidgetStateProperty<Color?>? overlayColor;
 
   @override
   Widget build(BuildContext context) {
     final isRTL = RTLLayoutService.isRTL(context);
-    
+
     // Reverse destinations order for RTL
-    final directionalDestinations = isRTL 
-        ? destinations.reversed.toList() 
-        : destinations;
-    
+    final directionalDestinations =
+        isRTL ? destinations.reversed.toList() : destinations;
+
     // Adjust selected index for RTL
-    final directionalSelectedIndex = isRTL 
-        ? (destinations.length - 1 - selectedIndex) 
-        : selectedIndex;
+    final directionalSelectedIndex =
+        isRTL ? (destinations.length - 1 - selectedIndex) : selectedIndex;
 
     // Create RTL-aware onDestinationSelected callback
     ValueChanged<int>? directionalOnDestinationSelected;
     if (onDestinationSelected != null) {
       directionalOnDestinationSelected = (int index) {
-        final originalIndex = isRTL 
-            ? (destinations.length - 1 - index) 
-            : index;
+        final originalIndex = isRTL ? (destinations.length - 1 - index) : index;
         onDestinationSelected!(originalIndex);
       };
     }

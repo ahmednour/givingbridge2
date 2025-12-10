@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/providers/donation_provider.dart';
-import '../lib/providers/request_provider.dart';
-import '../lib/providers/message_provider.dart';
-import '../lib/providers/notification_provider.dart';
-import '../lib/providers/filter_provider.dart';
+import 'package:giving_bridge_frontend/providers/donation_provider.dart';
+import 'package:giving_bridge_frontend/providers/request_provider.dart';
+import 'package:giving_bridge_frontend/providers/message_provider.dart';
+import 'package:giving_bridge_frontend/providers/notification_provider.dart';
+import 'package:giving_bridge_frontend/providers/filter_provider.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

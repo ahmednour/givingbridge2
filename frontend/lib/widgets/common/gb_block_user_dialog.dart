@@ -67,7 +67,8 @@ class _GBBlockUserDialogState extends State<GBBlockUserDialog> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.userBlockedSuccess(widget.userName)),
+          content: Text(AppLocalizations.of(context)!
+              .userBlockedSuccess(widget.userName)),
           backgroundColor: DesignSystem.success,
           behavior: SnackBarBehavior.floating,
         ),
@@ -75,7 +76,8 @@ class _GBBlockUserDialogState extends State<GBBlockUserDialog> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(response.error ?? AppLocalizations.of(context)!.failedToBlockUser),
+          content: Text(response.error ??
+              AppLocalizations.of(context)!.failedToBlockUser),
           backgroundColor: DesignSystem.error,
           behavior: SnackBarBehavior.floating,
         ),
@@ -109,7 +111,7 @@ class _GBBlockUserDialogState extends State<GBBlockUserDialog> {
                       color: DesignSystem.error.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.block,
                       color: DesignSystem.error,
                       size: 24,
@@ -169,7 +171,7 @@ class _GBBlockUserDialogState extends State<GBBlockUserDialog> {
                 ),
                 child: Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.info_outline,
                       color: DesignSystem.warning,
                       size: 20,

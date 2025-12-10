@@ -170,7 +170,7 @@ class _GBMultipleImageUploadState extends State<GBMultipleImageUpload> {
                   color: DesignSystem.primaryBlue.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(DesignSystem.radiusM),
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.photo_camera_outlined,
                   color: DesignSystem.primaryBlue,
                   size: 22,
@@ -242,7 +242,9 @@ class _GBMultipleImageUploadState extends State<GBMultipleImageUpload> {
                     child: GBSecondaryButton(
                       text: 'Take Photo',
                       leftIcon: const Icon(Icons.camera_alt_outlined, size: 20),
-                      onPressed: (_isUploading || kIsWeb) ? null : _takePhoto, // Disable camera on web
+                      onPressed: (_isUploading || kIsWeb)
+                          ? null
+                          : _takePhoto, // Disable camera on web
                     ),
                   ),
                 ],
@@ -253,7 +255,7 @@ class _GBMultipleImageUploadState extends State<GBMultipleImageUpload> {
                 const SizedBox(height: DesignSystem.spaceM),
                 Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.info_outline,
                       size: 16,
                       color: DesignSystem.textSecondary,
@@ -330,7 +332,7 @@ class _GBMultipleImageUploadState extends State<GBMultipleImageUpload> {
                       }
                       return Container(
                         color: DesignSystem.neutral100,
-                        child: Center(
+                        child: const Center(
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
                             color: DesignSystem.primaryBlue,
@@ -345,7 +347,7 @@ class _GBMultipleImageUploadState extends State<GBMultipleImageUpload> {
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
                         color: DesignSystem.neutral100,
-                        child: Icon(
+                        child: const Icon(
                           Icons.broken_image,
                           color: DesignSystem.neutral400,
                           size: 32,

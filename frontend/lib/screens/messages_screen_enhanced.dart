@@ -291,7 +291,7 @@ class _MessagesScreenEnhancedState extends State<MessagesScreenEnhanced>
                       child: Container(
                         width: 16,
                         height: 16,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: DesignSystem.error,
                           shape: BoxShape.circle,
                         ),
@@ -380,7 +380,7 @@ class _MessagesScreenEnhancedState extends State<MessagesScreenEnhanced>
                                           listen: false)
                                       .user
                                       ?.id)
-                                Icon(
+                                const Icon(
                                   Icons.done_all,
                                   size: 16,
                                   color: DesignSystem.neutral600,

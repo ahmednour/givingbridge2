@@ -19,16 +19,23 @@ class DonationRepository extends BaseRepository {
       String queryParams = '';
       List<String> params = [];
 
-      if (category != null)
+      if (category != null) {
         params.add('${APIConstants.categoryParam}=$category');
-      if (location != null)
+      }
+      if (location != null) {
         params.add('${APIConstants.locationParam}=$location');
-      if (available != null)
+      }
+      if (available != null) {
         params.add('${APIConstants.availableParam}=$available');
+      }
       params.add('${APIConstants.pageParam}=$page');
       params.add('${APIConstants.limitParam}=$limit');
-      if (sort != null) params.add('${APIConstants.sortParam}=$sort');
-      if (order != null) params.add('${APIConstants.orderParam}=$order');
+      if (sort != null) {
+        params.add('${APIConstants.sortParam}=$sort');
+      }
+      if (order != null) {
+        params.add('${APIConstants.orderParam}=$order');
+      }
 
       if (params.isNotEmpty) {
         queryParams = '?${params.join('&')}';
@@ -172,10 +179,12 @@ class DonationRepository extends BaseRepository {
       List<String> params = [];
 
       params.add('${APIConstants.searchParam}=$query');
-      if (category != null)
+      if (category != null) {
         params.add('${APIConstants.categoryParam}=$category');
-      if (location != null)
+      }
+      if (location != null) {
         params.add('${APIConstants.locationParam}=$location');
+      }
       params.add('${APIConstants.pageParam}=$page');
       params.add('${APIConstants.limitParam}=$limit');
 

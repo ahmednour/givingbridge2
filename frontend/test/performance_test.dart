@@ -40,8 +40,6 @@ void main() {
 
       // Verify startup time is acceptable (less than 3 seconds)
       expect(stopwatch.elapsedMilliseconds, lessThan(3000));
-
-      print('App startup time: ${stopwatch.elapsedMilliseconds}ms');
     });
 
     testWidgets('Navigation Performance', (WidgetTester tester) async {
@@ -67,9 +65,6 @@ void main() {
         // Verify navigation is fast (less than 1 second)
         expect(stopwatch.elapsedMilliseconds, lessThan(1000));
         expect(find.text(test['expected']!), findsOneWidget);
-
-        print(
-            'Navigation to ${test['screen']}: ${stopwatch.elapsedMilliseconds}ms');
 
         // Navigate back
         if (test['screen'] != 'Get Started') {
@@ -108,9 +103,6 @@ void main() {
       // Verify performance is acceptable (less than 2 seconds for 1000 items)
       expect(stopwatch.elapsedMilliseconds, lessThan(2000));
       expect(donationProvider.donations.length, equals(1000));
-
-      print(
-          'Large dataset performance: ${stopwatch.elapsedMilliseconds}ms for 1000 items');
     });
 
     testWidgets('Memory Usage Performance', (WidgetTester tester) async {
@@ -132,9 +124,6 @@ void main() {
 
       // Verify memory usage is reasonable
       expect(stopwatch.elapsedMilliseconds, lessThan(5000));
-
-      print(
-          'Memory usage test: ${stopwatch.elapsedMilliseconds}ms for 10 navigation cycles');
     });
 
     testWidgets('Cache Performance', (WidgetTester tester) async {
@@ -164,11 +153,6 @@ void main() {
       // Verify cache performance is excellent
       expect(writeStopwatch.elapsedMilliseconds, lessThan(1000));
       expect(readStopwatch.elapsedMilliseconds, lessThan(500));
-
-      print(
-          'Cache write performance: ${writeStopwatch.elapsedMilliseconds}ms for 100 items');
-      print(
-          'Cache read performance: ${readStopwatch.elapsedMilliseconds}ms for 100 items');
     });
 
     testWidgets('Offline Service Performance', (WidgetTester tester) async {
@@ -204,10 +188,6 @@ void main() {
       expect(queueStopwatch.elapsedMilliseconds,
           lessThan(10000)); // Increased from 2000
       expect(pendingCount, greaterThan(0)); // Verify operations were queued
-
-      print(
-          'Offline queue performance: ${queueStopwatch.elapsedMilliseconds}ms for 100 operations');
-      print('Pending operations: $pendingCount');
     });
 
     testWidgets('UI Rendering Performance', (WidgetTester tester) async {
@@ -225,8 +205,6 @@ void main() {
 
       // Verify UI rendering is fast
       expect(stopwatch.elapsedMilliseconds, lessThan(1500));
-
-      print('UI rendering performance: ${stopwatch.elapsedMilliseconds}ms');
     });
 
     testWidgets('Search Performance', (WidgetTester tester) async {
@@ -255,8 +233,6 @@ void main() {
       // Verify search is fast (more lenient for test environment)
       expect(searchStopwatch.elapsedMilliseconds,
           lessThan(2000)); // Increased from 500
-
-      print('Search performance: ${searchStopwatch.elapsedMilliseconds}ms');
     });
 
     testWidgets('Filter Performance', (WidgetTester tester) async {
@@ -283,8 +259,6 @@ void main() {
 
       // Verify filtering is fast
       expect(filterStopwatch.elapsedMilliseconds, lessThan(500));
-
-      print('Filter performance: ${filterStopwatch.elapsedMilliseconds}ms');
     });
 
     testWidgets('Real-time Updates Performance', (WidgetTester tester) async {
@@ -313,9 +287,6 @@ void main() {
 
       // Verify real-time updates are fast
       expect(updateStopwatch.elapsedMilliseconds, lessThan(1000));
-
-      print(
-          'Real-time updates performance: ${updateStopwatch.elapsedMilliseconds}ms for 100 messages');
     });
 
     testWidgets('Image Loading Performance', (WidgetTester tester) async {
@@ -336,9 +307,6 @@ void main() {
 
       // Verify image loading is reasonable
       expect(imageStopwatch.elapsedMilliseconds, lessThan(2000));
-
-      print(
-          'Image loading performance: ${imageStopwatch.elapsedMilliseconds}ms');
     });
 
     testWidgets('Overall App Performance', (WidgetTester tester) async {
@@ -386,9 +354,6 @@ void main() {
 
       // Verify overall performance is excellent
       expect(overallStopwatch.elapsedMilliseconds, lessThan(5000));
-
-      print(
-          'Overall app performance: ${overallStopwatch.elapsedMilliseconds}ms');
     });
   });
 }

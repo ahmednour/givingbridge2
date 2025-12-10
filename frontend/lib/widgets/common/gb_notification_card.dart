@@ -158,7 +158,7 @@ class GBNotificationCard extends StatelessWidget {
             // Actions Menu
             if (showActions)
               PopupMenuButton<String>(
-                icon: Icon(
+                icon: const Icon(
                   Icons.more_vert,
                   size: 20,
                   color: DesignSystem.textTertiary,
@@ -172,7 +172,7 @@ class GBNotificationCard extends StatelessWidget {
                       value: 'mark_read',
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.check_circle_outline,
                             size: 18,
                             color: DesignSystem.success,
@@ -187,7 +187,7 @@ class GBNotificationCard extends StatelessWidget {
                       value: 'view',
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.open_in_new,
                             size: 18,
                             color: DesignSystem.primaryBlue,
@@ -202,7 +202,7 @@ class GBNotificationCard extends StatelessWidget {
                       value: 'delete',
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.delete_outline,
                             size: 18,
                             color: DesignSystem.error,

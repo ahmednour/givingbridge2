@@ -41,7 +41,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
               itemBuilder: (context, index) {
                 final item = _searchHistory[index];
                 return ListTile(
-                  leading: Icon(
+                  leading: const Icon(
                     Icons.search,
                     color: DesignSystem.primaryBlue,
                   ),

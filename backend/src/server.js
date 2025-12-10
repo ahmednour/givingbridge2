@@ -201,7 +201,7 @@ async function seedDemoUsers() {
 
       const demoUsers = [
         {
-          name: "Demo Donor",
+          name: "متبرع تجريبي",
           email: "demo@example.com",
           password: await bcrypt.hash("demo123", config.bcryptRounds),
           role: "donor",
@@ -209,7 +209,7 @@ async function seedDemoUsers() {
           location: "New York, NY",
         },
         {
-          name: "Admin User",
+          name: "مدير النظام",
           email: "admin@givingbridge.com",
           password: await bcrypt.hash("admin123", config.bcryptRounds),
           role: "admin",
@@ -217,7 +217,7 @@ async function seedDemoUsers() {
           location: "San Francisco, CA",
         },
         {
-          name: "Demo Receiver",
+          name: "مستقبل تجريبي",
           email: "receiver@example.com",
           password: await bcrypt.hash("receive123", config.bcryptRounds),
           role: "receiver",

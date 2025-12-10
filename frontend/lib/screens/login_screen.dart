@@ -133,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
       BuildContext context, AppLocalizations l10n, bool isDark) {
     return Expanded(
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -145,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         child: Center(
           child: Padding(
-            padding: EdgeInsets.all(DesignSystem.spaceXXXL),
+            padding: const EdgeInsets.all(DesignSystem.spaceXXXL),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -160,26 +160,24 @@ class _LoginScreenState extends State<LoginScreen> {
                       BoxShadow(
                         color: Colors.black.withOpacity(0.2),
                         blurRadius: 20,
-                        offset: Offset(0, 10),
+                        offset: const Offset(0, 10),
                       ),
                     ],
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.favorite,
                     size: 64,
                     color: Colors.white,
                   ),
-                )
-                    .animate()
-                    .fadeIn(duration: 600.ms)
-                    .scale(begin: Offset(0.8, 0.8), end: Offset(1, 1)),
+                ).animate().fadeIn(duration: 600.ms).scale(
+                    begin: const Offset(0.8, 0.8), end: const Offset(1, 1)),
 
-                SizedBox(height: DesignSystem.spaceXXL),
+                const SizedBox(height: DesignSystem.spaceXXL),
 
                 // Title
                 Text(
                   l10n.appTitle,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
@@ -191,7 +189,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     .fadeIn(duration: 600.ms)
                     .slideY(begin: 0.3, end: 0),
 
-                SizedBox(height: DesignSystem.spaceL),
+                const SizedBox(height: DesignSystem.spaceL),
 
                 // Tagline
                 Text(
@@ -207,16 +205,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     .fadeIn(duration: 600.ms)
                     .slideY(begin: 0.3, end: 0),
 
-                SizedBox(height: DesignSystem.spaceXXXL),
+                const SizedBox(height: DesignSystem.spaceXXXL),
 
                 // Stats
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     _buildStat('10,000+', l10n.donations, context),
-                    SizedBox(width: DesignSystem.spaceXXL),
+                    const SizedBox(width: DesignSystem.spaceXXL),
                     _buildStat('5,000+', l10n.users, context),
-                    SizedBox(width: DesignSystem.spaceXXXL),
+                    const SizedBox(width: DesignSystem.spaceXXXL),
                     _buildStat('50+', l10n.cities, context),
                   ],
                 )
@@ -236,13 +234,13 @@ class _LoginScreenState extends State<LoginScreen> {
       children: [
         Text(
           value,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.w900,
             color: Colors.white,
           ),
         ),
-        SizedBox(height: DesignSystem.spaceS),
+        const SizedBox(height: DesignSystem.spaceS),
         Text(
           label,
           style: TextStyle(
@@ -259,7 +257,7 @@ class _LoginScreenState extends State<LoginScreen> {
       bool isDark, bool isDesktop) {
     return Center(
       child: Container(
-        constraints: BoxConstraints(maxWidth: 480),
+        constraints: const BoxConstraints(maxWidth: 480),
         margin: EdgeInsets.all(
             isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceL),
         child: SingleChildScrollView(
@@ -280,7 +278,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           width: 72,
                           height: 72,
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
+                            gradient: const LinearGradient(
                               colors: [
                                 DesignSystem.primaryBlue,
                                 DesignSystem.primaryBlueDark,
@@ -293,20 +291,19 @@ class _LoginScreenState extends State<LoginScreen> {
                                 color:
                                     DesignSystem.primaryBlue.withOpacity(0.3),
                                 blurRadius: 12,
-                                offset: Offset(0, 4),
+                                offset: const Offset(0, 4),
                               ),
                             ],
                           ),
-                          child: Icon(
+                          child: const Icon(
                             Icons.favorite,
                             size: 36,
                             color: Colors.white,
                           ),
-                        )
-                            .animate()
-                            .fadeIn(duration: 600.ms)
-                            .scale(begin: Offset(0.8, 0.8), end: Offset(1, 1)),
-                        SizedBox(height: DesignSystem.spaceL),
+                        ).animate().fadeIn(duration: 600.ms).scale(
+                            begin: const Offset(0.8, 0.8),
+                            end: const Offset(1, 1)),
+                        const SizedBox(height: DesignSystem.spaceL),
                       ],
                       Text(
                         l10n.welcomeBack,
@@ -323,7 +320,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           .animate()
                           .fadeIn(duration: 600.ms, delay: 100.ms)
                           .slideY(begin: -0.2, end: 0),
-                      SizedBox(height: DesignSystem.spaceM),
+                      const SizedBox(height: DesignSystem.spaceM),
                       Text(
                         '${l10n.signIn} to your ${l10n.appTitle} account',
                         style: DesignSystem.bodyLarge(context).copyWith(
@@ -337,12 +334,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
 
-                  SizedBox(height: DesignSystem.spaceXXL),
+                  const SizedBox(height: DesignSystem.spaceXXL),
 
                   // Error message
                   if (_errorMessage != null) ...[
                     Container(
-                      padding: EdgeInsets.all(DesignSystem.spaceM),
+                      padding: const EdgeInsets.all(DesignSystem.spaceM),
                       decoration: BoxDecoration(
                         color: DesignSystem.error.withOpacity(0.1),
                         borderRadius:
@@ -353,12 +350,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.error_outline,
                             color: DesignSystem.error,
                             size: 20,
                           ),
-                          SizedBox(width: DesignSystem.spaceS),
+                          const SizedBox(width: DesignSystem.spaceS),
                           Expanded(
                             child: Text(
                               _errorMessage!,
@@ -373,7 +370,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         .animate()
                         .fadeIn(duration: 300.ms)
                         .slideY(begin: -0.5, end: 0),
-                    SizedBox(height: DesignSystem.spaceL),
+                    const SizedBox(height: DesignSystem.spaceL),
                   ],
 
                   // Form fields
@@ -382,7 +379,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     hint: l10n.enterYourEmail,
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
-                    prefixIcon: Icon(
+                    prefixIcon: const Icon(
                       Icons.email_outlined,
                       size: 20,
                     ),
@@ -392,14 +389,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       .fadeIn(duration: 600.ms)
                       .slideX(begin: -0.2, end: 0),
 
-                  SizedBox(height: DesignSystem.spaceL),
+                  const SizedBox(height: DesignSystem.spaceL),
 
                   GBTextField(
                     label: l10n.password,
                     hint: l10n.enterYourPassword,
                     controller: _passwordController,
                     obscureText: true,
-                    prefixIcon: Icon(
+                    prefixIcon: const Icon(
                       Icons.lock_outline,
                       size: 20,
                     ),
@@ -410,7 +407,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       .fadeIn(duration: 600.ms)
                       .slideX(begin: -0.2, end: 0),
 
-                  SizedBox(height: DesignSystem.spaceXXL),
+                  const SizedBox(height: DesignSystem.spaceXXL),
 
                   // Login button
                   WebButton(
@@ -426,7 +423,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       .fadeIn(duration: 600.ms)
                       .slideY(begin: 0.3, end: 0),
 
-                  SizedBox(height: DesignSystem.spaceL),
+                  const SizedBox(height: DesignSystem.spaceL),
 
                   // Quick login buttons for testing
                   Wrap(
@@ -467,7 +464,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ).animate(delay: 600.ms).fadeIn(duration: 600.ms),
 
-                  SizedBox(height: DesignSystem.spaceXXL),
+                  const SizedBox(height: DesignSystem.spaceXXL),
 
                   // Register link
                   Row(
@@ -504,14 +501,14 @@ class _LoginScreenState extends State<LoginScreen> {
       top: 24,
       right: 24,
       child: WebCard(
-        padding: EdgeInsets.all(DesignSystem.spaceXS),
+        padding: const EdgeInsets.all(DesignSystem.spaceXS),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             _LanguageButton(
               label: 'EN',
               isSelected: localeProvider.isEnglish,
-              onTap: () => localeProvider.setLocale(Locale('en')),
+              onTap: () => localeProvider.setLocale(const Locale('en')),
             ),
             Container(
               width: 1,
@@ -521,7 +518,7 @@ class _LoginScreenState extends State<LoginScreen> {
             _LanguageButton(
               label: 'عربي',
               isSelected: localeProvider.isArabic,
-              onTap: () => localeProvider.setLocale(Locale('ar')),
+              onTap: () => localeProvider.setLocale(const Locale('ar')),
             ),
           ],
         ),

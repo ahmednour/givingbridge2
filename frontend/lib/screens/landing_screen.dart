@@ -1160,7 +1160,7 @@ class _LandingScreenState extends State<LandingScreen>
                 .slideY(begin: -0.2, end: 0),
           ),
 
-          SizedBox(height: DesignSystem.spaceM),
+          const SizedBox(height: DesignSystem.spaceM),
 
           SizedBox(
             width: isDesktop ? 600 : null,
@@ -1186,7 +1186,7 @@ class _LandingScreenState extends State<LandingScreen>
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
                 crossAxisSpacing: DesignSystem.spaceL,
                 mainAxisSpacing: DesignSystem.spaceL,
@@ -1202,7 +1202,7 @@ class _LandingScreenState extends State<LandingScreen>
             Column(
               children: features.asMap().entries.map((entry) {
                 return Padding(
-                  padding: EdgeInsets.only(bottom: DesignSystem.spaceL),
+                  padding: const EdgeInsets.only(bottom: DesignSystem.spaceL),
                   child:
                       _buildFeatureCard(entry.value, theme, isDark, entry.key),
                 );
@@ -1216,7 +1216,7 @@ class _LandingScreenState extends State<LandingScreen>
   Widget _buildFeatureCard(
       Map<String, dynamic> feature, ThemeData theme, bool isDark, int index) {
     return WebCard(
-      padding: EdgeInsets.all(DesignSystem.spaceXL),
+      padding: const EdgeInsets.all(DesignSystem.spaceXL),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -1246,7 +1246,7 @@ class _LandingScreenState extends State<LandingScreen>
               ),
               // Badge
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: DesignSystem.spaceM,
                   vertical: DesignSystem.spaceXS,
                 ),
@@ -1270,7 +1270,7 @@ class _LandingScreenState extends State<LandingScreen>
             ],
           ),
 
-          SizedBox(height: DesignSystem.spaceL),
+          const SizedBox(height: DesignSystem.spaceL),
 
           // Title
           Text(
@@ -1281,7 +1281,7 @@ class _LandingScreenState extends State<LandingScreen>
             ),
           ),
 
-          SizedBox(height: DesignSystem.spaceM),
+          const SizedBox(height: DesignSystem.spaceM),
 
           // Description
           Expanded(
@@ -1293,7 +1293,7 @@ class _LandingScreenState extends State<LandingScreen>
             ),
           ),
 
-          SizedBox(height: DesignSystem.spaceM),
+          const SizedBox(height: DesignSystem.spaceM),
 
           // Decorative accent
           Container(
@@ -1339,89 +1339,70 @@ class _LandingScreenState extends State<LandingScreen>
       },
     ];
 
-    return Container(
-      key: _howItWorksKey,
-      padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceL,
-        vertical: isDesktop ? 120 : 64,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            (isDark ? DesignSystem.neutral900 : DesignSystem.neutral50)
-                .withOpacity(0.3),
-            (isDark ? DesignSystem.neutral900 : Colors.white).withOpacity(0.5),
-          ],
-        ),
-      ),
-      child: WebTheme.section(
-        child: Column(
-          children: [
-            // Section header
-            Text(
-              l10n.howItWorks,
-              style: isDesktop
-                  ? DesignSystem.headlineLarge(context).copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 48,
-                      letterSpacing: -0.5,
-                    )
-                  : DesignSystem.headlineMedium(context).copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-              textAlign: TextAlign.center,
-            )
-                .animate()
-                .fadeIn(duration: 600.ms, curve: Curves.easeOut)
-                .slideY(begin: -0.2, end: 0),
+    return WebTheme.section(
+      child: Column(
+        children: [
+          // Section header
+          Text(
+            l10n.howItWorks,
+            style: isDesktop
+                ? DesignSystem.headlineLarge(context).copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 48,
+                    letterSpacing: -0.5,
+                  )
+                : DesignSystem.headlineMedium(context).copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+            textAlign: TextAlign.center,
+          )
+              .animate()
+              .fadeIn(duration: 600.ms, curve: Curves.easeOut)
+              .slideY(begin: -0.2, end: 0),
 
-            SizedBox(height: DesignSystem.spaceM),
+          const SizedBox(height: DesignSystem.spaceM),
 
-            Text(
-              l10n.simpleSteps,
-              style: DesignSystem.bodyLarge(context).copyWith(
-                fontSize: isDesktop ? 18 : 16,
-                height: 1.6,
-              ),
-              textAlign: TextAlign.center,
-            )
-                .animate(delay: 200.ms)
-                .fadeIn(duration: 600.ms)
-                .slideY(begin: 0.2, end: 0),
+          Text(
+            l10n.simpleSteps,
+            style: DesignSystem.bodyLarge(context).copyWith(
+              fontSize: isDesktop ? 18 : 16,
+              height: 1.6,
+            ),
+            textAlign: TextAlign.center,
+          )
+              .animate(delay: 200.ms)
+              .fadeIn(duration: 600.ms)
+              .slideY(begin: 0.2, end: 0),
 
-            SizedBox(
-                height:
-                    isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceXXL),
+          SizedBox(
+              height:
+                  isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceXXL),
 
-            // Steps
-            if (isDesktop)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: steps.asMap().entries.map((entry) {
-                  return Expanded(
-                    child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: DesignSystem.spaceM),
-                      child:
-                          _buildStepCard(entry.value, theme, isDark, entry.key),
-                    ),
-                  );
-                }).toList(),
-              )
-            else
-              Column(
-                children: steps.asMap().entries.map((entry) {
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: DesignSystem.spaceL),
+          // Steps
+          if (isDesktop)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: steps.asMap().entries.map((entry) {
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: DesignSystem.spaceM),
                     child:
                         _buildStepCard(entry.value, theme, isDark, entry.key),
-                  );
-                }).toList(),
-              ),
-          ],
-        ),
+                  ),
+                );
+              }).toList(),
+            )
+          else
+            Column(
+              children: steps.asMap().entries.map((entry) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: DesignSystem.spaceL),
+                  child: _buildStepCard(entry.value, theme, isDark, entry.key),
+                );
+              }).toList(),
+            ),
+        ],
       ),
     );
   }
@@ -1431,7 +1412,7 @@ class _LandingScreenState extends State<LandingScreen>
     final color = step['color'] as Color;
 
     return WebCard(
-      padding: EdgeInsets.all(DesignSystem.spaceXXL),
+      padding: const EdgeInsets.all(DesignSystem.spaceXXL),
       backgroundColor: color.withOpacity(0.03),
       child: Column(
         children: [
@@ -1475,7 +1456,7 @@ class _LandingScreenState extends State<LandingScreen>
                     child: Center(
                       child: Text(
                         step['number'],
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w900,
                           fontSize: 14,
@@ -1488,7 +1469,7 @@ class _LandingScreenState extends State<LandingScreen>
             ),
           ),
 
-          SizedBox(height: DesignSystem.spaceXL),
+          const SizedBox(height: DesignSystem.spaceXL),
 
           // Title
           Text(
@@ -1500,7 +1481,7 @@ class _LandingScreenState extends State<LandingScreen>
             textAlign: TextAlign.center,
           ),
 
-          SizedBox(height: DesignSystem.spaceM),
+          const SizedBox(height: DesignSystem.spaceM),
 
           // Description
           Text(
@@ -1577,8 +1558,8 @@ class _LandingScreenState extends State<LandingScreen>
               children: stats.asMap().entries.map((entry) {
                 return Expanded(
                   child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: DesignSystem.spaceM),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: DesignSystem.spaceM),
                     child:
                         _buildStatsDisplayCard(entry.value, theme, entry.key),
                   ),
@@ -1589,7 +1570,7 @@ class _LandingScreenState extends State<LandingScreen>
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: DesignSystem.spaceM,
                 mainAxisSpacing: DesignSystem.spaceM,
@@ -1610,7 +1591,7 @@ class _LandingScreenState extends State<LandingScreen>
     final color = stat['color'] as Color;
 
     return WebCard(
-      padding: EdgeInsets.all(DesignSystem.spaceXL),
+      padding: const EdgeInsets.all(DesignSystem.spaceXL),
       backgroundColor: color.withOpacity(0.03),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -1634,7 +1615,7 @@ class _LandingScreenState extends State<LandingScreen>
             ),
           ),
 
-          SizedBox(height: DesignSystem.spaceL),
+          const SizedBox(height: DesignSystem.spaceL),
 
           // Number
           Text(
@@ -1647,7 +1628,7 @@ class _LandingScreenState extends State<LandingScreen>
             ),
           ),
 
-          SizedBox(height: DesignSystem.spaceS),
+          const SizedBox(height: DesignSystem.spaceS),
 
           // Label
           Text(
@@ -1700,75 +1681,65 @@ class _LandingScreenState extends State<LandingScreen>
       },
     ];
 
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceL,
-        vertical: isDesktop ? 120 : 64,
-      ),
-      decoration: BoxDecoration(
-        color: (isDark ? DesignSystem.neutral900 : DesignSystem.neutral50)
-            .withOpacity(0.3),
-      ),
-      child: WebTheme.section(
-        child: Column(
-          children: [
-            Text(
-              l10n.whatCommunitySays,
-              style: isDesktop
-                  ? DesignSystem.headlineLarge(context).copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 48,
-                      letterSpacing: -0.5,
-                    )
-                  : DesignSystem.headlineMedium(context).copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-              textAlign: TextAlign.center,
-            )
-                .animate()
-                .fadeIn(duration: 600.ms, curve: Curves.easeOut)
-                .slideY(begin: -0.2, end: 0),
-            SizedBox(height: DesignSystem.spaceM),
-            Text(
-              l10n.realStories,
-              style: DesignSystem.bodyLarge(context).copyWith(
-                fontSize: isDesktop ? 18 : 16,
-                height: 1.6,
-              ),
-              textAlign: TextAlign.center,
-            )
-                .animate(delay: 200.ms)
-                .fadeIn(duration: 600.ms)
-                .slideY(begin: 0.2, end: 0),
-            SizedBox(
-                height:
-                    isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceXXL),
-            if (isDesktop)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: testimonials.asMap().entries.map((entry) {
-                  return Expanded(
-                    child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: DesignSystem.spaceM),
-                      child: _buildTestimonialCard(
-                          entry.value, theme, isDark, entry.key),
-                    ),
-                  );
-                }).toList(),
-              )
-            else
-              Column(
-                children: testimonials.asMap().entries.map((entry) {
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: DesignSystem.spaceL),
+    return WebTheme.section(
+      child: Column(
+        children: [
+          Text(
+            l10n.whatCommunitySays,
+            style: isDesktop
+                ? DesignSystem.headlineLarge(context).copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 48,
+                    letterSpacing: -0.5,
+                  )
+                : DesignSystem.headlineMedium(context).copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+            textAlign: TextAlign.center,
+          )
+              .animate()
+              .fadeIn(duration: 600.ms, curve: Curves.easeOut)
+              .slideY(begin: -0.2, end: 0),
+          const SizedBox(height: DesignSystem.spaceM),
+          Text(
+            l10n.realStories,
+            style: DesignSystem.bodyLarge(context).copyWith(
+              fontSize: isDesktop ? 18 : 16,
+              height: 1.6,
+            ),
+            textAlign: TextAlign.center,
+          )
+              .animate(delay: 200.ms)
+              .fadeIn(duration: 600.ms)
+              .slideY(begin: 0.2, end: 0),
+          SizedBox(
+              height:
+                  isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceXXL),
+          if (isDesktop)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: testimonials.asMap().entries.map((entry) {
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: DesignSystem.spaceM),
                     child: _buildTestimonialCard(
                         entry.value, theme, isDark, entry.key),
-                  );
-                }).toList(),
-              ),
-          ],
-        ),
+                  ),
+                );
+              }).toList(),
+            )
+          else
+            Column(
+              children: testimonials.asMap().entries.map((entry) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: DesignSystem.spaceL),
+                  child: _buildTestimonialCard(
+                      entry.value, theme, isDark, entry.key),
+                );
+              }).toList(),
+            ),
+        ],
       ),
     );
   }
@@ -1778,7 +1749,7 @@ class _LandingScreenState extends State<LandingScreen>
     final color = testimonial['color'] as Color;
 
     return WebCard(
-      padding: EdgeInsets.all(DesignSystem.spaceXL),
+      padding: const EdgeInsets.all(DesignSystem.spaceXL),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1799,7 +1770,7 @@ class _LandingScreenState extends State<LandingScreen>
                     BoxShadow(
                       color: color.withOpacity(0.2),
                       blurRadius: 12,
-                      offset: Offset(0, 4),
+                      offset: const Offset(0, 4),
                     ),
                   ],
                 ),
@@ -1820,7 +1791,7 @@ class _LandingScreenState extends State<LandingScreen>
                         child: Center(
                           child: Text(
                             testimonial['name'].substring(0, 1),
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
@@ -1832,7 +1803,7 @@ class _LandingScreenState extends State<LandingScreen>
                   ),
                 ),
               ),
-              SizedBox(width: DesignSystem.spaceM),
+              const SizedBox(width: DesignSystem.spaceM),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1843,7 +1814,7 @@ class _LandingScreenState extends State<LandingScreen>
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Text(
                       testimonial['role'],
                       style: theme.textTheme.bodySmall,
@@ -1854,13 +1825,13 @@ class _LandingScreenState extends State<LandingScreen>
             ],
           ),
 
-          SizedBox(height: DesignSystem.spaceL),
+          const SizedBox(height: DesignSystem.spaceL),
 
           // Rating stars
           Row(
             children: List.generate(
               testimonial['rating'] as int,
-              (index) => Icon(
+              (index) => const Icon(
                 Icons.star,
                 size: 18,
                 color: Color(0xFFFBBF24),
@@ -1868,11 +1839,11 @@ class _LandingScreenState extends State<LandingScreen>
             ),
           ),
 
-          SizedBox(height: DesignSystem.spaceL),
+          const SizedBox(height: DesignSystem.spaceL),
 
           // Quote icon
           Container(
-            padding: EdgeInsets.all(DesignSystem.spaceS),
+            padding: const EdgeInsets.all(DesignSystem.spaceS),
             decoration: BoxDecoration(
               color: color.withOpacity(0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusM),
@@ -1884,7 +1855,7 @@ class _LandingScreenState extends State<LandingScreen>
             ),
           ),
 
-          SizedBox(height: DesignSystem.spaceM),
+          const SizedBox(height: DesignSystem.spaceM),
 
           // Testimonial text
           Text(
@@ -1906,130 +1877,120 @@ class _LandingScreenState extends State<LandingScreen>
       BuildContext context, ThemeData theme, bool isDark, bool isDesktop) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceL,
-        vertical: isDesktop ? 80 : 48,
-      ),
-      child: WebTheme.section(
-        child: Container(
-          padding: EdgeInsets.all(
-            isDesktop
-                ? DesignSystem.spaceXXXL + DesignSystem.spaceL
-                : DesignSystem.spaceXXL,
+    return WebTheme.section(
+      child: Container(
+        padding: EdgeInsets.all(
+          isDesktop
+              ? DesignSystem.spaceXXXL + DesignSystem.spaceL
+              : DesignSystem.spaceXXL,
+        ),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              DesignSystem.primaryBlue,
+              Color(0xFF8B5CF6), // Purple
+              DesignSystem.secondaryGreen,
+            ],
+            stops: [0.0, 0.5, 1.0],
           ),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                DesignSystem.primaryBlue,
-                Color(0xFF8B5CF6), // Purple
-                DesignSystem.secondaryGreen,
-              ],
-              stops: [0.0, 0.5, 1.0],
+          borderRadius: BorderRadius.circular(DesignSystem.radiusXL),
+          boxShadow: [
+            BoxShadow(
+              color: DesignSystem.primaryBlue.withOpacity(0.3),
+              blurRadius: 30,
+              offset: const Offset(0, 15),
             ),
-            borderRadius: BorderRadius.circular(DesignSystem.radiusXL),
-            boxShadow: [
-              BoxShadow(
-                color: DesignSystem.primaryBlue.withOpacity(0.3),
-                blurRadius: 30,
-                offset: Offset(0, 15),
+          ],
+        ),
+        child: Column(
+          children: [
+            Text(
+              l10n.readyToMakeADifference,
+              style: isDesktop
+                  ? DesignSystem.headlineMedium(context).copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      fontSize: 40,
+                    )
+                  : DesignSystem.headlineSmall(context).copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+              textAlign: TextAlign.center,
+            ).animate().fadeIn(duration: 600.ms).slideY(begin: -0.2, end: 0),
+            const SizedBox(height: DesignSystem.spaceM),
+            Text(
+              l10n.joinThousands,
+              style: DesignSystem.bodyLarge(context).copyWith(
+                color: Colors.white.withOpacity(0.95),
+                fontSize: isDesktop ? 18 : 16,
               ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Text(
-                l10n.readyToMakeADifference,
-                style: isDesktop
-                    ? DesignSystem.headlineMedium(context).copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        fontSize: 40,
-                      )
-                    : DesignSystem.headlineSmall(context).copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
-                textAlign: TextAlign.center,
-              ).animate().fadeIn(duration: 600.ms).slideY(begin: -0.2, end: 0),
-              SizedBox(height: DesignSystem.spaceM),
-              Text(
-                l10n.joinThousands,
-                style: DesignSystem.bodyLarge(context).copyWith(
-                  color: Colors.white.withOpacity(0.95),
-                  fontSize: isDesktop ? 18 : 16,
-                ),
-                textAlign: TextAlign.center,
+              textAlign: TextAlign.center,
+            )
+                .animate(delay: 200.ms)
+                .fadeIn(duration: 600.ms)
+                .slideY(begin: 0.2, end: 0),
+            const SizedBox(height: DesignSystem.spaceXXL),
+            if (isDesktop)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Primary CTA with white background
+                  _buildCTAButton(
+                    context,
+                    text: l10n.startDonating,
+                    icon: Icons.favorite,
+                    backgroundColor: Colors.white,
+                    textColor: DesignSystem.primaryBlue,
+                    onPressed: () => Navigator.pushNamed(context, '/register'),
+                  ),
+                  const SizedBox(width: DesignSystem.spaceL),
+                  // Secondary CTA with outline
+                  _buildCTAButton(
+                    context,
+                    text: l10n.browseDonationsAction,
+                    icon: Icons.explore,
+                    backgroundColor: Colors.transparent,
+                    textColor: Colors.white,
+                    borderColor: Colors.white,
+                    onPressed: () => Navigator.pushNamed(context, '/register'),
+                  ),
+                ],
               )
-                  .animate(delay: 200.ms)
+                  .animate(delay: 400.ms)
                   .fadeIn(duration: 600.ms)
-                  .slideY(begin: 0.2, end: 0),
-              SizedBox(height: DesignSystem.spaceXXL),
-              if (isDesktop)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Primary CTA with white background
-                    _buildCTAButton(
-                      context,
-                      text: l10n.startDonating,
-                      icon: Icons.favorite,
-                      backgroundColor: Colors.white,
-                      textColor: DesignSystem.primaryBlue,
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/register'),
-                    ),
-                    SizedBox(width: DesignSystem.spaceL),
-                    // Secondary CTA with outline
-                    _buildCTAButton(
-                      context,
-                      text: l10n.browseDonationsAction,
-                      icon: Icons.explore,
-                      backgroundColor: Colors.transparent,
-                      textColor: Colors.white,
-                      borderColor: Colors.white,
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/register'),
-                    ),
-                  ],
-                )
-                    .animate(delay: 400.ms)
-                    .fadeIn(duration: 600.ms)
-                    .slideY(begin: 0.3, end: 0)
-              else
-                Column(
-                  children: [
-                    _buildCTAButton(
-                      context,
-                      text: l10n.startDonating,
-                      icon: Icons.favorite,
-                      backgroundColor: Colors.white,
-                      textColor: DesignSystem.primaryBlue,
-                      fullWidth: true,
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/register'),
-                    ),
-                    SizedBox(height: DesignSystem.spaceM),
-                    _buildCTAButton(
-                      context,
-                      text: l10n.browseDonationsAction,
-                      icon: Icons.explore,
-                      backgroundColor: Colors.transparent,
-                      textColor: Colors.white,
-                      borderColor: Colors.white,
-                      fullWidth: true,
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/register'),
-                    ),
-                  ],
-                )
-                    .animate(delay: 400.ms)
-                    .fadeIn(duration: 600.ms)
-                    .slideY(begin: 0.3, end: 0),
-            ],
-          ),
+                  .slideY(begin: 0.3, end: 0)
+            else
+              Column(
+                children: [
+                  _buildCTAButton(
+                    context,
+                    text: l10n.startDonating,
+                    icon: Icons.favorite,
+                    backgroundColor: Colors.white,
+                    textColor: DesignSystem.primaryBlue,
+                    fullWidth: true,
+                    onPressed: () => Navigator.pushNamed(context, '/register'),
+                  ),
+                  const SizedBox(height: DesignSystem.spaceM),
+                  _buildCTAButton(
+                    context,
+                    text: l10n.browseDonationsAction,
+                    icon: Icons.explore,
+                    backgroundColor: Colors.transparent,
+                    textColor: Colors.white,
+                    borderColor: Colors.white,
+                    fullWidth: true,
+                    onPressed: () => Navigator.pushNamed(context, '/register'),
+                  ),
+                ],
+              )
+                  .animate(delay: 400.ms)
+                  .fadeIn(duration: 600.ms)
+                  .slideY(begin: 0.3, end: 0),
+          ],
         ),
       ),
     );
@@ -2051,7 +2012,7 @@ class _LandingScreenState extends State<LandingScreen>
         duration: WebTheme.hoverDuration,
         curve: WebTheme.webCurve,
         width: fullWidth ? double.infinity : null,
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: DesignSystem.spaceXXL,
           vertical: DesignSystem.spaceL,
         ),
@@ -2066,7 +2027,7 @@ class _LandingScreenState extends State<LandingScreen>
                   BoxShadow(
                     color: Colors.black.withOpacity(0.2),
                     blurRadius: 12,
-                    offset: Offset(0, 4),
+                    offset: const Offset(0, 4),
                   ),
                 ]
               : null,
@@ -2083,7 +2044,7 @@ class _LandingScreenState extends State<LandingScreen>
                 size: 20,
                 color: textColor,
               ),
-              SizedBox(width: DesignSystem.spaceS),
+              const SizedBox(width: DesignSystem.spaceS),
               Text(
                 text,
                 style: TextStyle(
@@ -2167,7 +2128,7 @@ class _LandingScreenState extends State<LandingScreen>
               .fadeIn(duration: 600.ms, curve: Curves.easeOut)
               .slideY(begin: -0.2, end: 0),
 
-          SizedBox(height: DesignSystem.spaceM),
+          const SizedBox(height: DesignSystem.spaceM),
 
           SizedBox(
             width: isDesktop ? 600 : null,
@@ -2192,7 +2153,7 @@ class _LandingScreenState extends State<LandingScreen>
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
                 crossAxisSpacing: DesignSystem.spaceL,
                 mainAxisSpacing: DesignSystem.spaceL,
@@ -2208,14 +2169,14 @@ class _LandingScreenState extends State<LandingScreen>
             Column(
               children: donations.asMap().entries.map((entry) {
                 return Padding(
-                  padding: EdgeInsets.only(bottom: DesignSystem.spaceL),
+                  padding: const EdgeInsets.only(bottom: DesignSystem.spaceL),
                   child: _buildDonationCard(
                       entry.value, theme, isDark, l10n, entry.key),
                 );
               }).toList(),
             ),
 
-          SizedBox(height: DesignSystem.spaceXXL),
+          const SizedBox(height: DesignSystem.spaceXXL),
 
           // Call to Action Button
           WebButton(
@@ -2256,7 +2217,7 @@ class _LandingScreenState extends State<LandingScreen>
             height: 160,
             decoration: BoxDecoration(
               color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(DesignSystem.radiusL),
                 topRight: Radius.circular(DesignSystem.radiusL),
               ),
@@ -2289,7 +2250,7 @@ class _LandingScreenState extends State<LandingScreen>
                     top: DesignSystem.spaceM,
                     right: DesignSystem.spaceM,
                     child: Container(
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: DesignSystem.spaceM,
                         vertical: DesignSystem.spaceS,
                       ),
@@ -2308,15 +2269,15 @@ class _LandingScreenState extends State<LandingScreen>
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.fiber_new,
                             color: Colors.white,
                             size: 12,
                           ),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 4),
                           Text(
                             l10n.newLabel,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -2333,7 +2294,7 @@ class _LandingScreenState extends State<LandingScreen>
           // Content Section
           Expanded(
             child: Padding(
-              padding: EdgeInsets.all(DesignSystem.spaceL),
+              padding: const EdgeInsets.all(DesignSystem.spaceL),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2351,7 +2312,7 @@ class _LandingScreenState extends State<LandingScreen>
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      SizedBox(height: DesignSystem.spaceM),
+                      const SizedBox(height: DesignSystem.spaceM),
 
                       // Category & Condition Tags
                       Wrap(
@@ -2360,7 +2321,7 @@ class _LandingScreenState extends State<LandingScreen>
                         children: [
                           // Category
                           Container(
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                               horizontal: DesignSystem.spaceM,
                               vertical: 4,
                             ),
@@ -2381,7 +2342,7 @@ class _LandingScreenState extends State<LandingScreen>
                                   size: 10,
                                   color: color,
                                 ),
-                                SizedBox(width: 4),
+                                const SizedBox(width: 4),
                                 Text(
                                   donation['category'],
                                   style: TextStyle(
@@ -2395,7 +2356,7 @@ class _LandingScreenState extends State<LandingScreen>
                           ),
                           // Condition
                           Container(
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                               horizontal: DesignSystem.spaceM,
                               vertical: 4,
                             ),
@@ -2406,7 +2367,7 @@ class _LandingScreenState extends State<LandingScreen>
                             ),
                             child: Text(
                               donation['condition'],
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -2419,7 +2380,7 @@ class _LandingScreenState extends State<LandingScreen>
 
                   // Donor Info
                   Container(
-                    padding: EdgeInsets.all(DesignSystem.spaceM),
+                    padding: const EdgeInsets.all(DesignSystem.spaceM),
                     decoration: BoxDecoration(
                       color: DesignSystem.neutral50,
                       borderRadius: BorderRadius.circular(DesignSystem.radiusM),
@@ -2437,7 +2398,7 @@ class _LandingScreenState extends State<LandingScreen>
                           child: Center(
                             child: Text(
                               getInitials(donation['donorName']),
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
@@ -2445,7 +2406,7 @@ class _LandingScreenState extends State<LandingScreen>
                             ),
                           ),
                         ),
-                        SizedBox(width: DesignSystem.spaceM),
+                        const SizedBox(width: DesignSystem.spaceM),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2459,15 +2420,15 @@ class _LandingScreenState extends State<LandingScreen>
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              SizedBox(height: 2),
+                              const SizedBox(height: 2),
                               Row(
                                 children: [
-                                  Icon(
+                                  const Icon(
                                     Icons.location_on,
                                     size: 10,
                                     color: DesignSystem.textSecondary,
                                   ),
-                                  SizedBox(width: 2),
+                                  const SizedBox(width: 2),
                                   Expanded(
                                     child: Text(
                                       donation['location'],
@@ -2501,90 +2462,74 @@ class _LandingScreenState extends State<LandingScreen>
 
   Widget _buildFooter(BuildContext context, ThemeData theme, bool isDark) {
     final l10n = AppLocalizations.of(context)!;
-    final isDesktop = MediaQuery.of(context).size.width >= 1024;
 
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceL,
-        vertical: isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceXXL,
-      ),
-      decoration: BoxDecoration(
-        color: isDark ? DesignSystem.neutral900 : DesignSystem.neutral50,
-        border: Border(
-          top: BorderSide(
-            color: DesignSystem.getBorderColor(context),
-            width: 1,
-          ),
-        ),
-      ),
-      child: WebTheme.section(
-        child: Column(
-          children: [
-            // Logo and Title
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        DesignSystem.primaryBlue,
-                        DesignSystem.primaryBlueDark,
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(DesignSystem.radiusM),
-                    boxShadow: [
-                      BoxShadow(
-                        color: DesignSystem.primaryBlue.withOpacity(0.3),
-                        blurRadius: 12,
-                        offset: Offset(0, 4),
-                      ),
+    return WebTheme.section(
+      child: Column(
+        children: [
+          // Logo and Title
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      DesignSystem.primaryBlue,
+                      DesignSystem.primaryBlueDark,
                     ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  child: Icon(
-                    Icons.favorite,
-                    color: Colors.white,
-                    size: 24,
-                  ),
+                  borderRadius: BorderRadius.circular(DesignSystem.radiusM),
+                  boxShadow: [
+                    BoxShadow(
+                      color: DesignSystem.primaryBlue.withOpacity(0.3),
+                      blurRadius: 12,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
                 ),
-                SizedBox(width: DesignSystem.spaceM),
-                Text(
-                  l10n.appTitle,
-                  style: DesignSystem.titleLarge(context).copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 22,
-                  ),
+                child: const Icon(
+                  Icons.favorite,
+                  color: Colors.white,
+                  size: 24,
                 ),
-              ],
-            ).animate().fadeIn(duration: 600.ms).slideY(begin: 0.2, end: 0),
-
-            SizedBox(height: DesignSystem.spaceL),
-
-            // Tagline
-            Text(
-              l10n.madeWithLove,
-              style: DesignSystem.bodyMedium(context).copyWith(
-                fontSize: 14,
               ),
-              textAlign: TextAlign.center,
-            ).animate(delay: 200.ms).fadeIn(duration: 600.ms),
-
-            SizedBox(height: DesignSystem.spaceM),
-
-            // Copyright
-            Text(
-              l10n.copyright,
-              style: DesignSystem.bodySmall(context).copyWith(
-                fontSize: 13,
+              const SizedBox(width: DesignSystem.spaceM),
+              Text(
+                l10n.appTitle,
+                style: DesignSystem.titleLarge(context).copyWith(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 22,
+                ),
               ),
-              textAlign: TextAlign.center,
-            ).animate(delay: 400.ms).fadeIn(duration: 600.ms),
-          ],
-        ),
+            ],
+          ).animate().fadeIn(duration: 600.ms).slideY(begin: 0.2, end: 0),
+
+          const SizedBox(height: DesignSystem.spaceL),
+
+          // Tagline
+          Text(
+            l10n.madeWithLove,
+            style: DesignSystem.bodyMedium(context).copyWith(
+              fontSize: 14,
+            ),
+            textAlign: TextAlign.center,
+          ).animate(delay: 200.ms).fadeIn(duration: 600.ms),
+
+          const SizedBox(height: DesignSystem.spaceM),
+
+          // Copyright
+          Text(
+            l10n.copyright,
+            style: DesignSystem.bodySmall(context).copyWith(
+              fontSize: 13,
+            ),
+            textAlign: TextAlign.center,
+          ).animate(delay: 400.ms).fadeIn(duration: 600.ms),
+        ],
       ),
     );
   }

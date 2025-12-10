@@ -8,19 +8,19 @@ void main() {
   group('DirectionalRow Tests', () {
     testWidgets('renders correctly in LTR mode', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalRow(
               children: [
                 Text('First'),
@@ -35,26 +35,26 @@ void main() {
       expect(find.text('First'), findsOneWidget);
       expect(find.text('Second'), findsOneWidget);
       expect(find.text('Third'), findsOneWidget);
-      
+
       // Verify Row widget is present
       expect(find.byType(Row), findsOneWidget);
     });
 
     testWidgets('renders correctly in RTL mode', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalRow(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -70,30 +70,31 @@ void main() {
       expect(find.text('First'), findsOneWidget);
       expect(find.text('Second'), findsOneWidget);
       expect(find.text('Third'), findsOneWidget);
-      
+
       // Verify Row widget is present
       expect(find.byType(Row), findsOneWidget);
-      
+
       // Verify text direction is RTL
       final row = tester.widget<Row>(find.byType(Row));
       expect(row.textDirection, TextDirection.rtl);
     });
 
-    testWidgets('applies correct alignment conversions for RTL', (WidgetTester tester) async {
+    testWidgets('applies correct alignment conversions for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalRow(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,19 +115,19 @@ void main() {
   group('DirectionalColumn Tests', () {
     testWidgets('renders correctly in LTR mode', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalColumn(
               children: [
                 Text('First'),
@@ -142,21 +143,22 @@ void main() {
       expect(find.byType(Column), findsOneWidget);
     });
 
-    testWidgets('applies correct cross axis alignment for RTL', (WidgetTester tester) async {
+    testWidgets('applies correct cross axis alignment for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalColumn(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -174,21 +176,22 @@ void main() {
   });
 
   group('DirectionalContainer Tests', () {
-    testWidgets('renders correctly with basic properties', (WidgetTester tester) async {
+    testWidgets('renders correctly with basic properties',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalContainer(
               width: 100,
               height: 100,
@@ -203,21 +206,22 @@ void main() {
       expect(find.byType(Container), findsOneWidget);
     });
 
-    testWidgets('converts padding correctly for RTL', (WidgetTester tester) async {
+    testWidgets('converts padding correctly for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalContainer(
               padding: EdgeInsets.only(left: 10, right: 20),
               child: Text('Test'),
@@ -232,21 +236,22 @@ void main() {
       expect(padding.right, 10.0); // Should be swapped
     });
 
-    testWidgets('converts alignment correctly for RTL', (WidgetTester tester) async {
+    testWidgets('converts alignment correctly for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalContainer(
               alignment: Alignment.centerLeft,
               child: Text('Test'),
@@ -261,21 +266,22 @@ void main() {
   });
 
   group('DirectionalStack Tests', () {
-    testWidgets('renders correctly with basic properties', (WidgetTester tester) async {
+    testWidgets('renders correctly with basic properties',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalStack(
               children: [
                 Text('Background'),
@@ -291,21 +297,22 @@ void main() {
       expect(find.byType(DirectionalStack), findsOneWidget);
     });
 
-    testWidgets('sets correct text direction for RTL', (WidgetTester tester) async {
+    testWidgets('sets correct text direction for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalStack(
               children: [
                 Text('Test'),
@@ -321,21 +328,22 @@ void main() {
   });
 
   group('DirectionalPositioned Tests', () {
-    testWidgets('swaps left and right positions for RTL', (WidgetTester tester) async {
+    testWidgets('swaps left and right positions for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalStack(
               children: [
                 DirectionalPositioned(
@@ -354,21 +362,22 @@ void main() {
       expect(positioned.right, 10.0); // Should be swapped
     });
 
-    testWidgets('maintains top and bottom positions', (WidgetTester tester) async {
+    testWidgets('maintains top and bottom positions',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             body: DirectionalStack(
               children: [
                 DirectionalPositioned(

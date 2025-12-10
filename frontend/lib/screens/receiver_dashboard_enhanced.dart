@@ -33,7 +33,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
   List<Donation> _filteredDonations = []; // Filtered/searched results
   List<dynamic> _myRequests = [];
   bool _isLoading = false;
-  String _selectedCategory = 'all';
+  final String _selectedCategory = 'all';
   List<String> _selectedCategories = []; // Multiple category selection
   String _searchQuery = ''; // Search query
   int _previousApprovedCount = 0; // Track approved requests for celebrations
@@ -143,21 +143,21 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
             );
 
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
+              const SnackBar(
                 content: Row(
                   children: [
-                    const Icon(Icons.celebration, color: Colors.white),
-                    const SizedBox(width: 12),
+                    Icon(Icons.celebration, color: Colors.white),
+                    SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         '🎉 Great news! Your request has been approved!',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                        style: TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
                   ],
                 ),
                 backgroundColor: DesignSystem.success,
-                duration: const Duration(seconds: 3),
+                duration: Duration(seconds: 3),
                 behavior: SnackBarBehavior.floating,
               ),
             );
@@ -614,7 +614,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: Icon(Icons.dashboard_outlined,
+              leading: const Icon(Icons.dashboard_outlined,
                   color: DesignSystem.primaryBlue),
               title: Text(l10n.overview),
               onTap: () {
@@ -624,7 +624,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
             ),
             const Divider(),
             ListTile(
-              leading: Icon(Icons.logout, color: DesignSystem.error),
+              leading: const Icon(Icons.logout, color: DesignSystem.error),
               title: Text(l10n.logout),
               onTap: () {
                 Navigator.pop(context);
@@ -758,7 +758,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
                       children: [
                         Text(
                           'Found ${donationsToDisplay.length} donation${donationsToDisplay.length == 1 ? '' : 's'}',
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 14,
                             color: DesignSystem.neutral600,
                             fontWeight: FontWeight.w500,
@@ -775,7 +775,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
                           },
                           child: Text(
                             l10n.clearFilters,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 14,
                               color: DesignSystem.secondaryGreen,
                               fontWeight: FontWeight.w600,
@@ -1137,7 +1137,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
     final approvedRequests =
         _myRequests.where((r) => r.status == 'approved').length;
     final totalRequests = _myRequests.length;
-    final requestGoal = 5;
+    const requestGoal = 5;
 
     // Mock profile completion - replace with actual data
     final profileCompletion = 0.8; // 80%
@@ -1344,7 +1344,7 @@ class _ReceiverDashboardEnhancedState extends State<ReceiverDashboardEnhanced> {
                           ),
                         ),
                         const SizedBox(width: AppTheme.spacingS),
-                        Icon(
+                        const Icon(
                           Icons.location_on_outlined,
                           size: 14,
                           color: AppTheme.textSecondaryColor,

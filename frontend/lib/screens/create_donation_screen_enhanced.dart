@@ -419,7 +419,7 @@ class _CreateDonationScreenEnhancedState
                       color: DesignSystem.primaryBlue.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.info_outline,
                       color: DesignSystem.primaryBlue,
                       size: 28,
@@ -571,7 +571,7 @@ class _CreateDonationScreenEnhancedState
                     color: DesignSystem.primaryBlue.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.category_outlined,
                     color: DesignSystem.primaryBlue,
                     size: 28,
@@ -804,7 +804,7 @@ class _CreateDonationScreenEnhancedState
                     color: DesignSystem.success.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.check_circle_outline,
                     color: DesignSystem.success,
                     size: 28,

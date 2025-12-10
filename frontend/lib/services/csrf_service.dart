@@ -23,9 +23,8 @@ class CsrfService {
         _csrfToken = data['csrf_token'];
         return _csrfToken;
       }
-    } catch (e) {
-      print('Error getting CSRF token: $e');
-    }
+      // ignore: empty_catches
+    } catch (e) {}
 
     return null;
   }

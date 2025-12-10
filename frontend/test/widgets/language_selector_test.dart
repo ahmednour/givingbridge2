@@ -3,10 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../lib/widgets/language_selector.dart';
-import '../../lib/providers/locale_provider.dart';
-import '../../lib/l10n/app_localizations.dart';
-import '../../lib/core/theme/app_theme.dart';
+import 'package:giving_bridge_frontend/widgets/language_selector.dart';
+import 'package:giving_bridge_frontend/providers/locale_provider.dart';
+import 'package:giving_bridge_frontend/l10n/app_localizations.dart';
+import 'package:giving_bridge_frontend/core/theme/app_theme.dart';
 
 void main() {
   group('LanguageSelector Widget Tests', () {
@@ -38,7 +38,8 @@ void main() {
       );
     }
 
-    testWidgets('should display language dropdown by default', (WidgetTester tester) async {
+    testWidgets('should display language dropdown by default',
+        (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
 
@@ -46,7 +47,8 @@ void main() {
       expect(find.byType(DropdownButton<String>), findsOneWidget);
     });
 
-    testWidgets('should display language button when showAsButton is true', (WidgetTester tester) async {
+    testWidgets('should display language button when showAsButton is true',
+        (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget(showAsButton: true));
       await tester.pumpAndSettle();
 
@@ -54,7 +56,8 @@ void main() {
       expect(find.byType(InkWell), findsWidgets);
     });
 
-    testWidgets('should show language modal when button is tapped', (WidgetTester tester) async {
+    testWidgets('should show language modal when button is tapped',
+        (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget(showAsButton: true));
       await tester.pumpAndSettle();
 
@@ -66,7 +69,8 @@ void main() {
       expect(find.text('Select your preferred language'), findsOneWidget);
     });
 
-    testWidgets('should change locale when language option is selected', (WidgetTester tester) async {
+    testWidgets('should change locale when language option is selected',
+        (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
 
@@ -123,7 +127,8 @@ void main() {
       expect(find.byType(IconButton), findsOneWidget);
     });
 
-    testWidgets('should toggle language when pressed', (WidgetTester tester) async {
+    testWidgets('should toggle language when pressed',
+        (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
 
@@ -145,7 +150,8 @@ void main() {
       expect(localeProvider.locale.languageCode, 'ar');
     });
 
-    testWidgets('should show correct text based on current locale', (WidgetTester tester) async {
+    testWidgets('should show correct text based on current locale',
+        (WidgetTester tester) async {
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
 

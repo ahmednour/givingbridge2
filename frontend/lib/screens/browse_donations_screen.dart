@@ -332,7 +332,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
                     return Container(
                       width: double.infinity,
                       color: DesignSystem.neutral100,
-                      child: Icon(
+                      child: const Icon(
                         Icons.image_not_supported,
                         size: 48,
                         color: DesignSystem.textSecondary,
@@ -395,7 +395,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
                 // Donor and Location
                 DirectionalRow(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.person_outline,
                       size: 16,
                       color: DesignSystem.textSecondary,
@@ -418,7 +418,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
 
                 DirectionalRow(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.location_on_outlined,
                       size: 16,
                       color: DesignSystem.textSecondary,
@@ -484,7 +484,7 @@ class _BrowseDonationsScreenState extends State<BrowseDonationsScreen> {
                       width: double.infinity,
                       height: 200,
                       color: DesignSystem.neutral100,
-                      child: Icon(
+                      child: const Icon(
                         Icons.image_not_supported,
                         size: 48,
                         color: DesignSystem.textSecondary,

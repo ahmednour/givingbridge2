@@ -32,8 +32,8 @@ void main() {
           ],
           builder: (context, child) {
             return Directionality(
-              textDirection: locale?.languageCode == 'ar' 
-                  ? TextDirection.rtl 
+              textDirection: locale?.languageCode == 'ar'
+                  ? TextDirection.rtl
                   : TextDirection.ltr,
               child: child ?? const SizedBox.shrink(),
             );
@@ -44,10 +44,11 @@ void main() {
     }
 
     group('7.1 Integration testing for Arabic localization', () {
-      testWidgets('Complete user registration flow in Arabic', (WidgetTester tester) async {
+      testWidgets('Complete user registration flow in Arabic',
+          (WidgetTester tester) async {
         // Set Arabic locale
         await localeProvider.setLocale(const Locale('ar'));
-        
+
         // Create a mock registration form for testing
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
@@ -60,7 +61,8 @@ void main() {
                     decoration: const InputDecoration(labelText: 'الاسم'),
                   ),
                   TextFormField(
-                    decoration: const InputDecoration(labelText: 'البريد الإلكتروني'),
+                    decoration:
+                        const InputDecoration(labelText: 'البريد الإلكتروني'),
                   ),
                   TextFormField(
                     decoration: const InputDecoration(labelText: 'كلمة المرور'),
@@ -83,7 +85,7 @@ void main() {
           ),
           locale: const Locale('ar'),
         ));
-        
+
         // Wait for the widget to settle
         await tester.pumpAndSettle();
 
@@ -97,7 +99,8 @@ void main() {
 
         // Test Arabic text input
         await tester.enterText(find.byType(TextFormField).first, 'أحمد محمد');
-        await tester.enterText(find.byType(TextFormField).at(4), 'الرياض، المملكة العربية السعودية');
+        await tester.enterText(find.byType(TextFormField).at(4),
+            'الرياض، المملكة العربية السعودية');
 
         await tester.pumpAndSettle();
 
@@ -106,10 +109,11 @@ void main() {
         expect(find.text('الرياض، المملكة العربية السعودية'), findsOneWidget);
       });
 
-      testWidgets('Verify donation creation and management in Arabic', (WidgetTester tester) async {
+      testWidgets('Verify donation creation and management in Arabic',
+          (WidgetTester tester) async {
         // Set Arabic locale
         await localeProvider.setLocale(const Locale('ar'));
-        
+
         // Create a mock donation form for testing
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
@@ -145,7 +149,7 @@ void main() {
           ),
           locale: const Locale('ar'),
         ));
-        
+
         await tester.pumpAndSettle();
 
         // Verify Arabic donation form labels
@@ -155,14 +159,17 @@ void main() {
         expect(find.text('الفئة'), findsOneWidget);
 
         // Test Arabic text input in donation form
-        await tester.enterText(find.byType(TextFormField).first, 'تبرع بملابس شتوية');
-        await tester.enterText(find.byType(TextFormField).at(1), 'ملابس شتوية نظيفة ومناسبة للأطفال والكبار');
+        await tester.enterText(
+            find.byType(TextFormField).first, 'تبرع بملابس شتوية');
+        await tester.enterText(find.byType(TextFormField).at(1),
+            'ملابس شتوية نظيفة ومناسبة للأطفال والكبار');
 
         await tester.pumpAndSettle();
 
         // Verify Arabic text is displayed correctly
         expect(find.text('تبرع بملابس شتوية'), findsOneWidget);
-        expect(find.text('ملابس شتوية نظيفة ومناسبة للأطفال والكبار'), findsOneWidget);
+        expect(find.text('ملابس شتوية نظيفة ومناسبة للأطفال والكبار'),
+            findsOneWidget);
 
         // Test dropdown with Arabic options
         await tester.tap(find.byType(DropdownButtonFormField<String>));
@@ -172,10 +179,11 @@ void main() {
         expect(find.text('كتب'), findsOneWidget);
       });
 
-      testWidgets('Test request submission and tracking in Arabic', (WidgetTester tester) async {
+      testWidgets('Test request submission and tracking in Arabic',
+          (WidgetTester tester) async {
         // Set Arabic locale
         await localeProvider.setLocale(const Locale('ar'));
-        
+
         // Create a mock request form for testing
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
@@ -185,13 +193,21 @@ void main() {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('نوع الطلب', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text('نوع الطلب',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   SizedBox(height: 8),
-                  Text('تفاصيل الطلب', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text('تفاصيل الطلب',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   SizedBox(height: 8),
-                  Text('الموقع المطلوب', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text('الموقع المطلوب',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   SizedBox(height: 8),
-                  Text('تاريخ الحاجة', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text('تاريخ الحاجة',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   SizedBox(height: 20),
                   Card(
                     child: Padding(
@@ -214,7 +230,7 @@ void main() {
           ),
           locale: const Locale('ar'),
         ));
-        
+
         await tester.pumpAndSettle();
 
         // Verify Arabic request form elements
@@ -228,7 +244,8 @@ void main() {
         expect(find.text('رقم الطلب: ١٢٣٤٥'), findsOneWidget);
       });
 
-      testWidgets('Test language switching functionality', (WidgetTester tester) async {
+      testWidgets('Test language switching functionality',
+          (WidgetTester tester) async {
         // Create a simple app with language switching capability
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
@@ -246,7 +263,7 @@ void main() {
           ),
           locale: const Locale('en'),
         ));
-        
+
         await tester.pumpAndSettle();
 
         // Initially should be in English
@@ -255,7 +272,7 @@ void main() {
 
         // Switch to Arabic
         await localeProvider.setLocale(const Locale('ar'));
-        
+
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
             appBar: AppBar(title: const Text('جسر العطاء')),
@@ -272,7 +289,7 @@ void main() {
           ),
           locale: const Locale('ar'),
         ));
-        
+
         await tester.pumpAndSettle();
 
         // Should now show Arabic text
@@ -280,7 +297,8 @@ void main() {
         expect(find.text('مرحباً بكم في جسر العطاء'), findsOneWidget);
       });
 
-      testWidgets('Test RTL layout direction in Arabic', (WidgetTester tester) async {
+      testWidgets('Test RTL layout direction in Arabic',
+          (WidgetTester tester) async {
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
             body: Row(
@@ -302,20 +320,23 @@ void main() {
           ),
           locale: const Locale('ar'),
         ));
-        
+
         await tester.pumpAndSettle();
 
         // In RTL, the first container should be positioned to the right
-        final firstContainer = tester.getTopLeft(find.byKey(const Key('first_container')));
-        final secondContainer = tester.getTopLeft(find.byKey(const Key('second_container')));
-        
+        final firstContainer =
+            tester.getTopLeft(find.byKey(const Key('first_container')));
+        final secondContainer =
+            tester.getTopLeft(find.byKey(const Key('second_container')));
+
         // In RTL layout, first container should be to the right of second container
         expect(firstContainer.dx > secondContainer.dx, isTrue);
       });
 
-      testWidgets('Test Arabic text input and validation', (WidgetTester tester) async {
+      testWidgets('Test Arabic text input and validation',
+          (WidgetTester tester) async {
         final controller = TextEditingController();
-        
+
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
             body: TextFormField(
@@ -334,34 +355,36 @@ void main() {
           ),
           locale: const Locale('ar'),
         ));
-        
+
         await tester.pumpAndSettle();
 
         // Test Arabic placeholder and label text
         expect(find.text('أدخل النص بالعربية'), findsOneWidget);
-        
+
         // Test Arabic text input
         await tester.enterText(find.byType(TextFormField), 'محمد أحمد السعودي');
         await tester.pumpAndSettle();
-        
+
         expect(controller.text, equals('محمد أحمد السعودي'));
         expect(find.text('محمد أحمد السعودي'), findsOneWidget);
       });
 
-      testWidgets('Test Arabic number and date formatting', (WidgetTester tester) async {
+      testWidgets('Test Arabic number and date formatting',
+          (WidgetTester tester) async {
         await tester.pumpWidget(createTestApp(
           child: Scaffold(
             body: Column(
               children: [
-                Text('السعر: ${1234.56} ريال'),
-                Text('التاريخ: ${DateTime(2024, 1, 15).toString().split(' ')[0]}'),
+                const Text('السعر: ${1234.56} ريال'),
+                Text(
+                    'التاريخ: ${DateTime(2024, 1, 15).toString().split(' ')[0]}'),
                 const Text('الكمية: ١٢٣٤'), // Arabic numerals
               ],
             ),
           ),
           locale: const Locale('ar'),
         ));
-        
+
         await tester.pumpAndSettle();
 
         // Verify Arabic text with numbers

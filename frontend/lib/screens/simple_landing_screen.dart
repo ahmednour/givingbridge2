@@ -48,7 +48,7 @@ class SimpleLandingScreen extends StatelessWidget {
         horizontal: AppTheme.spacingXL,
         vertical: AppTheme.spacingM,
       ),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppTheme.surfaceColor,
         border: Border(
           bottom: BorderSide(
@@ -460,7 +460,7 @@ class SimpleLandingScreen extends StatelessWidget {
         horizontal: AppTheme.spacingXL,
         vertical: AppTheme.spacingXXL,
       ),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppTheme.textPrimaryColor,
       ),
       child: Column(

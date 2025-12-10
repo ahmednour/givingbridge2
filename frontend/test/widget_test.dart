@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import '../lib/core/utils/rtl_utils.dart';
-import '../lib/widgets/common/gb_button.dart';
-import '../lib/widgets/common/gb_text_field.dart';
-import '../lib/widgets/common/web_card.dart';
+import 'package:giving_bridge_frontend/core/utils/rtl_utils.dart';
+import 'package:giving_bridge_frontend/widgets/common/gb_button.dart';
+import 'package:giving_bridge_frontend/widgets/common/gb_text_field.dart';
+import 'package:giving_bridge_frontend/widgets/common/web_card.dart';
 
 void main() {
   group('WebCard Tests', () {
     testWidgets('should render card with child content',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: WebCard(
               child: Text('Test Content'),
@@ -32,7 +32,7 @@ void main() {
           home: Scaffold(
             body: WebCard(
               onTap: () => tapped = true,
-              child: Text('Tappable Card'),
+              child: const Text('Tappable Card'),
             ),
           ),
         ),
@@ -100,7 +100,7 @@ void main() {
           home: Scaffold(
             body: GBButton(
               text: 'Icon Button',
-              leftIcon: Icon(Icons.add),
+              leftIcon: const Icon(Icons.add),
               onPressed: () {},
             ),
           ),
@@ -113,7 +113,7 @@ void main() {
 
     testWidgets('should handle disabled state', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: GBButton(
               text: 'Disabled Button',
@@ -198,9 +198,9 @@ void main() {
     testWidgets('should detect RTL direction', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('ar'),
-          supportedLocales: [Locale('ar'), Locale('en')],
-          localizationsDelegates: [
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -223,9 +223,9 @@ void main() {
     testWidgets('should detect LTR direction', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('en'),
-          supportedLocales: [Locale('ar'), Locale('en')],
-          localizationsDelegates: [
+          locale: const Locale('en'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -249,9 +249,9 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('ar'),
-          supportedLocales: [Locale('ar'), Locale('en')],
-          localizationsDelegates: [
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -275,7 +275,7 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('ar'),
+          locale: const Locale('ar'),
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -299,7 +299,7 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('en'),
+          locale: const Locale('en'),
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -323,7 +323,7 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('ar'),
+          locale: const Locale('ar'),
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -342,7 +342,7 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('en'),
+          locale: const Locale('en'),
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -361,9 +361,9 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('ar'),
-          supportedLocales: [Locale('ar'), Locale('en')],
-          localizationsDelegates: [
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -388,7 +388,7 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          locale: Locale('en'),
+          locale: const Locale('en'),
           home: Scaffold(
             body: Builder(
               builder: (context) {

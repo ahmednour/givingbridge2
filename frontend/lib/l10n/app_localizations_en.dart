@@ -66,6 +66,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get more => 'More';
+
+  @override
   String get createDonation => 'Create Donation';
 
   @override
@@ -3775,4 +3778,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cities => 'Cities';
+
+  @override
+  String get reviewed => 'Reviewed';
+
+  @override
+  String get resolved => 'Resolved';
+
+  @override
+  String get dismissed => 'Dismissed';
 }

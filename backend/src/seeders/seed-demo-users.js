@@ -18,7 +18,7 @@ async function seedDemoUsers() {
     // Create demo donor
     const donorHash = await bcrypt.hash('Demo1234', 12);
     await User.create({
-      name: 'Demo Donor',
+      name: 'متبرع تجريبي',
       email: 'demo@example.com',
       password: donorHash,
       role: 'donor',
@@ -30,7 +30,7 @@ async function seedDemoUsers() {
     // Create demo admin
     const adminHash = await bcrypt.hash('Admin1234', 12);
     await User.create({
-      name: 'Admin User',
+      name: 'مدير النظام',
       email: 'admin@givingbridge.com',
       password: adminHash,
       role: 'admin',
@@ -42,7 +42,7 @@ async function seedDemoUsers() {
     // Create demo receiver
     const receiverHash = await bcrypt.hash('Receive1234', 12);
     await User.create({
-      name: 'Demo Receiver',
+      name: 'مستقبل تجريبي',
       email: 'receiver@example.com',
       password: receiverHash,
       role: 'receiver',

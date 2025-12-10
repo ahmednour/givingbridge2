@@ -149,7 +149,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       BuildContext context, AppLocalizations l10n, bool isDark) {
     return Expanded(
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -161,7 +161,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         child: Center(
           child: Padding(
-            padding: EdgeInsets.all(DesignSystem.spaceXXXL),
+            padding: const EdgeInsets.all(DesignSystem.spaceXXXL),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -176,26 +176,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       BoxShadow(
                         color: Colors.black.withOpacity(0.2),
                         blurRadius: 20,
-                        offset: Offset(0, 10),
+                        offset: const Offset(0, 10),
                       ),
                     ],
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.favorite,
                     size: 64,
                     color: Colors.white,
                   ),
-                )
-                    .animate()
-                    .fadeIn(duration: 600.ms)
-                    .scale(begin: Offset(0.8, 0.8), end: Offset(1, 1)),
+                ).animate().fadeIn(duration: 600.ms).scale(
+                    begin: const Offset(0.8, 0.8), end: const Offset(1, 1)),
 
-                SizedBox(height: DesignSystem.spaceXXL),
+                const SizedBox(height: DesignSystem.spaceXXL),
 
                 // Title
                 Text(
                   'Join ${l10n.appTitle}',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
@@ -207,7 +205,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     .fadeIn(duration: 600.ms)
                     .slideY(begin: 0.3, end: 0),
 
-                SizedBox(height: DesignSystem.spaceL),
+                const SizedBox(height: DesignSystem.spaceL),
 
                 // Tagline
                 Text(
@@ -223,17 +221,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     .fadeIn(duration: 600.ms)
                     .slideY(begin: 0.3, end: 0),
 
-                SizedBox(height: DesignSystem.spaceXXXL),
+                const SizedBox(height: DesignSystem.spaceXXXL),
 
                 // Benefits
                 Column(
                   children: [
                     _buildBenefit(Icons.verified_user,
                         AppLocalizations.of(context)!.verifiedPlatform),
-                    SizedBox(height: DesignSystem.spaceL),
+                    const SizedBox(height: DesignSystem.spaceL),
                     _buildBenefit(Icons.handshake,
                         AppLocalizations.of(context)!.directImpact),
-                    SizedBox(height: DesignSystem.spaceL),
+                    const SizedBox(height: DesignSystem.spaceL),
                     _buildBenefit(Icons.security,
                         AppLocalizations.of(context)!.securePrivate),
                   ],
@@ -254,7 +252,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          padding: EdgeInsets.all(DesignSystem.spaceS),
+          padding: const EdgeInsets.all(DesignSystem.spaceS),
           decoration: BoxDecoration(
             color: Colors.white.withOpacity(0.2),
             borderRadius: BorderRadius.circular(DesignSystem.radiusM),
@@ -265,10 +263,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
             color: Colors.white,
           ),
         ),
-        SizedBox(width: DesignSystem.spaceM),
+        const SizedBox(width: DesignSystem.spaceM),
         Text(
           text,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: Colors.white,
@@ -299,7 +297,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       bool isDark, bool isDesktop) {
     return Center(
       child: Container(
-        constraints: BoxConstraints(maxWidth: 600),
+        constraints: const BoxConstraints(maxWidth: 600),
         margin: EdgeInsets.all(
             isDesktop ? DesignSystem.spaceXXXL : DesignSystem.spaceL),
         child: SingleChildScrollView(
@@ -320,7 +318,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           width: 72,
                           height: 72,
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
+                            gradient: const LinearGradient(
                               colors: [
                                 DesignSystem.secondaryGreen,
                                 DesignSystem.secondaryGreenDark,
@@ -333,20 +331,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 color: DesignSystem.secondaryGreen
                                     .withOpacity(0.3),
                                 blurRadius: 12,
-                                offset: Offset(0, 4),
+                                offset: const Offset(0, 4),
                               ),
                             ],
                           ),
-                          child: Icon(
+                          child: const Icon(
                             Icons.favorite,
                             size: 36,
                             color: Colors.white,
                           ),
-                        )
-                            .animate()
-                            .fadeIn(duration: 600.ms)
-                            .scale(begin: Offset(0.8, 0.8), end: Offset(1, 1)),
-                        SizedBox(height: DesignSystem.spaceL),
+                        ).animate().fadeIn(duration: 600.ms).scale(
+                            begin: const Offset(0.8, 0.8),
+                            end: const Offset(1, 1)),
+                        const SizedBox(height: DesignSystem.spaceL),
                       ],
                       Text(
                         AppLocalizations.of(context)!.createAccount,
@@ -363,7 +360,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           .animate()
                           .fadeIn(duration: 600.ms, delay: 100.ms)
                           .slideY(begin: -0.2, end: 0),
-                      SizedBox(height: DesignSystem.spaceM),
+                      const SizedBox(height: DesignSystem.spaceM),
                       Text(
                         'Join ${l10n.appTitle} today',
                         style: DesignSystem.bodyLarge(context).copyWith(
@@ -377,12 +374,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ],
                   ),
 
-                  SizedBox(height: DesignSystem.spaceXXL),
+                  const SizedBox(height: DesignSystem.spaceXXL),
 
                   // Error message
                   if (_errorMessage != null) ...[
                     Container(
-                      padding: EdgeInsets.all(DesignSystem.spaceM),
+                      padding: const EdgeInsets.all(DesignSystem.spaceM),
                       decoration: BoxDecoration(
                         color: DesignSystem.error.withOpacity(0.1),
                         borderRadius:
@@ -393,12 +390,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.error_outline,
                             color: DesignSystem.error,
                             size: 20,
                           ),
-                          SizedBox(width: DesignSystem.spaceS),
+                          const SizedBox(width: DesignSystem.spaceS),
                           Expanded(
                             child: Text(
                               _errorMessage!,
@@ -413,7 +410,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         .animate()
                         .fadeIn(duration: 300.ms)
                         .slideY(begin: -0.5, end: 0),
-                    SizedBox(height: DesignSystem.spaceL),
+                    const SizedBox(height: DesignSystem.spaceL),
                   ],
 
                   // Role selection
@@ -426,7 +423,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       .animate(delay: 250.ms)
                       .fadeIn(duration: 600.ms)
                       .slideX(begin: -0.2, end: 0),
-                  SizedBox(height: DesignSystem.spaceM),
+                  const SizedBox(height: DesignSystem.spaceM),
                   Row(
                     children: [
                       Expanded(
@@ -441,7 +438,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             .fadeIn(duration: 600.ms)
                             .slideX(begin: -0.3, end: 0),
                       ),
-                      SizedBox(width: DesignSystem.spaceM),
+                      const SizedBox(width: DesignSystem.spaceM),
                       Expanded(
                         child: _buildRoleCard(
                           'receiver',
@@ -457,14 +454,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ],
                   ),
 
-                  SizedBox(height: DesignSystem.spaceXL),
+                  const SizedBox(height: DesignSystem.spaceXL),
 
                   // Form fields
                   GBTextField(
                     label: l10n.name,
                     hint: l10n.enterYourName,
                     controller: _nameController,
-                    prefixIcon: Icon(
+                    prefixIcon: const Icon(
                       Icons.person_outline,
                       size: 20,
                     ),
@@ -474,14 +471,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       .fadeIn(duration: 600.ms)
                       .slideX(begin: -0.2, end: 0),
 
-                  SizedBox(height: DesignSystem.spaceL),
+                  const SizedBox(height: DesignSystem.spaceL),
 
                   GBTextField(
                     label: l10n.email,
                     hint: l10n.enterYourEmail,
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
-                    prefixIcon: Icon(
+                    prefixIcon: const Icon(
                       Icons.email_outlined,
                       size: 20,
                     ),
@@ -491,14 +488,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       .fadeIn(duration: 600.ms)
                       .slideX(begin: -0.2, end: 0),
 
-                  SizedBox(height: DesignSystem.spaceL),
+                  const SizedBox(height: DesignSystem.spaceL),
 
                   GBTextField(
                     label: l10n.password,
                     hint: l10n.enterYourPassword,
                     controller: _passwordController,
                     obscureText: true,
-                    prefixIcon: Icon(
+                    prefixIcon: const Icon(
                       Icons.lock_outline,
                       size: 20,
                     ),
@@ -508,7 +505,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       .fadeIn(duration: 600.ms)
                       .slideX(begin: -0.2, end: 0),
 
-                  SizedBox(height: DesignSystem.spaceL),
+                  const SizedBox(height: DesignSystem.spaceL),
 
                   Row(
                     children: [
@@ -518,7 +515,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           hint: l10n.enterYourPhone,
                           controller: _phoneController,
                           keyboardType: TextInputType.phone,
-                          prefixIcon: Icon(
+                          prefixIcon: const Icon(
                             Icons.phone_outlined,
                             size: 20,
                           ),
@@ -527,13 +524,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             .fadeIn(duration: 600.ms)
                             .slideX(begin: -0.2, end: 0),
                       ),
-                      SizedBox(width: DesignSystem.spaceM),
+                      const SizedBox(width: DesignSystem.spaceM),
                       Expanded(
                         child: GBTextField(
                           label: '${l10n.location} (Optional)',
                           hint: l10n.enterYourLocation,
                           controller: _locationController,
-                          prefixIcon: Icon(
+                          prefixIcon: const Icon(
                             Icons.location_on_outlined,
                             size: 20,
                           ),
@@ -545,7 +542,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ],
                   ),
 
-                  SizedBox(height: DesignSystem.spaceXXL),
+                  const SizedBox(height: DesignSystem.spaceXXL),
 
                   // Register button
                   WebButton(
@@ -561,7 +558,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       .fadeIn(duration: 600.ms)
                       .slideY(begin: 0.3, end: 0),
 
-                  SizedBox(height: DesignSystem.spaceXL),
+                  const SizedBox(height: DesignSystem.spaceXL),
 
                   // Login link
                   Row(
@@ -600,8 +597,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return GestureDetector(
       onTap: () => setState(() => _selectedRole = value),
       child: AnimatedContainer(
-        duration: Duration(milliseconds: 200),
-        padding: EdgeInsets.all(DesignSystem.spaceL),
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.all(DesignSystem.spaceL),
         decoration: BoxDecoration(
           color: isSelected ? color.withOpacity(0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(DesignSystem.radiusL),
@@ -614,7 +611,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   BoxShadow(
                     color: color.withOpacity(0.2),
                     blurRadius: 8,
-                    offset: Offset(0, 4),
+                    offset: const Offset(0, 4),
                   ),
                 ]
               : null,
@@ -636,7 +633,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 size: 24,
               ),
             ),
-            SizedBox(height: DesignSystem.spaceM),
+            const SizedBox(height: DesignSystem.spaceM),
             Text(
               title,
               style: DesignSystem.titleMedium(context).copyWith(
@@ -644,7 +641,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
               ),
             ),
-            SizedBox(height: DesignSystem.spaceS),
+            const SizedBox(height: DesignSystem.spaceS),
             Text(
               description,
               style: DesignSystem.bodySmall(context).copyWith(

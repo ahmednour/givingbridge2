@@ -13,7 +13,7 @@ async function createDemoUsers() {
     if (!donor) {
       const donorHash = await bcrypt.hash('Demo1234', 12);
       donor = await User.create({
-        name: 'Demo Donor',
+        name: 'متبرع تجريبي',
         email: 'demo@example.com',
         password: donorHash,
         role: 'donor',
@@ -31,7 +31,7 @@ async function createDemoUsers() {
     if (!receiver) {
       const receiverHash = await bcrypt.hash('Receive1234', 12);
       receiver = await User.create({
-        name: 'Demo Receiver',
+        name: 'مستقبل تجريبي',
         email: 'receiver@example.com',
         password: receiverHash,
         role: 'receiver',

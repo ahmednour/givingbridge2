@@ -8,19 +8,19 @@ void main() {
   group('DirectionalAppBar Tests', () {
     testWidgets('renders correctly in LTR mode', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             appBar: DirectionalAppBar(
               title: Text('Test Title'),
               actions: [
@@ -38,21 +38,22 @@ void main() {
       expect(find.byType(AppBar), findsOneWidget);
     });
 
-    testWidgets('reverses actions order in RTL mode', (WidgetTester tester) async {
+    testWidgets('reverses actions order in RTL mode',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             appBar: DirectionalAppBar(
               title: Text('Test Title'),
               actions: [
@@ -67,26 +68,27 @@ void main() {
       expect(find.text('Test Title'), findsOneWidget);
       expect(find.byIcon(Icons.search), findsOneWidget);
       expect(find.byIcon(Icons.more_vert), findsOneWidget);
-      
+
       final appBar = tester.widget<AppBar>(find.byType(AppBar));
       expect(appBar.actions?.length, 2);
     });
 
-    testWidgets('sets centerTitle correctly for RTL', (WidgetTester tester) async {
+    testWidgets('sets centerTitle correctly for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             appBar: DirectionalAppBar(
               title: Text('Test Title'),
             ),
@@ -102,19 +104,19 @@ void main() {
   group('DirectionalDrawer Tests', () {
     testWidgets('renders correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             drawer: DirectionalDrawer(
               child: Column(
                 children: [
@@ -136,21 +138,22 @@ void main() {
       expect(find.byType(Drawer), findsOneWidget);
     });
 
-    testWidgets('DirectionalDrawerItem swaps leading and trailing for RTL', (WidgetTester tester) async {
+    testWidgets('DirectionalDrawerItem swaps leading and trailing for RTL',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('ar'),
-          localizationsDelegates: const [
+        const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [
+          supportedLocales: [
             Locale('en'),
             Locale('ar'),
           ],
-          home: const Scaffold(
+          home: Scaffold(
             drawer: DirectionalDrawer(
               child: DirectionalDrawerItem(
                 leading: Icon(Icons.home),
@@ -176,7 +179,7 @@ void main() {
   group('DirectionalBottomNavigationBar Tests', () {
     testWidgets('renders correctly in LTR mode', (WidgetTester tester) async {
       int selectedIndex = 0;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
@@ -219,9 +222,10 @@ void main() {
       expect(find.byType(BottomNavigationBar), findsOneWidget);
     });
 
-    testWidgets('reverses items order in RTL mode', (WidgetTester tester) async {
+    testWidgets('reverses items order in RTL mode',
+        (WidgetTester tester) async {
       int selectedIndex = 0;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ar'),
@@ -261,16 +265,18 @@ void main() {
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('Search'), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
-      
-      final bottomNav = tester.widget<BottomNavigationBar>(find.byType(BottomNavigationBar));
+
+      final bottomNav =
+          tester.widget<BottomNavigationBar>(find.byType(BottomNavigationBar));
       expect(bottomNav.items.length, 3);
       expect(bottomNav.currentIndex, 2); // Should be adjusted for RTL
     });
 
-    testWidgets('handles tap correctly in RTL mode', (WidgetTester tester) async {
+    testWidgets('handles tap correctly in RTL mode',
+        (WidgetTester tester) async {
       int selectedIndex = 0;
       int tappedIndex = -1;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ar'),
@@ -320,7 +326,7 @@ void main() {
   group('DirectionalNavigationBar Tests', () {
     testWidgets('renders correctly in LTR mode', (WidgetTester tester) async {
       int selectedIndex = 0;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
@@ -358,9 +364,10 @@ void main() {
       expect(find.byType(NavigationBar), findsOneWidget);
     });
 
-    testWidgets('reverses destinations order in RTL mode', (WidgetTester tester) async {
+    testWidgets('reverses destinations order in RTL mode',
+        (WidgetTester tester) async {
       int selectedIndex = 0;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ar'),
@@ -395,8 +402,9 @@ void main() {
 
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('Search'), findsOneWidget);
-      
-      final navigationBar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+
+      final navigationBar =
+          tester.widget<NavigationBar>(find.byType(NavigationBar));
       expect(navigationBar.destinations.length, 2);
       expect(navigationBar.selectedIndex, 1); // Should be adjusted for RTL
     });

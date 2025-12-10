@@ -113,7 +113,7 @@ class SettingsScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.check_circle,
                     color: AppTheme.primaryColor,
                     size: 20,
@@ -191,7 +191,7 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.notifications_outlined),
             title: Text(l10n.notifications),
-            subtitle: Text('${l10n.manageYourNotifications}'),
+            subtitle: Text(l10n.manageYourNotifications),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
               Navigator.pushNamed(context, '/notifications');

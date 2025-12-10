@@ -135,11 +135,11 @@ class LocalizationHelper {
       case 'pending':
         return l10n.pending;
       case 'reviewed':
-        return 'Reviewed'; // TODO: Add to localization
+        return l10n.reviewed;
       case 'resolved':
-        return 'Resolved'; // TODO: Add to localization
+        return l10n.resolved;
       case 'dismissed':
-        return 'Dismissed'; // TODO: Add to localization
+        return l10n.dismissed;
       default:
         return status;
     }

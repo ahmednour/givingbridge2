@@ -119,8 +119,7 @@ class RTLUtils {
 
   /// Get icon based on text direction
   static IconData getDirectionalIcon(
-    BuildContext context,
-    IconData arrow_back, {
+    BuildContext context, {
     IconData? start,
     IconData? end,
     IconData? ltr,

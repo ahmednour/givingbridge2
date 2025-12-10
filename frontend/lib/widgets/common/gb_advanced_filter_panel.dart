@@ -79,7 +79,7 @@ class _GBAdvancedFilterPanelState extends State<GBAdvancedFilterPanel>
       padding: const EdgeInsets.all(DesignSystem.spaceL),
       child: Row(
         children: [
-          Icon(
+          const Icon(
             Icons.filter_list,
             color: DesignSystem.primaryBlue,
             size: DesignSystem.iconSizeMedium,
@@ -162,7 +162,7 @@ class _GBAdvancedFilterPanelState extends State<GBAdvancedFilterPanel>
           // Categories
           GBFilterChips<String>(
             label: 'Categories',
-            options: [
+            options: const [
               GBFilterOption(
                 value: 'food',
                 label: 'Food',
@@ -205,7 +205,7 @@ class _GBAdvancedFilterPanelState extends State<GBAdvancedFilterPanel>
           // Status
           GBFilterChips<String>(
             label: 'Status',
-            options: [
+            options: const [
               GBFilterOption(
                 value: 'available',
                 label: 'Available',
@@ -242,7 +242,7 @@ class _GBAdvancedFilterPanelState extends State<GBAdvancedFilterPanel>
           // Locations
           GBFilterChips<String>(
             label: 'Locations',
-            options: [
+            options: const [
               GBFilterOption(value: 'new_york', label: 'New York'),
               GBFilterOption(value: 'los_angeles', label: 'Los Angeles'),
               GBFilterOption(value: 'chicago', label: 'Chicago'),
@@ -436,7 +436,7 @@ class _GBAdvancedFilterPanelState extends State<GBAdvancedFilterPanel>
           const SizedBox(height: DesignSystem.spaceM),
           GBFilterChips<String>(
             multiSelect: false,
-            options: [
+            options: const [
               GBFilterOption(value: '5', label: '5 miles'),
               GBFilterOption(value: '10', label: '10 miles'),
               GBFilterOption(value: '25', label: '25 miles'),
@@ -463,7 +463,7 @@ class _GBAdvancedFilterPanelState extends State<GBAdvancedFilterPanel>
           ),
           const SizedBox(height: DesignSystem.spaceM),
           GBFilterChips<String>(
-            options: [
+            options: const [
               GBFilterOption(
                 value: 'new',
                 label: 'New',

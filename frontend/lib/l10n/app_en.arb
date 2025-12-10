@@ -22,6 +22,7 @@
   "messages": "Messages",
   "profile": "Profile",
   "settings": "Settings",
+  "more": "More",
   "createDonation": "Create Donation",
   "title": "Title",
   "description": "Description",
@@ -2211,5 +2212,8 @@
   "passwordMustContainUppercase": "Password must contain uppercase",
   "@passwordMustContainUppercase": {
     "description": "Password validation message for uppercase requirement"
-  }
+  },
+  "reviewed": "Reviewed",
+  "resolved": "Resolved",
+  "dismissed": "Dismissed"
 }

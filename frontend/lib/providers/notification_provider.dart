@@ -24,7 +24,7 @@ class NotificationProvider extends ChangeNotifier {
 
       notifyListeners();
     } catch (e) {
-      print('Error initializing notification settings: $e');
+      debugPrint('Error initializing notification settings: $e');
     }
   }
 
@@ -61,7 +61,7 @@ class NotificationProvider extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(key, value);
     } catch (e) {
-      print('Error saving notification setting $key: $e');
+      debugPrint('Error saving notification setting $key: $e');
     }
   }
 

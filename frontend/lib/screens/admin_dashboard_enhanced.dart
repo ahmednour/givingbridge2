@@ -277,14 +277,15 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                             padding: const EdgeInsets.all(DesignSystem.spaceM),
                             decoration: BoxDecoration(
                               color: isActive
-                                  ? (item['color'] as Color).withOpacity(0.1)
+                                  ? (item['color'] as Color)
+                                      .withValues(alpha: 0.1)
                                   : Colors.transparent,
                               borderRadius:
                                   BorderRadius.circular(DesignSystem.radiusM),
                               border: isActive
                                   ? Border.all(
                                       color: (item['color'] as Color)
-                                          .withOpacity(0.3))
+                                          .withValues(alpha: 0.3))
                                   : null,
                             ),
                             child: Row(
@@ -294,7 +295,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                                   color: isActive
                                       ? item['color'] as Color
                                       : DesignSystem.getTextColor(context)
-                                          .withOpacity(0.7),
+                                          .withValues(alpha: 0.7),
                                   size: 20,
                                 ),
                                 const SizedBox(width: DesignSystem.spaceM),
@@ -337,16 +338,16 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                     child: Container(
                       padding: const EdgeInsets.all(DesignSystem.spaceM),
                       decoration: BoxDecoration(
-                        color: DesignSystem.error.withOpacity(0.1),
+                        color: DesignSystem.error.withValues(alpha: 0.1),
                         borderRadius:
                             BorderRadius.circular(DesignSystem.radiusM),
                         border: Border.all(
-                          color: DesignSystem.error.withOpacity(0.3),
+                          color: DesignSystem.error.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.logout,
                             color: DesignSystem.error,
                             size: 20,
@@ -439,7 +440,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               const SizedBox(width: DesignSystem.spaceS),
               // Logout Button
               IconButton(
-                icon: Icon(
+                icon: const Icon(
                   Icons.logout,
                   color: DesignSystem.error,
                 ),
@@ -492,7 +493,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                         color: isActive
                             ? item['color'] as Color
                             : DesignSystem.getTextColor(context)
-                                .withOpacity(0.6),
+                                .withValues(alpha: 0.6),
                         size: 20,
                       ),
                       const SizedBox(height: 2),
@@ -502,7 +503,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                           color: isActive
                               ? item['color'] as Color
                               : DesignSystem.getTextColor(context)
-                                  .withOpacity(0.6),
+                                  .withValues(alpha: 0.6),
                           fontSize: 10,
                         ),
                       ),
@@ -584,7 +585,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
     return Container(
       padding: const EdgeInsets.all(DesignSystem.spaceM),
       decoration: BoxDecoration(
-        color: DesignSystem.primaryBlue.withOpacity(0.1),
+        color: DesignSystem.primaryBlue.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(DesignSystem.radiusM),
       ),
       child: Row(
@@ -809,7 +810,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusM),
             ),
             child: Icon(
@@ -833,7 +834,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 Text(
                   subtitle,
                   style: DesignSystem.bodySmall(context).copyWith(
-                    color: DesignSystem.getTextColor(context).withOpacity(0.7),
+                    color: DesignSystem.getTextColor(context)
+                        .withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -842,7 +844,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             time,
             style: DesignSystem.bodySmall(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.5),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.5),
             ),
           ),
         ],
@@ -874,7 +876,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             l10n.usersSubtitle,
             style: DesignSystem.bodyMedium(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
 
@@ -941,8 +943,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
               const SizedBox(width: DesignSystem.spaceM),
               Expanded(
-                child: DropdownButtonFormField<String>(
-                  value: _selectedUserRole,
+                child: InputDecorator(
                   decoration: InputDecoration(
                     labelText: l10n.role,
                     border: OutlineInputBorder(
@@ -953,15 +954,24 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                       vertical: DesignSystem.spaceS,
                     ),
                   ),
-                  items: [
-                    DropdownMenuItem(value: 'all', child: Text(l10n.all)),
-                    DropdownMenuItem(value: 'donor', child: Text(l10n.donor)),
-                    DropdownMenuItem(
-                        value: 'receiver', child: Text(l10n.receiver)),
-                    DropdownMenuItem(value: 'admin', child: Text(l10n.admin)),
-                  ],
-                  onChanged: (value) =>
-                      setState(() => _selectedUserRole = value ?? 'all'),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      value: _selectedUserRole,
+                      isDense: true,
+                      isExpanded: true,
+                      items: [
+                        DropdownMenuItem(value: 'all', child: Text(l10n.all)),
+                        DropdownMenuItem(
+                            value: 'donor', child: Text(l10n.donor)),
+                        DropdownMenuItem(
+                            value: 'receiver', child: Text(l10n.receiver)),
+                        DropdownMenuItem(
+                            value: 'admin', child: Text(l10n.admin)),
+                      ],
+                      onChanged: (value) =>
+                          setState(() => _selectedUserRole = value ?? 'all'),
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -1135,7 +1145,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             child: Text(
               l10n.noRecentActivity,
               style: DesignSystem.bodyMedium(context).copyWith(
-                color: DesignSystem.getTextColor(context).withOpacity(0.5),
+                color:
+                    DesignSystem.getTextColor(context).withValues(alpha: 0.5),
               ),
             ),
           ),
@@ -1183,7 +1194,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: roleColor.withOpacity(0.1),
+            backgroundColor: roleColor.withValues(alpha: 0.1),
             child: Text(
               name[0],
               style: DesignSystem.bodyMedium(context).copyWith(
@@ -1206,7 +1217,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 Text(
                   email,
                   style: DesignSystem.bodySmall(context).copyWith(
-                    color: DesignSystem.getTextColor(context).withOpacity(0.7),
+                    color: DesignSystem.getTextColor(context)
+                        .withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -1218,7 +1230,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               vertical: DesignSystem.spaceXS,
             ),
             decoration: BoxDecoration(
-              color: roleColor.withOpacity(0.1),
+              color: roleColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusPill),
             ),
             child: Text(
@@ -1237,8 +1249,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             ),
             decoration: BoxDecoration(
               color: status == l10n.active
-                  ? DesignSystem.success.withOpacity(0.1)
-                  : DesignSystem.warning.withOpacity(0.1),
+                  ? DesignSystem.success.withValues(alpha: 0.1)
+                  : DesignSystem.warning.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusPill),
             ),
             child: Text(
@@ -1281,7 +1293,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             l10n.requestsSubtitle,
             style: DesignSystem.bodyMedium(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
 
@@ -1388,10 +1400,10 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: DesignSystem.accentPurple.withOpacity(0.1),
+              color: DesignSystem.accentPurple.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusM),
             ),
-            child: Icon(
+            child: const Icon(
               Icons.assignment,
               color: DesignSystem.accentPurple,
               size: 20,
@@ -1411,7 +1423,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 Text(
                   l10n.byRequester(requester, category),
                   style: DesignSystem.bodySmall(context).copyWith(
-                    color: DesignSystem.getTextColor(context).withOpacity(0.7),
+                    color: DesignSystem.getTextColor(context)
+                        .withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -1451,7 +1464,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             l10n.donationsSubtitle,
             style: DesignSystem.bodyMedium(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
 
@@ -1513,8 +1526,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
               ),
               const SizedBox(width: DesignSystem.spaceM),
               Expanded(
-                child: DropdownButtonFormField<String>(
-                  value: _selectedDonationCategory,
+                child: InputDecorator(
                   decoration: InputDecoration(
                     labelText: l10n.category,
                     border: OutlineInputBorder(
@@ -1525,21 +1537,31 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                       vertical: DesignSystem.spaceS,
                     ),
                   ),
-                  items: [
-                    DropdownMenuItem(value: 'all', child: Text(l10n.all)),
-                    DropdownMenuItem(value: 'food', child: Text(l10n.food)),
-                    DropdownMenuItem(
-                        value: 'clothes', child: Text(l10n.clothes)),
-                    DropdownMenuItem(value: 'books', child: Text(l10n.books)),
-                    DropdownMenuItem(
-                        value: 'electronics', child: Text(l10n.electronics)),
-                    DropdownMenuItem(
-                        value: 'furniture', child: Text(l10n.furniture)),
-                    DropdownMenuItem(value: 'toys', child: Text(l10n.toys)),
-                    DropdownMenuItem(value: 'other', child: Text(l10n.other)),
-                  ],
-                  onChanged: (value) => setState(
-                      () => _selectedDonationCategory = value ?? 'all'),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      value: _selectedDonationCategory,
+                      isDense: true,
+                      isExpanded: true,
+                      items: [
+                        DropdownMenuItem(value: 'all', child: Text(l10n.all)),
+                        DropdownMenuItem(value: 'food', child: Text(l10n.food)),
+                        DropdownMenuItem(
+                            value: 'clothes', child: Text(l10n.clothes)),
+                        DropdownMenuItem(
+                            value: 'books', child: Text(l10n.books)),
+                        DropdownMenuItem(
+                            value: 'electronics',
+                            child: Text(l10n.electronics)),
+                        DropdownMenuItem(
+                            value: 'furniture', child: Text(l10n.furniture)),
+                        DropdownMenuItem(value: 'toys', child: Text(l10n.toys)),
+                        DropdownMenuItem(
+                            value: 'other', child: Text(l10n.other)),
+                      ],
+                      onChanged: (value) => setState(
+                          () => _selectedDonationCategory = value ?? 'all'),
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -1619,10 +1641,10 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: DesignSystem.accentPink.withOpacity(0.1),
+              color: DesignSystem.accentPink.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusM),
             ),
-            child: Icon(
+            child: const Icon(
               Icons.volunteer_activism,
               color: DesignSystem.accentPink,
               size: 20,
@@ -1642,7 +1664,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 Text(
                   l10n.byDonor(donor, category),
                   style: DesignSystem.bodySmall(context).copyWith(
-                    color: DesignSystem.getTextColor(context).withOpacity(0.7),
+                    color: DesignSystem.getTextColor(context)
+                        .withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -1655,8 +1678,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             ),
             decoration: BoxDecoration(
               color: status == l10n.available
-                  ? DesignSystem.success.withOpacity(0.1)
-                  : DesignSystem.info.withOpacity(0.1),
+                  ? DesignSystem.success.withValues(alpha: 0.1)
+                  : DesignSystem.info.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusPill),
             ),
             child: Text(
@@ -1707,7 +1730,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             l10n.analyticsSubtitle,
             style: DesignSystem.bodyMedium(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
 
@@ -1816,7 +1839,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           width: 48,
           height: 48,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(DesignSystem.radiusM),
           ),
           child: Icon(
@@ -1865,7 +1888,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             l10n.settingsSubtitle,
             style: DesignSystem.bodyMedium(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
 
@@ -1882,7 +1905,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             l10n.changeAppLanguage,
             style: DesignSystem.bodySmall(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
 
@@ -1937,7 +1960,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             l10n.manageYourNotifications,
             style: DesignSystem.bodySmall(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
 
@@ -2060,7 +2083,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: DesignSystem.primaryBlue.withOpacity(0.1),
+              color: DesignSystem.primaryBlue.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusM),
             ),
             child: Icon(
@@ -2081,7 +2104,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
           Text(
             value,
             style: DesignSystem.bodyMedium(context).copyWith(
-              color: DesignSystem.getTextColor(context).withOpacity(0.7),
+              color: DesignSystem.getTextColor(context).withValues(alpha: 0.7),
             ),
           ),
         ],
@@ -2117,8 +2140,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 height: 40,
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? DesignSystem.primaryBlue.withOpacity(0.1)
-                      : DesignSystem.neutral200.withOpacity(0.5),
+                      ? DesignSystem.primaryBlue.withValues(alpha: 0.1)
+                      : DesignSystem.neutral200.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(DesignSystem.radiusM),
                 ),
                 child: Icon(
@@ -2140,7 +2163,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 ),
               ),
               if (isSelected)
-                Icon(
+                const Icon(
                   Icons.check_circle,
                   color: DesignSystem.primaryBlue,
                   size: 20,
@@ -2175,7 +2198,7 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: DesignSystem.primaryBlue.withOpacity(0.1),
+              color: DesignSystem.primaryBlue.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(DesignSystem.radiusM),
             ),
             child: Icon(
@@ -2199,7 +2222,8 @@ class _AdminDashboardEnhancedState extends State<AdminDashboardEnhanced> {
                 Text(
                   description,
                   style: DesignSystem.bodySmall(context).copyWith(
-                    color: DesignSystem.getTextColor(context).withOpacity(0.7),
+                    color: DesignSystem.getTextColor(context)
+                        .withValues(alpha: 0.7),
                   ),
                 ),
               ],

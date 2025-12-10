@@ -120,6 +120,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
         // Trigger confetti celebration
         Future.delayed(const Duration(milliseconds: 500), () {
           if (mounted) {
+            final l10n = AppLocalizations.of(context)!;
             GBConfetti.show(
               context,
               particleCount: milestone >= 100 ? 100 : 50,
@@ -135,7 +136,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Congratulations! You reached $milestone donations!',
+                        l10n.congratulationsMessage(milestone.toString()),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -255,7 +256,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                     const SizedBox(width: DesignSystem.spaceM),
                     Expanded(
                       child: Text(
-                        'Donor',
+                        l10n.donor,
                         style: DesignSystem.headlineSmall(context).copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -469,7 +470,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
               ),
               _buildMobileNavItem(
                 context,
-                'More',
+                l10n.more,
                 Icons.menu,
                 'more',
                 () => _showMobileMenu(context),
@@ -641,7 +642,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: Icon(Icons.list_alt_outlined,
+              leading: const Icon(Icons.list_alt_outlined,
                   color: DesignSystem.accentPurple),
               title: Text(l10n.browseRequests),
               onTap: () {
@@ -655,7 +656,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
               },
             ),
             ListTile(
-              leading: Icon(Icons.analytics_outlined,
+              leading: const Icon(Icons.analytics_outlined,
                   color: DesignSystem.accentAmber),
               title: Text(l10n.viewImpact),
               onTap: () {
@@ -670,7 +671,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
             ),
             const Divider(),
             ListTile(
-              leading: Icon(Icons.logout, color: DesignSystem.error),
+              leading: const Icon(Icons.logout, color: DesignSystem.error),
               title: Text(AppLocalizations.of(context)!.logout),
               onTap: () {
                 Navigator.pop(context);
@@ -1076,9 +1077,9 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
       BuildContext context, ThemeData theme, bool isDesktop) {
     final l10n = AppLocalizations.of(context)!;
     final totalDonations = _donations.length;
-    final monthlyGoal = 10;
+    const monthlyGoal = 10;
     final impactScore = totalDonations * 10;
-    final impactGoal = 100;
+    const impactGoal = 100;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1236,7 +1237,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                         children: [
                           Text(
                             'Found ${donationsToDisplay.length} donation${donationsToDisplay.length == 1 ? '' : 's'}',
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 14,
                               color: DesignSystem.neutral600,
                               fontWeight: FontWeight.w500,
@@ -1255,7 +1256,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                               },
                               child: Text(
                                 l10n.clearFilters,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 14,
                                   color: DesignSystem.primaryBlue,
                                   fontWeight: FontWeight.w600,
@@ -1377,7 +1378,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
                 color: DesignSystem.neutral100,
                 borderRadius: BorderRadius.circular(60),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.search_off,
                 size: 60,
                 color: DesignSystem.neutral400,
@@ -1386,7 +1387,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
             const SizedBox(height: AppTheme.spacingXL),
             Text(
               l10n.noDonationsFound,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
                 color: DesignSystem.neutral900,
@@ -1395,7 +1396,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
             const SizedBox(height: AppTheme.spacingS),
             Text(
               l10n.tryAdjustingSearchFilters,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 14,
                 color: DesignSystem.neutral600,
               ),
@@ -1412,7 +1413,7 @@ class _DonorDashboardEnhancedState extends State<DonorDashboardEnhanced> {
               },
               child: Text(
                 l10n.clearAllFilters,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 16,
                   color: DesignSystem.primaryBlue,
                   fontWeight: FontWeight.w600,

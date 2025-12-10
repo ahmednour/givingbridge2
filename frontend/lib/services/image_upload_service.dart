@@ -205,6 +205,6 @@ class ImageUploadService {
     final String timestamp = DateTime.now().millisecondsSinceEpoch.toString();
     final String random =
         (timestamp.hashCode % 10000).toString().padLeft(4, '0');
-    return 'donation_${timestamp}_${random}$extension';
+    return 'donation_${timestamp}_$random$extension';
   }
 }

@@ -120,7 +120,7 @@ class _WebSidebarNavState extends State<WebSidebarNav> {
 
     return Container(
       height: WebTheme.headerHeight,
-      padding: EdgeInsets.symmetric(horizontal: DesignSystem.spaceL),
+      padding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceL),
       child: Row(
         children: [
           if (!_isCollapsed) ...[
@@ -310,14 +310,14 @@ class _WebSidebarNavState extends State<WebSidebarNav> {
             ),
             child: Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.logout,
                   color: DesignSystem.error,
                   size: 24,
                 ),
                 if (!_isCollapsed) ...[
                   const SizedBox(width: DesignSystem.spaceM),
-                  Expanded(
+                  const Expanded(
                     child: Text(
                       'Logout',
                       style: TextStyle(
